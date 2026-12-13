@@ -1,0 +1,14 @@
+# Lokale Einstellungen und Geheimnisse
+.claude/settings.local.json
+.env
+*.env
+
+# Build- und Render-Ausgaben
+node_modules/
+__pycache__/
+*.tmp
+
+# System
+Thumbs.db
+Desktop.ini
+.DS_Store
