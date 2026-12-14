@@ -407,6 +407,12 @@
       "agent": "rechte Hand",
       "bereich": "trading",
       "text": "Freigabe 17 geklärt: Benchmark ist SPUS (S&P 500 Shariah, rein rechnerisch, wird nicht gekauft). Eingetragen in KRITERIEN.md, ROADMAP und Entscheidungen."
+    },
+    {
+      "zeit": "2026-12-14T23:30:00",
+      "agent": "risiko-manager",
+      "bereich": "trading",
+      "text": "KRITERIEN.md T0–T4 als Entwurf geschrieben (Verlustgrenzen, Kostenmodell, Walk-Forward/Tresor, Monte-Carlo, Sicherheits-Checkliste, Abbruch, 5 Fragen an Harun)"
     }
   ]
 }

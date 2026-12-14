@@ -8,6 +8,8 @@ Hier landet alles, was nach außen geht, Geld kostet oder eine Entscheidung von 
 
 | Nr. | Datum | Typ | Bereich | Was zu tun ist | Datei | Dringend bis |
 |---|---|---|---|---|---|---|
+| 20 | 2026-12-14 | Entscheidung | trading | Trading-Kriterien T0–T4 und Verlustgrenzen bestätigen (5 Fragen) | `bereiche/trading/risiko/KRITERIEN.md` | 2026-12-23 |
+| 20 | 2026-12-14 | Entscheidung | trading | Trading-Kriterien T0–T4 und Verlustgrenzen bestätigen (5 Fragen) | `bereiche/trading/risiko/KRITERIEN.md` | 2026-12-23 |
 | 14 | 2026-12-14 | Entscheidung | spiele | Roblox Studio für automatische Spieltests vorbereiten: Studio aktualisieren, im Assistant „… > Manage MCP Servers > Enable Studio as MCP server“ einschalten, Claude Code neu starten und „Roblox_Studio“ bestätigen | `.mcp.json` | 2026-12-18 |
 | 18 | 2026-12-14 | Entscheidung | spiele | „Up Together“ v0.5: 10 Minuten spielen, Spaß 1–5 bewerten | `bereiche/spiele/roblox-test/STARTEN.md` | 2026-12-18 |
 | 16 | 2026-12-14 | Entscheidung | youtube | Serienbibel: Text im Bild? Signaturtöne? Kip ins Roblox-Spiel? (Sprache: Englisch, entschieden) | `universum/GUTACHTEN-BIBEL-v1.md` | 2026-12-18 |

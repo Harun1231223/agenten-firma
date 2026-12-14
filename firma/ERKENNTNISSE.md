@@ -13,6 +13,8 @@ Was hat funktioniert, was nicht, und warum? Die rechte Hand liest das vor jeder 
 - 2026-12-14: Physik-Balance in Roblox lässt sich nicht per Zahlendrehen allein einstellen, wenn das Modell eine harte Schwelle hat (gleiche Kraft auf alle Blöcke + Haftreibung = alles oder nichts). Erst das Modell prüfen, dann die Werte. Jede Prüfrunde des pruefer kostet ca. 80k Tokens.
 - 2026-12-14: Kokoro-TTS klingt bei energischen Figuren gut, wird aber durch starkes Nachbearbeiten (Zeitdehnung, Tonhöhe, Modulation) robotisch. Charakter über Stimmwahl und Text erzeugen, nicht über Effekte.
 - 2026-12-14: Agenten-Berichte nicht blind übernehmen: einmal wurden Platzhalter-Dateien gemeldet, die nicht existierten, und ein JSON-Eintrag war ungültig. Nach jedem Agenten selbst nachsehen und check-data laufen lassen.
+- 2026-12-14: Fachbegriffe (z. B. Benchmark-ETF SPUS) in Freigaben immer in einem Satz erklären: Harun hat Freigabe 17 zuerst nicht verstanden, erst die Erklärung "wird nicht gekauft, nur Messlatte" hat sie lösbar gemacht.
+- 2026-12-14: Auf dem Desktop-PC startet `python` die Store-Attrappe und hängt. Immer D:/Programme/python312/python.exe verwenden.
 
 ## Offene Fragen
 - 2026-12-14: Konditionen von Poki, GameDistribution und Steam-Anteil sind nicht auf Primärquellen belegt; Zahlen daraus nur als Vermutung nutzen.

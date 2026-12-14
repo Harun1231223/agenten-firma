@@ -40,7 +40,7 @@
           "status": "offen"
         }
       ],
-      "naechsterSchritt": "risiko-manager schreibt Kriterien T0–T4 inkl. Verlustgrenzen (Benchmark SPUS steht), Harun bestätigt; danach baut der trading-entwickler das Bot-Gerüst mit Paper-Geld",
+      "naechsterSchritt": "Harun bestätigt Kriterien und Verlustgrenzen (Freigabe 20); danach baut der trading-entwickler das Bot-Gerüst mit Paper-Geld",
       "bewertung": "weiter",
       "notiz": "Erweiterter Bot-Auftrag vom 14.12. in bereiche/trading/AUFTRAG-BOT.md. Nur halal-konforme Anlagen, Paper-Geld zuerst. Grundsatzfrage Nr. 2 erst vor T3 nötig."
     },

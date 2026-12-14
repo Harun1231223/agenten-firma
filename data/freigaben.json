@@ -363,6 +363,24 @@
       "antwort": "Bestätigen",
       "beantwortetAm": "2026-12-14",
       "erledigtAm": "2026-12-14"
+    },
+    {
+      "id": 20,
+      "datum": "2026-12-14",
+      "typ": "Entscheidung",
+      "bereich": "trading",
+      "titel": "Trading-Kriterien T0–T4 und Verlustgrenzen bestätigen",
+      "beschreibung": "Entwurf des risiko-managers in bereiche/trading/risiko/KRITERIEN.md. Fragen: (1) Passen die Verlustgrenzen (Risiko pro Trade 0,5 % Day / 1 % Swing, Tagesverlust 1,5 % / 3 %, ab 7,5 % Rückgang halbes Risiko, bei 15 % Not-Stopp, den nur du aufhebst)? (2) Passen 5.000 $ als Paper-Kapital, und wie hoch wird das echte Kapital ungefähr? (3) Ist „besser als SPUS“ = mindestens +2 Prozentpunkte pro Jahr nach allen Kosten richtig? (4) Not-Aus beim Swing: alles verkaufen oder nur neue Käufe stoppen? (5) Falls der Broker Zinsen auf Bargeld zahlt: ablehnen, spenden oder anders lösen?",
+      "text": null,
+      "datei": "bereiche/trading/risiko/KRITERIEN.md",
+      "prioritaet": "hoch",
+      "dringendBis": "2026-12-23",
+      "status": "offen",
+      "optionen": [
+        "Bestätigen",
+        "Bestätigen mit Änderungen",
+        "Ablehnen"
+      ]
     }
   ]
 }
