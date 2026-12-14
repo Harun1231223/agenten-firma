@@ -63,7 +63,16 @@ Die rechte Hand ist die Hauptsitzung und verteilt die Arbeit, weil Subagenten ke
 ## Befehle
 /arbeitstag (mit Kontingent-Planung), /briefing (ein Abschnitt pro Bereich), /bereich <name>, /trading-status, /dashboard, dazu die bestehenden Befehle.
 
-## Noch offene Schritte (Stand 14.12.2026)
+## Erledigte Startschritte (Stand 14.12.2026, alle erledigt)
 - Harun höchstens 8 Fragen in EINER Nachricht stellen: Startkapital fürs Trading, Markt und Handelszeiten, Halal-Standard, Budget für Gebühren und Server, PC (Betriebssystem, Leistung), vorhandene Konten, bevorzugte Genres und Humor, ob er seine Stimme für Videos nutzt.
 - Konkreter Plan für die ersten 2 Wochen.
 - Alles, was Harun tun muss, in firma/FREIGABEN.md eintragen.
+
+## Feste Arbeitsregeln von Harun (gelten in jeder Sitzung, auf jedem Gerät)
+Diese Regeln standen vorher nur im Gedächtnis von Claude auf dem Laptop. Hier sind sie dauerhaft gesichert.
+
+1. **Etappen statt Großauftrag (2026-12-14):** Große Aufträge in Etappen abarbeiten. Nach jeder Etappe kurz berichten (was gefehlt hat, was behoben ist, was offen ist) und auf Haruns OK warten, nicht ungefragt mit der nächsten Etappe weitermachen. Den Gesamtauftrag immer aus dieser Datei lesen, nicht aus dem Gedächtnis. Grund: Eine Sitzung ist an einem zu großen Auftrag hängen geblieben, und der Auftrag war danach weg, weil er nur im Chat stand.
+2. **Gewinn vor Kosten (2026-12-14):** Plattformen, Wege und Ideen nach dem besten belegten Weg zu Gewinn bewerten, nicht nach dem billigsten. Kosten sind nur ein Faktor. Kostet der beste Weg Geld, wird eine Geld-Freigabe mit Zahlen vorgeschlagen, statt ihn auszuschließen. Das Budget aus `firma/STRATEGIE.md` gilt weiter. Aufträge an den `rechercheur` immer so formulieren: „bester Weg zu Gewinn, mit Belegen“. Grund: Die erste Plattform-Recherche hat Browser-Spiele nur empfohlen, weil sie 0 € kosten, ohne Beleg, dass man damit Geld verdient.
+3. **Ehrlich sagen, was belegt ist:** Empfehlungen immer mit dem Hinweis, ob sie auf Zahlen oder nur auf Vermutungen beruhen. Harun fragt nach, wenn das fehlt.
+4. **Ein Gerät, Stand über GitHub:** Gearbeitet wird auf dem Desktop-PC. Der Stand liegt im privaten Repository `Harun1231223/agenten-firma`. Vor einem Gerätewechsel `git push`, danach auf dem anderen Gerät `git pull`.
+
