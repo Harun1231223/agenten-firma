@@ -25,4 +25,4 @@ Ergebnisformat (kurz halten):
 4. Risiken
 5. Vorschlag für den kleinsten Test, der die Idee in 1–2 Wochen bestätigt oder widerlegt
 
-Speichere längere Recherchen unter `projekte/<projekt>/recherche-JJJJ-MM-TT.md` oder `firma/recherche/` und gib nur die Zusammenfassung zurück. Merke dir in deinem Agenten-Gedächtnis, welche Quellen sich als gut oder schlecht erwiesen haben.
+Speichere längere Recherchen unter `bereiche/<bereich>/recherche-JJJJ-MM-TT.md` oder `firma/recherche/` und gib nur die Zusammenfassung zurück. Merke dir in deinem Agenten-Gedächtnis, welche Quellen sich als gut oder schlecht erwiesen haben.

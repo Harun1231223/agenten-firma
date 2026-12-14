@@ -39,7 +39,7 @@ Jeder Bereich hat eine `ROADMAP.md` (Stufen mit Kriterien, Frist, Abbruchkriteri
 | `rechercheur` | Plattformen, Gebühren, Broker, Halal-Standards, Recht (als Fakten, nicht als Urteil) | Sonnet |
 | `trading-quant` | Strategie, Backtests, Paper-Bot, Halal-Screening-Code | Opus |
 | `risiko-manager` | unabhängige Kriterien und Prüfung T0–T4, Halal-Kontrolle, nie Strategie-Code | Opus |
-| `game-designer` | Spiel- und App-Konzepte, Prototyp-Umfang, Plattformwahl | Sonnet |
+| `game-designer` | Spiel- und App-Konzepte, Prototyp-Umfang, Plattformwahl, Store-Texte (Steam-Seite, Roblox, itch.io, App Stores) | Sonnet |
 | `game-entwickler` | Spiele bauen (Godot, Roblox/Rojo, Browser) | Sonnet |
 | `app-entwickler` | Apps bauen (Expo/EAS, AdMob mit Einwilligung) | Sonnet |
 | `youtube-autor` | Writers' Room: Geschichten, Gags, Skripte, pflegt die Bibel | Opus |
@@ -51,6 +51,19 @@ Jeder Bereich hat eine `ROADMAP.md` (Stufen mit Kriterien, Frist, Abbruchkriteri
 | `kommunikation` | sendefertige schriftliche Nachrichten | Sonnet |
 
 **Unabhängigkeit:** Niemand prüft seine eigene Arbeit. Der `trading-quant` gibt nie eine Stufe frei. Der `youtube-autor` beurteilt nie sein eigenes Skript.
+
+**Texte nach außen:** Store-Texte und Spielseiten schreibt der `game-designer`, Titel, Beschreibungen und Thumbnails für YouTube der `youtube-autor` (zusammengestellt vom `animationsstudio` in `upload.md`), TikTok-Texte das `tiktok-team`, Nachrichten an Menschen die `kommunikation`. Der `pruefer` prüft alles davor, Harun veröffentlicht.
+
+## Befehle (`.claude/skills/`)
+
+| Befehl | Wofür |
+|---|---|
+| `/arbeitstag [Min]` | Arbeitssitzung mit Kontingent-Planung |
+| `/briefing` | Wochenbriefing, ein Abschnitt pro Bereich, Kontingent-Vorschlag |
+| `/bereich <name>` | Stand eines Bereichs (trading, spiele, youtube, tiktok, apps) |
+| `/trading-status` | Prüfung durch den risiko-manager: Stufe, Kriterien, Benchmark, Sicherheit |
+| `/dashboard` | Dashboard starten (`handy` für WLAN) |
+| `/freigaben`, `/zahlen`, `/antwort`, `/idee`, `/scouting`, `/projekt-start` | Freigaben abarbeiten, Zahlen eintragen, Nachrichten beantworten, Ideen bewerten, Scouting, Projekt anlegen |
 
 ## Kontingent-Planung
 

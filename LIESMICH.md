@@ -1,16 +1,21 @@
 # Agenten-Firma: Anleitung
 
-Dein eigenes Team aus Claude-Agenten in einem Ordner. Die Hauptsitzung ist deine **rechte Hand**. Sie plant, verteilt Arbeit an sechs Fach-Agenten und hält dich auf dem Laufenden. Alles, was nach außen geht, bereitet sie vor, und du sendest es selbst.
+Dein eigenes Team aus Claude-Agenten in einem Ordner. Die Hauptsitzung ist deine **rechte Hand**. Sie plant, verteilt Arbeit an 13 Fach-Agenten in vier Bereichen (Trading, Spiele, Content, Apps) und hält dich auf dem Laufenden. Alles, was nach außen geht, bereitet sie vor, und du sendest es selbst.
 
 ```
 agenten-firma/
 ├── CLAUDE.md               ← Verfassung: Rollen, Regeln, Ablauf (liest Claude immer zuerst)
 ├── .claude/
-│   ├── agents/             ← das Team: rechercheur, entwickler, pruefer, kommunikation, marketing, content-produzent
-│   └── skills/             ← deine Befehle: /arbeitstag, /briefing, /scouting, /idee, ...
-├── firma/                  ← Gedächtnis der Firma: Strategie, Ideen, Zahlen, Freigaben
-├── projekte/_vorlage/      ← Vorlage für jedes neue Projekt
-└── postausgang/            ← sendefertige Mails und Nachrichten für dich
+│   ├── agents/             ← das Team (13 Agenten, Liste in CLAUDE.md)
+│   └── skills/             ← deine Befehle: /arbeitstag, /briefing, /bereich, /trading-status, /dashboard, ...
+├── firma/                  ← AUFTRAG, Strategie, Ideen, Freigaben, Entscheidungen, Briefings, Recherche
+├── bereiche/               ← trading/, spiele/, youtube/, tiktok/, apps/ (je ROADMAP und KENNZAHLEN),
+│                             _vorlage-projekt/ für neue Spiele und Apps
+├── universum/BIBEL.md      ← Welt und Figuren für alle Bereiche
+├── data/                   ← Zahlen und Status als JSON (einzige Quelle fürs Dashboard)
+├── dashboard/              ← dein Dashboard (npm run dashboard)
+├── postausgang/            ← sendefertige Nachrichten für dich
+└── archiv/                 ← alte Stände
 ```
 
 ## 1. Einrichten (einmalig, ca. 45–60 Minuten)
@@ -57,20 +62,23 @@ Schau in deinen Vertrag fürs Praxissemester, ob du eine Nebentätigkeit melden 
 - Claude-App auf dem iPhone mit demselben Konto anmelden und Benachrichtigungen erlauben. Dort siehst du die Läufe der geplanten Aufgabe. Details: https://code.claude.com/docs/en/mobile
 
 **Schritt 8: Konten erst bei Bedarf**
-YouTube-, TikTok-, Etsy- oder andere Konten legst du erst an, wenn ein Projekt sie wirklich braucht. Die rechte Hand trägt das dann in `firma/FREIGABEN.md` ein. Werkzeuge für Videos (z. B. ffmpeg, Remotion) installiert der Content-Produzent beim ersten Video-Projekt selbst, nach deiner Bestätigung im Terminal.
+YouTube-, TikTok-, Roblox-, Steam-, Store- oder Broker-Konten legst du erst an, wenn ein Projekt sie wirklich braucht. Die rechte Hand trägt das dann in `firma/FREIGABEN.md` ein. Werkzeuge für Videos (z. B. ffmpeg, Remotion) installiert das Animationsstudio beim ersten Video selbst, nach deiner Bestätigung im Terminal.
 
 ## 2. Deine Befehle
 
 | Befehl | Wofür |
 |---|---|
-| `/arbeitstag 60` | Normale Arbeitssitzung: Die rechte Hand wählt die wichtigste Aufgabe für 60 Minuten und verteilt sie an das Team |
-| `/briefing` | Wochenbriefing mit Stand, Zahlen, deinen To-dos, Chancen und Empfehlung |
-| `/scouting` | Neue Chancen und Trends recherchieren und bewerten |
-| `/idee <Idee>` | Eine eigene Idee ehrlich bewerten lassen |
-| `/projekt-start <name>` | Ein Projekt als Experiment mit Frist und Abbruchkriterium anlegen |
+| `/arbeitstag 60` | Arbeitssitzung: Die rechte Hand plant mit dem Wochen-Kontingent, wählt die wichtigste Aufgabe und verteilt sie |
+| `/briefing` | Wochenbriefing mit einem Abschnitt pro Bereich, deinen To-dos und dem Kontingent für nächste Woche |
+| `/bereich spiele` | Stand eines Bereichs (trading, spiele, youtube, tiktok, apps) |
+| `/trading-status` | Der unabhängige Risiko-Manager prüft Stufe, Kriterien, Benchmark und Sicherheit des Bots |
+| `/dashboard` | Dashboard starten (`/dashboard handy` fürs iPhone im WLAN) |
 | `/freigaben` | Alles anzeigen, was du senden, freigeben oder entscheiden musst, mit fertigen Texten |
-| `/antwort <Mail>` | Eine eingegangene Mail einfügen und die Antwort sendefertig bekommen |
-| `/zahlen` | Die echten Zahlen der Woche eintragen |
+| `/zahlen` | Die echten Zahlen der Woche eintragen (YouTube Studio, TikTok, Stores, Pro-Limit) |
+| `/antwort <Nachricht>` | Eine eingegangene Nachricht einfügen und die Antwort sendefertig bekommen |
+| `/idee <Idee>` | Eine Idee innerhalb der vier Bereiche ehrlich bewerten lassen |
+| `/scouting` | Chancen, Trends und Regeländerungen in den vier Bereichen recherchieren |
+| `/projekt-start spiele <name>` | Ein Spiel- oder App-Projekt als Experiment mit Frist und Abbruchkriterium anlegen |
 
 ## 3. Wochenrhythmus (Vorschlag)
 
@@ -102,7 +110,8 @@ Sende nichts nach außen und gib kein Geld aus.
 
 ## 5. Pro-Kontingent schonen
 
-- `rechercheur`, `pruefer`, `kommunikation` und `marketing` laufen auf Sonnet, das schont das Kontingent. `entwickler` und `content-produzent` nutzen das Modell der Hauptsitzung (`model: inherit`), weil Code und Medien dort mehr Qualität brauchen. Ändern kannst du das in `.claude/agents/*.md` in der Zeile `model:`.
+- Ausführende Agenten laufen auf Sonnet. Nur `trading-quant`, `risiko-manager`, `youtube-autor` und `skript-doktor` nutzen Opus, weil es dort auf Qualität ankommt. Ändern kannst du das in `.claude/agents/*.md` in der Zeile `model:`.
+- Pro Woche höchstens zwei Fokusbereiche, der Plan steht in `data/kontingent.json` und im Dashboard.
 - Lieber eine fokussierte Sitzung als viele kleine Nachfragen.
 - Mit `/usage` in Claude Code siehst du, wie viel du verbraucht hast.
 - Wenn du regelmäßig ans Limit stößt **und** die Firma Geld verdient, ist das das Signal für ein Upgrade (siehe Upgrade-Regel in STRATEGIE.md).
@@ -110,7 +119,7 @@ Sende nichts nach außen und gib kein Geld aus.
 ## 6. Ausbaustufen, wenn es läuft
 
 1. **Mail-Entwürfe direkt im Postfach:** Mit einem Mail-Connector (MCP) kann der Kommunikations-Agent Entwürfe direkt in deinem Postfach anlegen, und du klickst nur noch auf „Senden“. Lass das Senden selbst trotzdem bei dir.
-2. **Weitere geplante Aufgaben:** z. B. täglich um 7 Uhr neue Anfragen auf Plattformen sammeln oder wöchentlich prüfen, ob die Kunden-Websites erreichbar sind.
+2. **Weitere geplante Aufgaben:** z. B. wöchentlich die Halal-Liste prüfen lassen oder Kommentare und Spieler-Feedback sammeln.
 3. **Neue Rollen**, sobald ein Projekt sie braucht: z. B. `support` für Kundenfragen, `buchhaltung` für Rechnungsentwürfe, `seo` für Websites. Neue Datei in `.claude/agents/` anlegen, und die rechte Hand in CLAUDE.md über die neue Rolle informieren.
 4. **24/7-Dienste für Kunden** (z. B. ein KI-Telefonassistent) laufen nicht über dein Abo, sondern über die Claude-API mit Abrechnung nach Verbrauch. Erst angehen, wenn ein Kunde dafür bezahlt.
 

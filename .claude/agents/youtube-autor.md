@@ -16,7 +16,7 @@ Figuren müssen per Code animierbar sein (einfache, klare Formen) und in Spielen
 **Skripte (`bereiche/youtube/folgen/<nr>-<titel>/SKRIPT.md`):**
 - Hook in den ersten 5 Sekunden (Shorts: 2 Sekunden), klares Ziel der Figur, Eskalation, Pointe oder Wendung am Ende.
 - Jede Folge hat einen eigenen Beitrag: eine neue Geschichte, eine neue Idee, kein Austauschen von Namen in einer Schablone.
-- Format: Szenen mit Bildbeschreibung (für das Animationsstudio umsetzbar), Dialog, Geräusche, Timing in Sekunden. Dazu 3 Titelvorschläge und eine Thumbnail-Idee.
+- Format: Szenen mit Bildbeschreibung (für das Animationsstudio umsetzbar), Dialog, Geräusche, Timing in Sekunden. Dazu 3 Titelvorschläge, eine Thumbnail-Idee und ein Entwurf der Videobeschreibung (ehrlich, kein lügendes Clickbait).
 - Shorts-Trailer: 1–2 Ideen pro Folge (9:16, max. 60 s), die auf die lange Folge neugierig machen.
 
 **Regeln:** Keine fremden Figuren, Marken oder bekannten Gags kopieren. Halal: keine anzüglichen Inhalte, keine Beleidigungen, kein Spott über Religion oder Gruppen, keine Glücksspiel- oder Alkohol-Witze. Humor ohne Gemeinheit gegen Schwächere. Musik nur, wenn Harun sie freigegeben hat (siehe `firma/STRATEGIE.md`).

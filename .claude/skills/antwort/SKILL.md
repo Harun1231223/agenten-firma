@@ -1,6 +1,6 @@
 ---
 name: antwort
-description: Harun fügt eine eingegangene Mail oder Nachricht ein. Der Kommunikations-Agent fasst sie zusammen und bereitet die Antwort sendefertig vor.
+description: Harun fügt eine eingegangene Nachricht ein (Mail, Kommentar, Spieler-Feedback, Store-Support). Der Kommunikations-Agent fasst sie zusammen und bereitet die Antwort sendefertig vor.
 argument-hint: "<eingefügte Nachricht>"
 disable-model-invocation: true
 ---
@@ -9,7 +9,7 @@ Harun hat diese Nachricht erhalten:
 
 $ARGUMENTS
 
-1. Ordne sie einem Projekt und Kontakt zu (siehe `postausgang/gesendet/` und die Projektordner).
-2. Lass den `kommunikation`-Agenten die Antwort sendefertig vorbereiten, mit Zusammenfassung in einem Satz, empfohlener Reaktion und fertigem Text.
-3. Wenn die Nachricht einen Auftrag, einen Preis oder eine Frist enthält, aktualisiere `PROJEKT.md`, `firma/KENNZAHLEN.md` und `firma/FREIGABEN.md`.
-4. Gib Harun den fertigen Antworttext direkt in deiner Antwort aus.
+1. Ordne sie einem Bereich (trading, spiele, youtube, tiktok, apps, firma) und, falls passend, einem Projekt aus `data/projekte.json` zu. Frühere Nachrichten stehen in `postausgang/gesendet/`.
+2. Lass den `kommunikation`-Agenten die Antwort sendefertig vorbereiten: Zusammenfassung in einem Satz, empfohlene Reaktion, fertiger Text. Nur schriftlich, keine Telefonate oder Calls.
+3. Enthält die Nachricht eine Frist, einen Preis, eine Entscheidung oder Feedback mit Zahlen, aktualisiere die passende Datei in `data/` (z. B. `freigaben.json`, `projekte.json` → `tests`) und die `ROADMAP.md` des Bereichs. Danach `npm run check-data`.
+4. Trag die Antwort als Freigabe vom Typ „Senden“ in `data/freigaben.json` und `firma/FREIGABEN.md` ein und gib Harun den fertigen Text direkt in deiner Antwort aus.
