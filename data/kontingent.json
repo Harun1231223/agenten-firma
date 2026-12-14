@@ -1,0 +1,18 @@
+{
+  "wochen": [
+    {
+      "woche": "2026-12-14",
+      "fokus": ["spiele", "youtube"],
+      "verteilung": [
+        { "bereich": "spiele", "anteil": 35, "aufgaben": "Plattform-Recherche, Konzept, Prototyp-Start" },
+        { "bereich": "youtube", "anteil": 35, "aufgaben": "Serienbibel und Gutachten" },
+        { "bereich": "trading", "anteil": 20, "aufgaben": "T0-Recherche" },
+        { "bereich": "firma", "anteil": 10, "aufgaben": "Rechtsfragen sammeln, Dashboard-Pflege" },
+        { "bereich": "tiktok", "anteil": 0, "aufgaben": "ruht bis Prototyp" },
+        { "bereich": "apps", "anteil": 0, "aufgaben": "ruht" }
+      ],
+      "proLimitErreicht": null
+    }
+  ],
+  "empfehlung": "Diese Woche: Harun beantwortet die 8 Fragen. Danach Serienbibel und Spielplattform festlegen, Trading-Recherche läuft nebenher."
+}

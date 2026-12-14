@@ -1,0 +1,8 @@
+{
+  "eintraege": [
+    { "zeit": "2026-12-13T20:00:00", "agent": "rechercheur", "bereich": "firma", "text": "Erstes Scouting: 8 Kandidaten und 8 verworfene Ideen bewertet" },
+    { "zeit": "2026-12-14T10:00:00", "agent": "rechte-hand", "bereich": "firma", "text": "Scouting-Kandidaten nach Haruns Entscheidung verworfen" },
+    { "zeit": "2026-12-14T10:30:00", "agent": "rechte-hand", "bereich": "firma", "text": "Firma auf vier Bereiche umgebaut: 13 Agenten, Roadmaps, Universum-Bibel, data/" },
+    { "zeit": "2026-12-14T12:00:00", "agent": "rechte-hand", "bereich": "firma", "text": "Dashboard gebaut (Next.js) und geprüft" }
+  ]
+}

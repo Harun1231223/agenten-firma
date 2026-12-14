@@ -1,0 +1,51 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-sans: "Inter", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, "SF Pro Text", sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, monospace;
+  --color-bg: #09090b;
+  --color-panel: #111114;
+  --color-panel-2: #18181c;
+  --color-line: #26262c;
+  --color-muted: #8b8b96;
+  --color-trading: #34d399;
+  --color-spiele: #a78bfa;
+  --color-youtube: #f87171;
+  --color-tiktok: #22d3ee;
+  --color-apps: #fbbf24;
+  --color-firma: #a1a1aa;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: var(--color-bg);
+  color: #e4e4e7;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-image:
+    radial-gradient(60rem 30rem at 10% -10%, rgb(167 139 250 / 0.07), transparent 60%),
+    radial-gradient(50rem 25rem at 110% 0%, rgb(34 211 238 / 0.05), transparent 60%);
+  background-attachment: fixed;
+}
+
+.scroll-dünn {
+  scrollbar-width: thin;
+  scrollbar-color: #2a2a31 transparent;
+}
+
+/* iPhone: Platz für die untere Navigation und den Home-Indikator */
+.pb-safe {
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+}
+@media (min-width: 768px) {
+  .pb-safe {
+    padding-bottom: 2rem;
+  }
+}

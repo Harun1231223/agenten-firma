@@ -1,0 +1,35 @@
+{
+  "metriken": [
+    { "id": "harun_stunden", "bereich": "firma", "name": "Stunden Harun", "einheit": "h" },
+    { "id": "umsatz", "bereich": "firma", "name": "Umsatz", "einheit": "€" },
+    { "id": "kosten", "bereich": "firma", "name": "Kosten", "einheit": "€" },
+    { "id": "veroeffentlicht", "bereich": "firma", "name": "Veröffentlichungen", "einheit": "" },
+    { "id": "spiele_spieler", "bereich": "spiele", "name": "Spieler", "einheit": "" },
+    { "id": "spiele_wunschlisten", "bereich": "spiele", "name": "Wunschlisten", "einheit": "" },
+    { "id": "youtube_aufrufe", "bereich": "youtube", "name": "YouTube-Aufrufe", "einheit": "" },
+    { "id": "youtube_abos", "bereich": "youtube", "name": "Abonnenten", "einheit": "" },
+    { "id": "tiktok_aufrufe", "bereich": "tiktok", "name": "TikTok-Aufrufe", "einheit": "" },
+    { "id": "tiktok_follower", "bereich": "tiktok", "name": "TikTok-Follower", "einheit": "" },
+    { "id": "tiktok_linkklicks", "bereich": "tiktok", "name": "Link-Klicks", "einheit": "" },
+    { "id": "apps_downloads", "bereich": "apps", "name": "Downloads", "einheit": "" }
+  ],
+  "wochen": [
+    {
+      "woche": "2026-12-14",
+      "werte": {
+        "harun_stunden": null,
+        "umsatz": 0,
+        "kosten": 0,
+        "veroeffentlicht": 0,
+        "spiele_spieler": null,
+        "spiele_wunschlisten": null,
+        "youtube_aufrufe": null,
+        "youtube_abos": null,
+        "tiktok_aufrufe": null,
+        "tiktok_follower": null,
+        "tiktok_linkklicks": null,
+        "apps_downloads": null
+      }
+    }
+  ]
+}

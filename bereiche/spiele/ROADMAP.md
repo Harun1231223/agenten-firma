@@ -1,0 +1,25 @@
+# Bereich Spiele
+
+**Status:** S0 Plattformwahl und Konzept
+**Verantwortlich:** `rechercheur` (Plattformen, Gebühren), `game-designer` (Konzept), `game-entwickler` (Bau), `pruefer` (Test)
+**Messgrößen:** `KENNZAHLEN.md`, Werte in `data/kennzahlen.json`
+
+Wichtig aus dem ersten Scouting (2026-12-13): Bei Roblox ist die Auszahlungsschwelle (DevEx) hoch, und die übliche Monetarisierung über Zufalls-Items fällt durch den Halal-Filter. Auf itch.io bekommen Spiele im Median nur wenige Aufrufe. Deshalb hat jede Stufe ein hartes Abbruchkriterium.
+
+## Stufen
+
+| Stufe | Ziel | Kriterien zum Weitergehen | Frist | Abbruchkriterium |
+|---|---|---|---|---|
+| **S0 Plattform und Konzept** | Begründete Wahl Roblox/Steam/Mobile/Browser, ein Konzept | Recherche mit aktuellen Gebühren und Auszahlungsregeln, `KONZEPT.md` mit Prototyp-Umfang für 1–2 Wochen, Harun hat Plattform und Konzept bestätigt | 2026-12-21 | – |
+| **S1 Prototyp** | spielbare Kern-Schleife | Startet nach `STARTEN.md`, Kern-Mechanik spielbar, Prüfer-Urteil „bereit“, Harun hat 10 Minuten gespielt und bewertet (Spaß 1–5) | 2027-01-04 | Harun bewertet den Spaß mit ≤ 2 nach zwei Iterationen: Konzept verwerfen, neues aus S0 |
+| **S2 Erste echte Nutzer** | Fremde spielen es | Veröffentlicht nach Freigabe (z. B. Browser/itch.io, Roblox privat → öffentlich, Steam-Seite für Wunschlisten), ≥ 100 Spieler oder ≥ 100 Wunschlisten, Median-Spielzeit gemessen | 2027-02-28 | < 30 Spieler bzw. Wunschlisten trotz TikTok-Begleitung bis Frist |
+| **S3 Erste Einnahmen** | erster Euro | Halal-konforme Monetarisierung (Kaufpreis, kosmetische Käufe ohne Zufall, Werbung mit Einwilligung) aktiv, erste Einnahme belegt | 2027-05-31 | 0 € bis Frist bei ≥ 500 Spielern: Monetarisierung oder Spiel überdenken |
+| **S4 Ausbau** | wiederholbar | Einnahmen pro Monat steigen 2 Monate in Folge, Ausbau nur mit Zahlen begründet | laufend | 3 Monate ohne Wachstum |
+
+## Plattform-Prinzipien
+- Roblox: kindgerecht, keine Lootboxen, keine manipulative Monetarisierung, Rojo für Code als Dateien prüfen.
+- Steam/PC: kostenlose Engine (Godot), Steam-Seite früh für Wunschlisten (Gebühr nur nach Freigabe).
+- Browser/Mobile: geringste Hürde für einen ersten Test.
+
+## Log
+- 2026-12-14: Bereich angelegt

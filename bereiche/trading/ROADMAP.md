@@ -1,0 +1,33 @@
+# Bereich Trading: Daytrading-Bot mit Halal-Filter
+
+**Status:** T0 (Recherche), nebenher
+**Verantwortlich:** `trading-quant` (baut), `risiko-manager` (prüft und urteilt), `rechercheur` (T0). Live schaltet nur Harun.
+**Messgrößen:** `KENNZAHLEN.md`. Werte stehen in `data/trading.json` und `data/kennzahlen.json`.
+
+## Vorbedingung vor T1 (Halal-Grundsatzfrage)
+Ob häufiges Daytrading (Kauf und Verkauf am selben Tag, teils vor der Lieferung der Aktie bei Abwicklung T+1) mit dem Verbot der Spekulation in `firma/STRATEGIE.md` vereinbar ist, wird unter Gelehrten unterschiedlich beantwortet. **Harun entscheidet das** (Frage in `firma/FREIGABEN.md`). Mögliche Antworten: Daytrading erlaubt / nur Swing-Trading mit Haltedauer ≥ 1 Tag / Bereich beenden.
+
+## Stufen
+
+| Stufe | Ziel | Kriterien zum Weitergehen | Frist | Abbruchkriterium |
+|---|---|---|---|---|
+| **T0 Recherche** | Fakten für die Entscheidung | Bericht `t0-recherche.md` mit: Markt und Handelszeiten (MEZ), ≥ 2 Broker mit API für Wohnsitz Deutschland inkl. Gebühren, Cash-Konto ohne Margin möglich?, Regeln (PDT, Abwicklung T+1, Free-Riding), Datenquellen mit Kosten, Vergleich Zoya/Musaffa/eigene Berechnung, Vorschlag Halal-Standard, Steuerfragen als Rechtsfragen. Harun hat Standard, Markt und Grundsatzfrage bestätigt. `risiko/KRITERIEN.md` von Harun bestätigt. | 2027-01-10 | Kein Broker erlaubt Cash-Konto ohne Margin mit API für Wohnsitz DE, oder Harun verneint die Grundsatzfrage |
+| **T1 Backtest** | Strategie mit Vorteil nach Kosten finden | Kriterien aus `risiko/KRITERIEN.md` erfüllt, Pflicht: Out-of-Sample und Walk-Forward nach allen Kosten besser als Halal-ETF kaufen und halten. Gutachten des Risiko-Managers „erfüllt“. | 2027-03-14 | Nach den in KRITERIEN.md festgelegten maximal getesteten Strategie-Varianten schlägt keine die Benchmark Out-of-Sample. Dann Empfehlung: Beenden |
+| **T2 Paper-Trading** | Bestätigung unter echten Bedingungen | ≥ 3 Monate, Mindestzahl Trades laut KRITERIEN.md, Abweichung zum Backtest in der festgelegten Spanne, weiter besser als Benchmark, alle Sicherheitsfunktionen getestet | ≥ 3 Monate nach Start T2 | Benchmark nach Kosten nicht geschlagen oder Drawdown-Grenze verletzt |
+| **T3 Live klein** | Echte Ausführung mit kleinem Betrag (Harun legt fest) | Mehrere Monate stabil, Kriterien wie T2 mit echten Füllungen | festgelegt bei Start | Tagesverlust-/Drawdown-Grenze verletzt oder Benchmark verfehlt |
+| **T4 Erhöhung** | Betrag schrittweise erhöhen | nur mit ausdrücklicher Zustimmung von Harun | – | wie T3 |
+
+## Sicherheit (gilt ab T1 im Code)
+Maximaler Einsatz pro Trade, Tagesverlust-Limit, maximale offene Positionen, Not-Aus-Schalter, `.env` nur lokal (`.gitignore`), Schlüssel ohne Auszahlungsrecht, jeder Trade mit Begründung im Log. Nur Long-Käufe von Aktien der aktuellen Halal-Liste, keine Derivate, kein Margin, keine Leerverkäufe, keine Zinserträge.
+
+## Halal-Liste
+- Standard: wird in T0 vorgeschlagen, gilt erst nach Haruns Bestätigung (`halal/STANDARD.md`).
+- Aktualisierung automatisch, mindestens nach jeder Quartalszahlen-Saison. Ergebnis: `data/halal-liste.json`.
+- Fällt eine Aktie raus: kein Neukauf mehr. Abbau bestehender Positionen nach der von Harun bestätigten Regel.
+- Zweifelsfälle und weitere Branchen (z. B. Waffen) sind Fragen für Harun.
+
+## Wo der Bot läuft
+Offen (Frage an Harun): eigener PC zu den Handelszeiten oder Server (nur nach Kostenfreigabe).
+
+## Log
+- 2026-12-14: Bereich angelegt

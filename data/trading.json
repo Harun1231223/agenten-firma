@@ -1,0 +1,18 @@
+{
+  "stufe": "T0",
+  "benchmark": { "name": "Halal-ETF (noch festzulegen)", "symbol": null },
+  "kriterienBestaetigt": false,
+  "kriterien": [
+    { "stufe": "T1", "kriterium": "Rendite nach allen Kosten besser als Halal-ETF halten (Out-of-Sample)", "ziel": "> Benchmark", "wert": null, "status": "ungeprueft" },
+    { "stufe": "T1", "kriterium": "Walk-Forward-Test bestanden", "ziel": "laut KRITERIEN.md", "wert": null, "status": "ungeprueft" },
+    { "stufe": "T1", "kriterium": "Keine Look-Ahead- und Survivorship-Fehler (Gutachten Risiko-Manager)", "ziel": "keine Befunde", "wert": null, "status": "ungeprueft" },
+    { "stufe": "T1", "kriterium": "Halal-Filter im Backtest aktiv und zeitpunktgenau", "ziel": "ja", "wert": null, "status": "ungeprueft" },
+    { "stufe": "T2", "kriterium": "Paper-Trading mindestens 3 Monate", "ziel": "≥ 3 Monate", "wert": null, "status": "ungeprueft" },
+    { "stufe": "T2", "kriterium": "Harte Limits und Not-Aus getestet", "ziel": "Tests grün", "wert": null, "status": "ungeprueft" },
+    { "stufe": "T2", "kriterium": "Schlüssel ohne Auszahlungsrecht, .env in .gitignore", "ziel": "ja", "wert": null, "status": "ungeprueft" }
+  ],
+  "kennzahlen": { "backtest": null, "paper": null, "live": null },
+  "kurven": { "backtest": [], "paper": [] },
+  "trades": [],
+  "hinweis": "Noch kein Code und keine Ergebnisse. Die Kriterien legt der risiko-manager nach T0 fest, Harun bestätigt sie."
+}

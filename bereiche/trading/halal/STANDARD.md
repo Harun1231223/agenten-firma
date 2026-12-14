@@ -1,0 +1,21 @@
+# Halal-Screening-Standard
+
+**Status: noch nicht bestätigt.** Vorschlag folgt aus der T0-Recherche (z. B. AAOIFI Standard Nr. 21 in aktueller Fassung, mit Schwellen für Verschuldung, zinstragende Anlagen und nicht erlaubte Einnahmen). Gilt erst nach Haruns Bestätigung.
+
+## Branchenfilter (von Harun vorgegeben)
+Ausgeschlossen: Geschäft auf Zinsbasis (konventionelle Banken, Versicherungen, Kreditgeber), Alkohol, Schweinefleisch, Glücksspiel, Erwachsenenunterhaltung, Tabak.
+Offen als Frage an Harun: Waffen/Rüstung, Medien und Unterhaltung mit gemischten Inhalten, Hotels/Gastronomie mit Alkoholanteil, weitere Zweifelsfälle aus der Recherche.
+
+## Finanzkennzahlen
+Schwellen nach dem bestätigten Standard (noch offen).
+
+## Datenquelle
+Vergleich Screening-Anbieter mit API (z. B. Zoya, Musaffa) gegen eigene Berechnung aus Fundamentaldaten. Kosten nur nach Freigabe. Bei Abweichung gilt die strengere Einstufung, bis Harun entscheidet.
+
+## Aktualisierung und Abbau
+- mindestens nach jeder Quartalszahlen-Saison, automatisch
+- Aktie fällt raus: kein Neukauf
+- Abbau bestehender Positionen: Regel noch offen (Frage an Harun). Beim Daytrading ohne Übernacht-Positionen ist das meist sofort erledigt.
+
+## Reinigung (Purification)
+Ob und wie Anteile nicht erlaubter Einnahmen gespendet werden, ist eine Frage für Harun.

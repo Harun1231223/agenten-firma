@@ -1,0 +1,108 @@
+{
+  "freigaben": [
+    {
+      "id": 1,
+      "datum": "2026-12-14",
+      "typ": "Entscheidung",
+      "bereich": "firma",
+      "titel": "8 Startfragen der rechten Hand beantworten",
+      "beschreibung": "Startkapital, Markt, Halal-Grundsatzfrage, Budget, PC, Konten, Humor/Genres, Stimme. Ohne die Antworten können Serienbibel, Plattformwahl und T0 nicht abgeschlossen werden.",
+      "text": null,
+      "datei": "firma/FREIGABEN.md",
+      "prioritaet": "hoch",
+      "dringendBis": "2026-12-16",
+      "status": "offen"
+    },
+    {
+      "id": 2,
+      "datum": "2026-12-14",
+      "typ": "Entscheidung",
+      "bereich": "trading",
+      "titel": "Halal-Grundsatzfrage: Ist Daytrading für dich erlaubt?",
+      "beschreibung": "Gelehrte sind uneinig, ob häufiges Kaufen und Verkaufen am selben Tag (teils vor Lieferung der Aktie, Abwicklung T+1) Spekulation ist. Optionen: (a) Daytrading erlaubt, (b) nur Swing-Trading mit Haltedauer ≥ 1 Tag, (c) Bereich beenden. Gerne vorher bei einem Gelehrten deines Vertrauens nachfragen. Die Frage zum Kopieren steht unten.",
+      "text": "Assalamu alaikum, ich plane einen automatisierten Handel mit Aktien von Unternehmen, die nach AAOIFI-Kriterien als halal eingestuft sind (Kauf mit eigenem Geld, kein Margin, keine Leerverkäufe, keine Derivate, keine Zinserträge). Ist es erlaubt, eine Aktie am selben Tag zu kaufen und wieder zu verkaufen (Daytrading), auch wenn die Lieferung (Settlement) erst am nächsten Handelstag erfolgt? Oder sollte ich Aktien mindestens bis zur Lieferung halten? Jazakallahu khairan.",
+      "datei": "bereiche/trading/ROADMAP.md",
+      "prioritaet": "hoch",
+      "dringendBis": "2027-01-10",
+      "status": "offen"
+    },
+    {
+      "id": 3,
+      "datum": "2026-12-14",
+      "typ": "Entscheidung",
+      "bereich": "trading",
+      "titel": "Weitere Branchen im Halal-Filter: Waffen und Rüstung?",
+      "beschreibung": "Sollen Hersteller von Waffen und Rüstung ausgeschlossen werden? Weitere Zweifelsfälle (Medien mit gemischten Inhalten, Hotels mit Alkoholanteil) kommen mit der T0-Recherche.",
+      "text": null,
+      "datei": "bereiche/trading/halal/STANDARD.md",
+      "prioritaet": "mittel",
+      "dringendBis": "2027-01-10",
+      "status": "offen"
+    },
+    {
+      "id": 4,
+      "datum": "2026-12-14",
+      "typ": "Rechtsfrage",
+      "bereich": "trading",
+      "titel": "Besteuerung von Trading-Gewinnen in Deutschland",
+      "beschreibung": "Nicht raten: Abgeltungsteuer bei deutschem vs. ausländischem Broker, Steuererklärung (Anlage KAP), Verlustverrechnung, ob häufiges automatisiertes Handeln gewerblich werden kann. Ansprechpartner: Steuerberater oder Lohnsteuerhilfeverein.",
+      "text": "Ich plane, mit einem automatisierten Programm privat Aktien zu handeln (viele Trades pro Woche, Broker ggf. im Ausland, Betrag zunächst klein). Wie werden die Gewinne in Deutschland besteuert, was muss ich in der Steuererklärung angeben, und ab wann könnte das als gewerblicher Handel gelten?",
+      "datei": null,
+      "prioritaet": "mittel",
+      "dringendBis": "2027-03-14",
+      "status": "offen"
+    },
+    {
+      "id": 5,
+      "datum": "2026-12-14",
+      "typ": "Rechtsfrage",
+      "bereich": "firma",
+      "titel": "Privatsphäre: Welche Daten von dir werden öffentlich?",
+      "beschreibung": "Zu klären: Impressumspflicht bei kommerziellen YouTube- und TikTok-Kanälen und Websites (Anschrift), Händlerstatus nach EU-Recht (DSA) in Google Play und App Store (Name, Adresse, Telefon/Mail sichtbar), Angaben bei Steam und Roblox. Optionen: Geschäftsadresse oder Impressum-Service statt Wohnadresse, Postfach (meist nicht ausreichend). Der rechercheur sammelt Fakten mit Quellen, die Bewertung trifft ein Anwalt oder die IHK.",
+      "text": null,
+      "datei": null,
+      "prioritaet": "mittel",
+      "dringendBis": "2027-01-17",
+      "status": "offen"
+    },
+    {
+      "id": 6,
+      "datum": "2026-12-14",
+      "typ": "Rechtsfrage",
+      "bereich": "firma",
+      "titel": "Gewerbe, Nebentätigkeit und Steuern, sobald Geld fließt",
+      "beschreibung": "Gewerbeanmeldung vor der ersten Einnahme (YouTube, Spiele, Apps), Nebentätigkeit im Praxissemester-Vertrag melden?, Kleinunternehmerregelung ja/nein. Vor der ersten Monetarisierung klären.",
+      "text": null,
+      "datei": null,
+      "prioritaet": "niedrig",
+      "dringendBis": "2027-02-28",
+      "status": "offen"
+    },
+    {
+      "id": 7,
+      "datum": "2026-12-14",
+      "typ": "Entscheidung",
+      "bereich": "youtube",
+      "titel": "Musik in Videos: leise Hintergrundmusik okay?",
+      "beschreibung": "Standard ist ohne Musik (Stimme, Geräusche, Stille). Für Animations-Stories wirkt Musik oft stark. Nur lizenzierte oder eigene Musik.",
+      "text": null,
+      "datei": "firma/STRATEGIE.md",
+      "prioritaet": "mittel",
+      "dringendBis": "2026-12-23",
+      "status": "offen"
+    },
+    {
+      "id": 8,
+      "datum": "2026-12-14",
+      "typ": "Entscheidung",
+      "bereich": "firma",
+      "titel": "Dashboard ansehen und Rückmeldung geben",
+      "beschreibung": "Mit `npm run dashboard` starten, http://localhost:3000 öffnen. Was fehlt, was stört?",
+      "text": "npm run dashboard",
+      "datei": "dashboard/",
+      "prioritaet": "niedrig",
+      "dringendBis": "2026-12-21",
+      "status": "offen"
+    }
+  ]
+}

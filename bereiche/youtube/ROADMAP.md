@@ -1,0 +1,23 @@
+# Bereich YouTube: Animations-Stories
+
+**Status:** Y0 Serienbibel
+**Verantwortlich:** Writers' Room (`youtube-autor`, `skript-doktor`), `animationsstudio`, `pruefer`. Harun lädt hoch und liefert die Zahlen aus YouTube Studio.
+**Messgrößen:** `KENNZAHLEN.md`, Werte in `data/content.json` und `data/kennzahlen.json`
+
+Wichtig aus dem ersten Scouting: Monetarisierung erst ab den YPP-Schwellen (aktuell recherchieren lassen), YouTube monetarisiert keine schablonenhaften Massenvideos. Darum gilt Qualität vor Menge, und jede Folge braucht einen eigenen Beitrag.
+
+## Stufen
+
+| Stufe | Ziel | Kriterien zum Weitergehen | Frist | Abbruchkriterium |
+|---|---|---|---|---|
+| **Y0 Serienbibel** | Welt, Figuren, Ton, Format | `universum/BIBEL.md` vollständig (≥ 3 Figuren, Welt, Ton, Format, „Was jede Folge besonders macht“), Skript-Doktor-Gutachten, Harun bestätigt | 2026-12-23 | – |
+| **Y1 Piloten** | 2–3 unterschiedliche Formate (z. B. 3–5-min-Sketch-Folge, 8–10-min-Abenteuer, Short-Serie) | je 1 Pilot fertig, Prüfer „bereit“, von Harun hochgeladen, je 1–2 Shorts als Trailer | 2027-01-24 | Studio schafft keinen Piloten in akzeptabler Qualität (Harun ≤ 2/5): Animationsstil vereinfachen, nach 2. Versuch Bereich überdenken |
+| **Y2 Pilot-Auswertung** | bestes Format nach Zahlen | ≥ 14 Tage Daten je Pilot: Klickrate, durchschnittliche Wiedergabedauer, Zuschauerbindung (z. B. % nach 30 s). Gewinner-Format festgelegt | 2027-02-14 | Alle Piloten unter Mindestwerten (werden vor Upload festgelegt, z. B. Bindung nach 30 s < 50 %) und 2 Überarbeitungen ohne Verbesserung |
+| **Y3 Serie** | regelmäßige Folgen im Gewinner-Format | Rhythmus, den das Kontingent trägt (z. B. 1 Folge alle 2 Wochen), Abonnenten und Wiedergabezeit wachsen | 2027-06-30 | Nach 10 Folgen < 100 Abonnenten oder fallende Bindung: beenden oder Format wechseln |
+| **Y4 Monetarisierung** | YPP erreicht | Schwellen erreicht, Antrag nach Freigabe, Impressum geklärt | offen | – |
+
+## Regeln
+KI-Inhalte nach Plattformregeln kennzeichnen. Nur eigene oder lizenzierte Musik und Assets (Musik grundsätzlich nur nach Haruns Freigabe). Shorts sind Trailer für die langen Folgen.
+
+## Log
+- 2026-12-14: Bereich angelegt

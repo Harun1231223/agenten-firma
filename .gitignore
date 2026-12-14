@@ -1,14 +1,46 @@
 # Lokale Einstellungen und Geheimnisse
 .claude/settings.local.json
 .env
+.env.*
 *.env
+!.env.example
+*.pem
+*.key
+*.p12
+*.p8
+*.jks
+*.keystore
+credentials*.json
+secrets/
 
 # Build- und Render-Ausgaben
 node_modules/
 __pycache__/
 *.tmp
+dist/
+build/
+out/
+.expo/
+.godot/
+export/
+render/out/
+
+# Logs
+*.log
+logs/
+npm-debug.log*
 
 # System
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# Trading-Bot: Schlüssel und lokale Laufdaten niemals committen
+bereiche/trading/bot/.env
+bereiche/trading/bot/logs/
+bereiche/trading/bot/daten/
+
+# Dashboard
+dashboard/.next/
+dashboard/next-env.d.ts
+*.tsbuildinfo

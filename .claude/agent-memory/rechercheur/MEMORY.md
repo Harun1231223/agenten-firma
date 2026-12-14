@@ -1,0 +1,1 @@
+- [Quellen-Erfahrungen](quellen-erfahrungen.md) — welche Quellen taugen, welche gesperrt oder wertlos sind

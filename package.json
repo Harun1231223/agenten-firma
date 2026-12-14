@@ -1,0 +1,10 @@
+{
+  "name": "agenten-firma",
+  "private": true,
+  "description": "Befehle für die Agenten-Firma. Das Dashboard liegt in dashboard/.",
+  "scripts": {
+    "dashboard": "node dashboard/start.mjs",
+    "dashboard:handy": "node dashboard/start.mjs --lan",
+    "check-data": "npm --prefix dashboard run check-data"
+  }
+}

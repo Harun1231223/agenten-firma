@@ -1,0 +1,11 @@
+{
+  "karten": [
+    { "id": "yt-pilot-a", "plattform": "youtube", "titel": "Pilot A (Format nach Serienbibel)", "spalte": "idee", "datei": null, "datum": null, "statistik": null },
+    { "id": "yt-pilot-b", "plattform": "youtube", "titel": "Pilot B (Format nach Serienbibel)", "spalte": "idee", "datei": null, "datum": null, "statistik": null },
+    { "id": "tt-devlog-1", "plattform": "tiktok", "titel": "Devlog #1: Ich baue eine Firma mit KI-Agenten", "spalte": "idee", "datei": null, "datum": null, "statistik": null }
+  ],
+  "verlauf": {
+    "youtube": [],
+    "tiktok": []
+  }
+}
