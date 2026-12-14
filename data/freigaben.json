@@ -30,7 +30,10 @@
         "Nur Swing-Trading (Haltedauer ≥ 1 Tag)",
         "Bereich Trading beenden",
         "Ich kläre das noch"
-      ]
+      ],
+      "antwort": "Ich kläre das noch",
+      "beantwortetAm": "2026-12-14",
+      "notiz": "Harun klärt das noch (Antwort im Dashboard 2026-12-14). T0 läuft weiter, T1 startet erst nach der Entscheidung."
     },
     {
       "id": 3,
@@ -43,12 +46,15 @@
       "datei": "bereiche/trading/halal/STANDARD.md",
       "prioritaet": "mittel",
       "dringendBis": "2027-01-10",
-      "status": "offen",
+      "status": "erledigt",
       "optionen": [
         "Ausschließen",
         "Erlauben",
         "Ich kläre das noch"
-      ]
+      ],
+      "antwort": "Ausschließen",
+      "beantwortetAm": "2026-12-14",
+      "erledigtAm": "2026-12-14"
     },
     {
       "id": 4,
@@ -74,7 +80,11 @@
       "datei": null,
       "prioritaet": "mittel",
       "dringendBis": "2027-01-17",
-      "status": "offen"
+      "status": "erledigt",
+      "antwort": "name mail adresse und so ist nicht schlimm",
+      "beantwortetAm": "2026-12-14",
+      "erledigtAm": "2026-12-14",
+      "notiz": "Daten dürfen öffentlich sein. Offen bleibt nur, welche Angaben je Plattform Pflicht sind (Aufgabe für den rechercheur)."
     },
     {
       "id": 6,
@@ -100,11 +110,14 @@
       "datei": "firma/STRATEGIE.md",
       "prioritaet": "mittel",
       "dringendBis": "2026-12-23",
-      "status": "offen",
+      "status": "erledigt",
       "optionen": [
         "Ja, leise Hintergrundmusik ist okay",
         "Nein, ohne Musik"
-      ]
+      ],
+      "antwort": "Nein, ohne Musik",
+      "beantwortetAm": "2026-12-14",
+      "erledigtAm": "2026-12-14"
     },
     {
       "id": 8,
@@ -117,7 +130,11 @@
       "datei": "dashboard/",
       "prioritaet": "niedrig",
       "dringendBis": "2026-12-21",
-      "status": "offen"
+      "status": "erledigt",
+      "antwort": "Ich will noch für meine Deskroptverknüpfung irgend ein cooles Icon",
+      "beantwortetAm": "2026-12-14",
+      "erledigtAm": "2026-12-14",
+      "notiz": "Icon für die Desktop-Verknüpfung erstellt (dashboard/public/dashboard.ico)."
     },
     {
       "id": 9,
@@ -130,12 +147,15 @@
       "datei": "bereiche/trading/ROADMAP.md",
       "prioritaet": "mittel",
       "dringendBis": "2027-01-10",
-      "status": "offen",
+      "status": "erledigt",
       "optionen": [
         "US-Börse",
         "Xetra",
         "Erst nach dem T0-Vergleich"
-      ]
+      ],
+      "antwort": "US-Börse",
+      "beantwortetAm": "2026-12-14",
+      "erledigtAm": "2026-12-14"
     }
   ]
 }

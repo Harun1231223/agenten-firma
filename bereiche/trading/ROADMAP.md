@@ -4,6 +4,9 @@
 **Verantwortlich:** `trading-quant` (baut), `risiko-manager` (prüft und urteilt), `rechercheur` (T0). Live schaltet nur Harun.
 **Messgrößen:** `KENNZAHLEN.md`. Werte stehen in `data/trading.json` und `data/kennzahlen.json`.
 
+## Markt (Harun 2026-12-14)
+**US-Börse** (NYSE/Nasdaq), Handelszeit 15:30–22:00 MEZ (bei Zeitumstellung zeitweise 14:30–21:00). T0 sucht Broker mit API für Wohnsitz DE und US-Aktien, Cash-Konto ohne Margin, prüft PDT-Regel, T+1-Abwicklung und Free-Riding, Währungskosten EUR/USD und einen Halal-ETF als Benchmark.
+
 ## Vorbedingung vor T1 (Halal-Grundsatzfrage)
 Ob häufiges Daytrading (Kauf und Verkauf am selben Tag, teils vor der Lieferung der Aktie bei Abwicklung T+1) mit dem Verbot der Spekulation in `firma/STRATEGIE.md` vereinbar ist, wird unter Gelehrten unterschiedlich beantwortet. **Harun entscheidet das** (Frage in `firma/FREIGABEN.md`). Mögliche Antworten: Daytrading erlaubt / nur Swing-Trading mit Haltedauer ≥ 1 Tag / Bereich beenden.
 
@@ -30,5 +33,6 @@ Maximaler Einsatz pro Trade, Tagesverlust-Limit, maximale offene Positionen, Not
 Offen (Frage an Harun): eigener PC zu den Handelszeiten oder Server (nur nach Kostenfreigabe).
 
 ## Log
+- 2026-12-14: Harun: Markt US-Börse, Waffen/Rüstung ausgeschlossen, Daytrading-Grundsatzfrage klärt er noch (T0 läuft weiter, T1 wartet darauf)
 - 2026-12-14: Bereich angelegt
 - 2026-12-14: Harun: AAOIFI vorläufig, Startkapital erst vor T3 nach Ergebnissen, Markt-Entscheidung nach Erklärung und T0-Vergleich

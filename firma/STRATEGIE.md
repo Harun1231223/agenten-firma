@@ -17,6 +17,7 @@ Herausfinden, wie weit ein Team aus Claude-Agenten beim Geldverdienen kommt, und
 - **Konten (Antwort 2026-12-14):** Die meisten vorhanden. Was fehlt, legt Harun an, sobald ein Projekt es braucht (über Freigabe).
 - **Kontakt:** **Nur schriftlich** und nur, wenn Kunden selbst schreiben (Nachrichten auf Plattformen, Mails, Kommentare). **Keine Telefonate, keine Calls, keine Treffen, keine Kaltakquise.**
 - **Konten:** Kein Hindernis. Harun legt bei Bedarf neue an (YouTube, TikTok, Etsy, Gumroad, itch.io usw.), jeweils über `firma/FREIGABEN.md`.
+- **Privatsphäre (Harun 2026-12-14):** Name, Mail und Anschrift dürfen öffentlich sein (Impressum, Händlerangaben in Stores, Steam). Keine Geschäftsadresse nötig.
 - **Nach außen:** Harun sendet und veröffentlicht selbst, die Agenten bereiten alles vor.
 - **Rechtliches:** Gewerbe anmelden, sobald Geld fließt. Nebentätigkeit mit dem aktuellen Vertrag (Praxissemester) klären.
 
@@ -27,7 +28,7 @@ Harun will nur Einnahmen, die halal sind. Ideen, die hier durchfallen, werden ve
 - **Trading zusätzlich:** keine Leerverkäufe, kein Margin oder Hebel, keine Optionen, CFDs, Futures oder anderen Derivate, keine Zinserträge, nur Aktien der bestätigten Halal-Liste (`bereiche/trading/halal/STANDARD.md`).
 - **Keine verbotenen Inhalte oder Produkte:** nichts mit Alkohol, Schwein, Drogen, Sexualisierung oder Dating, keine anzüglichen Inhalte, keine Beleidigungen.
 - **Ehrlicher Handel:** keine Täuschung, kein Clickbait, das lügt, keine Fake-Reichweite. Das deckt sich mit den Goldenen Regeln.
-- **Musik:** Standard sind Videos ohne Musik (Stimme, Geräusche, Stille). *Offen für Harun: Ist leise Hintergrundmusik für dich okay?* (Freigabe Nr. 7)
+- **Musik:** Videos **ohne Musik** (Entscheidung Harun 2026-12-14). Wirkung über Bild, Timing, Geräusche und Stille.
 - **Spiele und Apps:** keine Lootboxen, Gacha oder Zufallsbelohnungen gegen Geld oder Robux, keine manipulative Monetarisierung bei Kindern, Werbung nur ohne verbotene Kategorien (Glücksspiel, Alkohol, Dating, Zinsprodukte).
 - **Im Zweifel:** Die Idee als Frage an Harun in `firma/FREIGABEN.md` eintragen, nicht selbst entscheiden.
 

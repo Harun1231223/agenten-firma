@@ -4,7 +4,8 @@
 
 ## Branchenfilter (von Harun vorgegeben)
 Ausgeschlossen: Geschäft auf Zinsbasis (konventionelle Banken, Versicherungen, Kreditgeber), Alkohol, Schweinefleisch, Glücksspiel, Erwachsenenunterhaltung, Tabak.
-Offen als Frage an Harun: Waffen/Rüstung, Medien und Unterhaltung mit gemischten Inhalten, Hotels/Gastronomie mit Alkoholanteil, weitere Zweifelsfälle aus der Recherche.
+Zusätzlich ausgeschlossen (Harun 2026-12-14): **Waffen und Rüstung**.
+Offen als Frage an Harun: Medien und Unterhaltung mit gemischten Inhalten, Hotels/Gastronomie mit Alkoholanteil, weitere Zweifelsfälle aus der Recherche.
 
 ## Finanzkennzahlen
 Schwellen nach dem bestätigten Standard (noch offen).

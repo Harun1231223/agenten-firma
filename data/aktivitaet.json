@@ -53,6 +53,48 @@
       "agent": "pruefer",
       "bereich": "firma",
       "text": "Freigaben-Antworten geprüft (API, Validierung, Origin, Ändern, Seiten) und freigegeben; Testdaten zurückgesetzt"
+    },
+    {
+      "zeit": "2026-12-14T09:05:19",
+      "agent": "harun",
+      "bereich": "trading",
+      "text": "Freigabe #2 „Halal-Grundsatzfrage: Ist Daytrading für dich erlaubt?“ beantwortet: Ich kläre das noch (im Dashboard)"
+    },
+    {
+      "zeit": "2026-12-14T09:05:23",
+      "agent": "harun",
+      "bereich": "youtube",
+      "text": "Freigabe #7 „Musik in Videos: leise Hintergrundmusik okay?“ beantwortet: Nein, ohne Musik (im Dashboard)"
+    },
+    {
+      "zeit": "2026-12-14T09:05:31",
+      "agent": "harun",
+      "bereich": "trading",
+      "text": "Freigabe #3 „Weitere Branchen im Halal-Filter: Waffen und Rüstung?“ beantwortet: Ausschließen (im Dashboard)"
+    },
+    {
+      "zeit": "2026-12-14T09:05:34",
+      "agent": "harun",
+      "bereich": "trading",
+      "text": "Freigabe #9 „Markt wählen: US-Börse oder Xetra“ beantwortet: US-Börse (im Dashboard)"
+    },
+    {
+      "zeit": "2026-12-14T09:06:13",
+      "agent": "harun",
+      "bereich": "firma",
+      "text": "Freigabe #5 „Privatsphäre: Welche Daten von dir werden öffentlich?“ beantwortet: name mail adresse und so ist nicht schlimm (im Dashboard)"
+    },
+    {
+      "zeit": "2026-12-14T09:06:48",
+      "agent": "harun",
+      "bereich": "firma",
+      "text": "Freigabe #8 „Dashboard ansehen und Rückmeldung geben“ beantwortet: Ich will noch für meine Deskroptverknüpfung irgend ein cooles Icon (im Dashboard)"
+    },
+    {
+      "zeit": "2026-12-14T09:20:00",
+      "agent": "rechte-hand",
+      "bereich": "firma",
+      "text": "Dashboard-Antworten übernommen (#3, #5, #7, #8, #9 erledigt, #2 bleibt offen), Icon für Desktop-Verknüpfung erstellt"
     }
   ]
 }
