@@ -168,13 +168,15 @@
       "datei": "bereiche/spiele/IDEEN-S0.md",
       "prioritaet": "hoch",
       "dringendBis": "2026-12-21",
-      "status": "offen",
+      "status": "beantwortet",
       "optionen": [
         "Roblox-Test (Idee wählt game-designer neu für Roblox)",
         "Roblox-Test mit Stapelturm",
         "Steam (Geld-Freigabe 100 $ nötig)",
         "Andere Wahl"
       ],
+      "antwort": "Roblox-Test (Idee wählt game-designer neu für Roblox)",
+      "beantwortetAm": "2026-12-14",
       "notiz": "Neu gestellt nach Nachrecherche 2026-12-14."
     },
     {

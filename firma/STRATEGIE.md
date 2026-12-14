@@ -14,6 +14,7 @@ Herausfinden, wie weit ein Team aus Claude-Agenten beim Geldverdienen kommt, und
 - **Fähigkeiten von Harun:** Python, Streamlit, Power Apps, Power Automate, Webentwicklung mit Claude Code, Excel
 - **Video:** **Erstmal ohne Haruns Stimme** (Antwort 2026-12-14), Gesicht nein. Formate funktionieren mit Bild, Text und Geräuschen. Stimme nur, wenn ein Format sie nachweislich braucht, dann nach Rückfrage.
 - **PC (geprüft 2026-12-14):** Windows-Laptop, Intel i5-1335U (10 Kerne), 6 GB RAM, Intel Iris Xe, ca. 300 GB frei. Reicht für 2D-Spiele (Godot, Browser), Roblox Studio, Python-Backtests und kurze Renderings. Nicht geeignet für Unity/Unreal-3D oder lange 4K-Renderings. Werkzeuge entsprechend leicht wählen.
+- **Desktop-PC (Angabe Harun 2026-12-14):** AMD Ryzen 3 1300X (4 Kerne), NVIDIA GTX 1060 3 GB, 8 GB RAM. Eigene Grafikkarte, deutlich besser als der Laptop: reicht für Roblox Studio, Godot 2D/3D-leicht und Videoschnitt. Engpass ist der RAM (Studio, Browser und Claude Code gleichzeitig: andere Programme schließen). Spiele-Entwicklung auf dem Desktop.
 - **Konten (Antwort 2026-12-14):** Die meisten vorhanden. Was fehlt, legt Harun an, sobald ein Projekt es braucht (über Freigabe).
 - **Kontakt:** **Nur schriftlich** und nur, wenn Kunden selbst schreiben (Nachrichten auf Plattformen, Mails, Kommentare). **Keine Telefonate, keine Calls, keine Treffen, keine Kaltakquise.**
 - **Konten:** Kein Hindernis. Harun legt bei Bedarf neue an (YouTube, TikTok, Etsy, Gumroad, itch.io usw.), jeweils über `firma/FREIGABEN.md`.
