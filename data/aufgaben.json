@@ -43,7 +43,7 @@
     {
       "id": 6,
       "bereich": "spiele",
-      "titel": "Prototyp bauen",
+      "titel": "Prototyp „Gemeinsam hoch“ bauen (Roblox, Luau/Rojo)",
       "agent": "game-entwickler",
       "status": "offen",
       "bis": "2027-01-04"
@@ -109,7 +109,7 @@
       "bereich": "spiele",
       "titel": "Eine Spielidee auswählen",
       "agent": "harun",
-      "status": "offen",
+      "status": "erledigt",
       "bis": "2026-12-21"
     },
     {
@@ -131,8 +131,16 @@
     {
       "id": 17,
       "bereich": "spiele",
-      "titel": "KONZEPT.md mit Prototyp-Umfang für die gewählte Idee",
+      "titel": "Roblox-Idee wählen und KONZEPT.md mit Prototyp-Umfang (1–2 Wochen)",
       "agent": "game-designer",
+      "status": "erledigt",
+      "bis": "2026-12-21"
+    },
+    {
+      "id": 18,
+      "bereich": "spiele",
+      "titel": "Roblox-Konzept bestätigen (Freigabe Nr. 13)",
+      "agent": "harun",
       "status": "offen",
       "bis": "2026-12-21"
     }

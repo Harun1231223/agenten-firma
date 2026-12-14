@@ -168,7 +168,7 @@
       "datei": "bereiche/spiele/IDEEN-S0.md",
       "prioritaet": "hoch",
       "dringendBis": "2026-12-21",
-      "status": "beantwortet",
+      "status": "erledigt",
       "optionen": [
         "Roblox-Test (Idee wählt game-designer neu für Roblox)",
         "Roblox-Test mit Stapelturm",
@@ -177,7 +177,8 @@
       ],
       "antwort": "Roblox-Test (Idee wählt game-designer neu für Roblox)",
       "beantwortetAm": "2026-12-14",
-      "notiz": "Neu gestellt nach Nachrecherche 2026-12-14."
+      "notiz": "Roblox-Test für 0 €. game-designer wählt die Idee neu für Roblox (KONZEPT.md).",
+      "erledigtAm": "2026-12-14"
     },
     {
       "id": 11,
@@ -215,6 +216,24 @@
         "Nur Premium Payouts",
         "Nur Festpreis-Items",
         "Ich kläre das noch"
+      ]
+    },
+    {
+      "id": 13,
+      "datum": "2026-12-14",
+      "typ": "Entscheidung",
+      "bereich": "spiele",
+      "titel": "Roblox-Konzept „Gemeinsam hoch“ bestätigen",
+      "beschreibung": "Bis zu 8 Spieler lassen per Kran Blöcke auf einen gemeinsamen Turm fallen, alle 60 s kommt ein Windstoß. Rückkehr: täglich neuer Tagesturm, Denkmal des besten Turms vom Vortag, gratis Blockfarbe am 2. Tag (ohne Kauf, ohne Zeitdruck). Prototyp 1–2 Wochen: 1 Karte, 3 Blockformen, Wind, Tagesturm, Messpunkte. Danach baut der game-entwickler, du musst Roblox Studio zum Testen öffnen.",
+      "text": null,
+      "datei": "bereiche/spiele/roblox-test/KONZEPT.md",
+      "prioritaet": "hoch",
+      "dringendBis": "2026-12-21",
+      "status": "offen",
+      "optionen": [
+        "Bestätigt, Prototyp bauen",
+        "Änderungen (in Antwort schreiben)",
+        "Anderes Konzept"
       ]
     }
   ]

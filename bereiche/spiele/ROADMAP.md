@@ -25,3 +25,5 @@ Wichtig aus dem ersten Scouting (2026-12-13): Bei Roblox ist die Auszahlungsschw
 - 2026-12-14: Bereich angelegt
 - 2026-12-14: Plattform-Recherche fertig (`firma/recherche/2026-12-14-spiele-plattformen.md`): Vorschlag 2D-Browser-Spiel, erste Nutzer über itch.io, dann CrazyGames Basic Launch; Steam (100 $) und Roblox zurückgestellt. 3 Ideen in `IDEEN-S0.md`, Empfehlung A Stapelturm. Wartet auf Haruns Wahl (Freigabe Nr. 10), dann `KONZEPT.md`.
 - 2026-12-14: Harun: Maßstab ist der beste Weg zu Gewinn, nicht der billigste. Nachrecherche (`firma/recherche/2026-12-14-spiele-gewinn-vergleich.md`): Rangfolge Roblox, Steam, Mobile, Browser. Vorschlag Roblox-Test für 0 € mit TikTok, Freigabe Nr. 10 neu gestellt.
+- 2026-12-14: Harun wählt Roblox-Test (Freigabe Nr. 10). Desktop-PC (Ryzen 3 1300X, GTX 1060, 8 GB) reicht für Studio. Nächster Schritt: Roblox-Konzept.
+- 2026-12-14: Konzept „Gemeinsam hoch“ in `roblox-test/KONZEPT.md` (Turm gemeinsam stapeln, Wind, Tagesturm). Wartet auf Haruns Bestätigung (Freigabe Nr. 13), dann Prototyp. S0 damit fast erfüllt.
