@@ -3,10 +3,10 @@
     {
       "id": 1,
       "bereich": "trading",
-      "titel": "T0-Recherche: Broker mit API für Wohnsitz DE, Gebühren, Handelszeiten, PDT/T+1, Datenquellen",
+      "titel": "T0 Teil 1: US-Börse gegen Xetra, Broker mit API für Wohnsitz DE (Cash ohne Margin), Gebühren, PDT/T+1",
       "agent": "rechercheur",
       "status": "offen",
-      "bis": "2026-12-27"
+      "bis": "2026-12-20"
     },
     {
       "id": 2,
@@ -35,10 +35,10 @@
     {
       "id": 5,
       "bereich": "spiele",
-      "titel": "Erstes Spielkonzept mit Prototyp-Umfang (1–2 Wochen)",
+      "titel": "2–3 Spielideen mit Plattform-Begründung und Prototyp-Umfang (1–2 Wochen)",
       "agent": "game-designer",
       "status": "offen",
-      "bis": "2026-12-21"
+      "bis": "2026-12-20"
     },
     {
       "id": 6,
@@ -54,7 +54,7 @@
       "titel": "Serienbibel: Welt, Figuren, Ton, Format",
       "agent": "youtube-autor",
       "status": "offen",
-      "bis": "2026-12-21"
+      "bis": "2026-12-20"
     },
     {
       "id": 8,
@@ -103,6 +103,30 @@
       "agent": "rechercheur",
       "status": "offen",
       "bis": "2026-12-18"
+    },
+    {
+      "id": 14,
+      "bereich": "spiele",
+      "titel": "Eine Spielidee auswählen",
+      "agent": "harun",
+      "status": "offen",
+      "bis": "2026-12-21"
+    },
+    {
+      "id": 15,
+      "bereich": "youtube",
+      "titel": "Serienbibel überarbeiten, 2–3 Pilotformate als Loglines",
+      "agent": "youtube-autor",
+      "status": "offen",
+      "bis": "2026-12-27"
+    },
+    {
+      "id": 16,
+      "bereich": "youtube",
+      "titel": "Serienbibel lesen und Feedback geben",
+      "agent": "harun",
+      "status": "offen",
+      "bis": "2026-12-27"
     }
   ]
 }

@@ -2,17 +2,84 @@
   "wochen": [
     {
       "woche": "2026-12-14",
-      "fokus": ["spiele", "youtube"],
+      "fokus": [
+        "spiele",
+        "youtube"
+      ],
       "verteilung": [
-        { "bereich": "spiele", "anteil": 35, "aufgaben": "Plattform-Recherche, Konzept, Prototyp-Start" },
-        { "bereich": "youtube", "anteil": 35, "aufgaben": "Serienbibel und Gutachten" },
-        { "bereich": "trading", "anteil": 20, "aufgaben": "T0-Recherche" },
-        { "bereich": "firma", "anteil": 10, "aufgaben": "Rechtsfragen sammeln, Dashboard-Pflege" },
-        { "bereich": "tiktok", "anteil": 0, "aufgaben": "ruht bis Prototyp" },
-        { "bereich": "apps", "anteil": 0, "aufgaben": "ruht" }
+        {
+          "bereich": "spiele",
+          "anteil": 35,
+          "aufgaben": "Plattform-Recherche, Konzept, Prototyp-Start"
+        },
+        {
+          "bereich": "youtube",
+          "anteil": 35,
+          "aufgaben": "Humor-Analyse, Serienbibel"
+        },
+        {
+          "bereich": "trading",
+          "anteil": 20,
+          "aufgaben": "T0-Recherche"
+        },
+        {
+          "bereich": "firma",
+          "anteil": 10,
+          "aufgaben": "Rechtsfragen sammeln, Dashboard-Pflege"
+        },
+        {
+          "bereich": "tiktok",
+          "anteil": 0,
+          "aufgaben": "ruht bis Prototyp"
+        },
+        {
+          "bereich": "apps",
+          "anteil": 0,
+          "aufgaben": "ruht"
+        }
+      ],
+      "proLimitErreicht": null
+    },
+    {
+      "woche": "2026-12-21",
+      "fokus": [
+        "spiele",
+        "youtube"
+      ],
+      "verteilung": [
+        {
+          "bereich": "spiele",
+          "anteil": 35,
+          "aufgaben": "Spielidee wählen, Prototyp beginnen"
+        },
+        {
+          "bereich": "youtube",
+          "anteil": 35,
+          "aufgaben": "Gutachten Bibel, 2–3 Pilotformate, Werkzeugtest Animation"
+        },
+        {
+          "bereich": "trading",
+          "anteil": 20,
+          "aufgaben": "T0 Teil 2 (Halal-Standard, Datenquellen), Kriterien-Entwurf"
+        },
+        {
+          "bereich": "firma",
+          "anteil": 10,
+          "aufgaben": "Briefing, Dashboard-Rückmeldung umsetzen"
+        },
+        {
+          "bereich": "tiktok",
+          "anteil": 0,
+          "aufgaben": "ruht bis Prototyp"
+        },
+        {
+          "bereich": "apps",
+          "anteil": 0,
+          "aufgaben": "ruht"
+        }
       ],
       "proLimitErreicht": null
     }
   ],
-  "empfehlung": "Diese Woche: Harun beantwortet die 8 Fragen. Danach Serienbibel und Spielplattform festlegen, Trading-Recherche läuft nebenher."
+  "empfehlung": "Startplan steht (firma/briefings/2026-12-14-startplan.md). Diese Woche: Plattform- und Humor-Recherche, Serienbibel, T0 Teil 1. Harun: Dashboard ansehen, Musik-Frage beantworten."
 }
