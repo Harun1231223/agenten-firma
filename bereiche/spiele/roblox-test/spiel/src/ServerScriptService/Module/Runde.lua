@@ -53,7 +53,7 @@ local function erzeugeBlock(x, zPos, kranHoehe, farbe, spieler)
 	p.Material = Enum.Material.Plastic
 	p.TopSurface = Enum.SurfaceType.Smooth
 	p.BottomSurface = Enum.SurfaceType.Smooth
-	p.CustomPhysicalProperties = PhysicalProperties.new(0.7, 0.9, 0, 1, 1)
+	p.CustomPhysicalProperties = PhysicalProperties.new(Config.Block.Dichte, Config.Block.Reibung, 0, 1, 1)
 	p.CollisionGroup = "Bloecke"
 	local y = math.max(kranHoehe - 3, K.PlattformOben + z.spitze + 14)
 	p.CFrame = CFrame.new(x, y, zPos) * CFrame.Angles(0, math.rad(eintrag.drehung), 0)
@@ -137,13 +137,22 @@ local function messen()
 	setInfo({ Hoehe = z.hoehe, Spitze = z.spitze, Abgefallen = z.abgefallen })
 end
 
-local function windAnwenden(winkel, beschleunigung, dt)
+-- v0.4 Wind-Modell: Kraft waechst mit der relativen Hoehe im Turm (unten fast nichts, oben voll),
+-- kommt in kurzen Boeen mit Pausen und ist durch eine Maximalgeschwindigkeit begrenzt.
+-- w = Config.Wind (Werte und Begruendung dort).
+local function windAnwenden(winkel, beschleunigung, dt, tempoMax)
+	local w = Config.Wind
 	local dir = Vector3.new(math.cos(winkel), 0, math.sin(winkel))
+	local bezug = math.max(z.hoehe, w.MinBezugHoehe) -- Hoehe des Turms jetzt (mind. MinBezugHoehe)
 	for _, b in ipairs(z.bloecke) do
 		local p = b.teil
 		if p.Parent and not b.gefallen then
-			local hoehenFaktor = 0.5 + 0.5 * math.clamp((p.Position.Y - K.PlattformOben) / K.ZielHoehe, 0, 2)
-			p:ApplyImpulse(dir * p.AssemblyMass * beschleunigung * hoehenFaktor * dt)
+			local rel = math.clamp((p.Position.Y - K.PlattformOben) / bezug, 0, 1)
+			local faktor = w.UntenFaktor + (1 - w.UntenFaktor) * rel ^ w.HoehenExponent
+			-- Tempo-Deckel: schneller als tempoMax in Windrichtung wird nicht weiter beschleunigt
+			if p.AssemblyLinearVelocity:Dot(dir) < tempoMax then
+				p:ApplyImpulse(dir * p.AssemblyMass * beschleunigung * faktor * dt)
+			end
 		end
 	end
 end
@@ -230,8 +239,12 @@ local function spieleRunde()
 					setInfo({ WindPhase = "wind" })
 					Welt.animiere(refs.Baumeister, "zittern", R.WindDauer)
 				end
-				local huellkurve = math.sin(math.pi * ist / R.WindDauer)
-				windAnwenden(gust.winkel, R.WindStaerke[windNr] * gust.faktor * huellkurve, dt)
+				-- Boeen: Puls (Anteil der Periode an, Rest Pause), sanfte Huellkurve ueber die ganze Dauer
+				local w = Config.Wind
+				local huellkurve = 0.5 + 0.5 * math.sin(math.pi * ist / R.WindDauer)
+				local ph = (ist % w.PulsPeriode) / w.PulsPeriode
+				local puls = ph < w.PulsAnteil and math.sin(math.pi * ph / w.PulsAnteil) or 0
+				windAnwenden(gust.winkel, R.WindStaerke[windNr] * gust.faktor * huellkurve * puls, dt, w.TempoMax[windNr])
 			elseif ist >= R.WindDauer then
 				Welt.windpfeil(refs, 0, false)
 				windNr += 1
@@ -287,12 +300,12 @@ local function spieleRunde()
 		local erreicht = z.spitze >= K.ZielHoehe
 		if ergebnis == "sturm" then
 			nachricht(
-				erreicht and "Sturm überstanden und das Ziel erreicht. Stark!" or "Sturm überstanden! Das Ziel haben wir knapp verfehlt.",
+				erreicht and "Storm survived and goal reached. Great job!" or "Storm survived! We just missed the goal.",
 				"gut"
 			)
 			Welt.animiere(refs.Baumeister, "jubeln", 3)
 		else
-			nachricht("Der Turm ist eingestürzt. Gleich geht es neu los.", "schlecht")
+			nachricht("The tower fell. The wind took the top blocks first. Build wide at the bottom and stack neatly! New round soon.", "schlecht")
 			Welt.animiere(refs.Baumeister, "zittern", 2)
 		end
 

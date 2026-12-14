@@ -64,7 +64,7 @@ local function beitritt(player)
 	Analytics.beitritt(player)
 	local slot = Kraene.weise(player)
 	if not slot then
-		remotes.Nachricht:FireClient(player, "Alle 8 Kräne sind besetzt. Du schaust zu.", "info")
+		remotes.Nachricht:FireClient(player, "All 8 cranes are taken. You are watching.", "info")
 	end
 
 	-- vorläufige Werte, bis der DataStore geantwortet hat
@@ -93,7 +93,7 @@ local function beitritt(player)
 	end
 	for _, e in ipairs(neu) do
 		if e.quelle ~= "gratis" then
-			remotes.Nachricht:FireClient(player, "Neue Blockfarbe freigeschaltet: " .. e.name .. "! Danke fürs Wiederkommen.", "gut")
+			remotes.Nachricht:FireClient(player, "New block color unlocked: " .. e.name .. "! Thanks for coming back.", "gut")
 		end
 	end
 	Daten.speichern(player)
@@ -127,7 +127,7 @@ local function zuschauerNachruecken()
 				if e then
 					Kraene.setzeFarbe(slot, e.farbe)
 				end
-				remotes.Nachricht:FireClient(p, "Ein Kran ist frei, du spielst jetzt mit.", "gut")
+				remotes.Nachricht:FireClient(p, "A crane is free, you are playing now.", "gut")
 			end
 		end
 	end

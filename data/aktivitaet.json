@@ -293,6 +293,48 @@
       "agent": "animationsstudio",
       "bereich": "youtube",
       "text": "Stimmtest-Verarbeitung gebaut (stimmen.py, 5 Figuren mit je 2 Varianten, LIESMICH); Funktionstest mit Windows-TTS fehlerfrei"
+    },
+    {
+      "zeit": "2026-12-14T16:30:00",
+      "agent": "pruefer",
+      "bereich": "spiele",
+      "text": "Nachtest v0.2 (6 Runden): M1, M3, M4 bestanden, Wind jetzt zu hart (Mängelliste) → PRUEFBERICHT-v0.2.md"
+    },
+    {
+      "zeit": "2026-12-14T16:35:00",
+      "agent": "rechte-hand",
+      "bereich": "spiele",
+      "text": "v0.3: Windstärke 100/190, Einsturzgrenze 8 (nur Config), an pruefer"
+    },
+    {
+      "zeit": "2026-12-14T17:00:00",
+      "agent": "rechercheur",
+      "bereich": "youtube",
+      "text": "Kostenlose englische KI-Stimmen recherchiert: Kokoro (Apache-2.0, CPU) vor Parler-TTS und Chatterbox; ElevenLabs Free ausgeschlossen (nicht kommerziell) → firma/recherche/2026-12-14-ki-stimmen-kostenlos.md"
+    },
+    {
+      "zeit": "2026-12-14T17:05:00",
+      "agent": "rechte-hand",
+      "bereich": "youtube",
+      "text": "Entscheidung Englisch festgehalten, Sprechzettel auf Englisch umgestellt"
+    },
+    {
+      "zeit": "2026-12-14T17:40:00",
+      "agent": "pruefer",
+      "bereich": "spiele",
+      "text": "Nachtest v0.3 (nur Wind, 4 Runden): Stoß 1 bei 100 wirkungslos, Sturm bei 190 zerstört jeden Turm, 0 Siege → Mängelliste (PRUEFBERICHT-v0.3.md)"
+    },
+    {
+      "zeit": "2026-12-14T18:10:00",
+      "agent": "game-entwickler",
+      "bereich": "spiele",
+      "text": "Prototyp v0.4: neues Wind-Modell (Höhengewichtung, Böen, Tempo-Deckel) und alle Spielertexte auf Englisch, Titel „Up Together“; ungetestet, an pruefer"
+    },
+    {
+      "zeit": "2026-12-14T18:30:00",
+      "agent": "animationsstudio",
+      "bereich": "youtube",
+      "text": "Kokoro (portables Python 3.12, kokoro-onnx) auf D: installiert (ca. 513 MB); 10 englische KI-Stimmvarianten und Hörtest-Dateien erzeugt (varianten/vergleich-alle.mp3, HOERTEST.md)"
     }
   ]
 }

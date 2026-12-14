@@ -116,7 +116,7 @@ local hinweis = neu("TextLabel", {
 	Font = Enum.Font.Gotham,
 	TextSize = 15,
 	TextWrapped = true,
-	Text = "Klick, Tippen oder Taste E lässt deinen Block fallen. Zielt auf die Plattform. Gemeinsam halten wir den Turm bis nach dem Sturm.",
+	Text = "Click, tap or press E to drop your block. Aim at the platform. Together we keep the tower standing through the storm.",
 }, screen)
 neu("UICorner", { CornerRadius = UDim.new(0, 8) }, hinweis)
 task.delay(40, function()
@@ -131,7 +131,7 @@ local wurfKnopf = neu("TextButton", {
 	TextColor3 = weiss,
 	Font = Enum.Font.GothamBold,
 	TextSize = 20,
-	Text = "Block fallen lassen",
+	Text = "Drop block",
 	AutoButtonColor = true,
 }, screen)
 neu("UICorner", { CornerRadius = UDim.new(0, 12) }, wurfKnopf)
@@ -214,7 +214,7 @@ local function farbenAktualisieren()
 		if besitzt then
 			f.knopf.Text = ""
 		else
-			f.knopf.Text = "ab Tag " .. tostring(f.eintrag.ab or "?")
+			f.knopf.Text = "Day " .. tostring(f.eintrag.ab or "?")
 			f.knopf.TextWrapped = true
 		end
 	end
@@ -349,7 +349,7 @@ local function kraeneBewegen()
 			)
 			v.wagen.Position = pos
 			local besitzer = teil:GetAttribute("Besitzer")
-			local text = meins and "Du" or besitzer
+			local text = meins and "You" or besitzer
 			if v.name.Text ~= text then
 				v.name.Text = text
 			end
@@ -384,29 +384,29 @@ local function hudAktualisieren()
 	local zuschauer = spieler:GetAttribute("Slot") == nil
 
 	if phase == "Warten" then
-		s1 = "Warte auf Mitspieler ..."
+		s1 = "Waiting for players ..."
 		local bis = info:GetAttribute("WarteBis") or 0
 		if bis > 0 then
-			s2 = string.format("Ohne Mitspieler starten in %d s mit 2 Bot-Kränen", math.max(0, math.ceil(bis - jetzt)))
+			s2 = string.format("Starting in %d s with 2 bot cranes if nobody joins", math.max(0, math.ceil(bis - jetzt)))
 		else
-			s2 = "Der Server wartet auf den ersten Spieler"
+			s2 = "The server is waiting for the first player"
 		end
 	elseif phase == "Countdown" then
-		s1 = string.format("Runde startet in %d", math.max(0, math.ceil((info:GetAttribute("EndeZeit") or jetzt) - jetzt)))
-		s2 = "Bereit machen!"
+		s1 = string.format("Round starts in %d", math.max(0, math.ceil((info:GetAttribute("EndeZeit") or jetzt) - jetzt)))
+		s2 = "Get ready!"
 	elseif phase == "Bau" then
 		local windStart = info:GetAttribute("WindStart") or 0
 		local windPhase = info:GetAttribute("WindPhase") or ""
 		local sturm = info:GetAttribute("IstSturm") == true
 		if windPhase == "wind" then
-			s1 = sturm and "STURM! Festhalten!" or "Windstoß!"
+			s1 = sturm and "STORM! Hold on!" or "Wind gust!"
 		elseif windStart > 0 then
-			s1 = string.format("%s in %d s", sturm and "Der Sturm kommt" or "Nächster Windstoß", math.max(0, math.ceil(windStart - jetzt)))
+			s1 = string.format("%s in %d s", sturm and "The storm is coming" or "Next gust", math.max(0, math.ceil(windStart - jetzt)))
 		else
-			s1 = "Halt durch!"
+			s1 = "Hang in there!"
 		end
 		s2 = string.format(
-			"Höhe %.0f / Ziel %d    Blöcke %d/%d    Abgefallen %d/%d",
+			"Height %.0f / Goal %d    Blocks %d/%d    Fallen %d/%d",
 			info:GetAttribute("Hoehe") or 0,
 			info:GetAttribute("Ziel") or 0,
 			info:GetAttribute("Bloecke") or 0,
@@ -417,19 +417,19 @@ local function hudAktualisieren()
 	else
 		local erg = info:GetAttribute("Ergebnis")
 		if erg == "sturm" then
-			s1 = "Sturm überstanden!"
+			s1 = "Storm survived!"
 		elseif erg == "einsturz" then
-			s1 = "Eingestürzt!"
+			s1 = "Tower fell!"
 		else
-			s1 = "Runde beendet"
+			s1 = "Round over"
 		end
 		s2 = string.format(
-			"Höchste Höhe %.0f    Nächste Runde gleich ...",
+			"Highest point %.0f    Next round soon ...",
 			info:GetAttribute("Spitze") or 0
 		)
 	end
 	if zuschauer then
-		s2 = s2 .. "    (Zuschauer)"
+		s2 = s2 .. "    (Spectating)"
 	end
 	statusLabel.Text = s1
 	infoLabel.Text = s2
@@ -440,9 +440,9 @@ local function hudAktualisieren()
 		local sturm = info:GetAttribute("IstSturm") == true
 		windBanner.Visible = true
 		if wp == "warnung" then
-			windBanner.Text = string.format("%s in %d s", sturm and "STURM" or "WINDSTOSS", math.max(0, math.ceil((info:GetAttribute("WindStart") or jetzt) - jetzt)))
+			windBanner.Text = string.format("%s in %d s", sturm and "STORM" or "GUST", math.max(0, math.ceil((info:GetAttribute("WindStart") or jetzt) - jetzt)))
 		else
-			windBanner.Text = sturm and "STURM!" or "WINDSTOSS!"
+			windBanner.Text = sturm and "STORM!" or "GUST!"
 		end
 	else
 		windBanner.Visible = false
@@ -455,7 +455,7 @@ local function hudAktualisieren()
 	end
 
 	local form = Config.Formen[info:GetAttribute("NaechsteForm") or ""]
-	ecke.Text = string.format("Tagesturm %s\nNächster Block: %s", info:GetAttribute("Tag") or "", form and form.name or "-")
+	ecke.Text = string.format("Daily tower %s\nNext block: %s", info:GetAttribute("Tag") or "", form and form.name or "-")
 end
 
 local zaehler = 0

@@ -34,9 +34,9 @@ local function bauen(bester)
 		if #namen > 70 then
 			namen = string.sub(namen, 1, 67) .. "..."
 		end
-		text = string.format("Bester Turm von gestern\nHöhe %.0f\n%s", bester.hoehe, namen)
+		text = string.format("Best tower of yesterday\nHeight %.0f\n%s", bester.hoehe, namen)
 	else
-		text = "Noch kein Turm von gestern.\nBaut heute den ersten!"
+		text = "No tower from yesterday yet.\nBuild the first one today!"
 	end
 	local bg = Instance.new("BillboardGui")
 	bg.Size = UDim2.fromOffset(300, 90)

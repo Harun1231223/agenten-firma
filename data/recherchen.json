@@ -1,6 +1,61 @@
 {
   "recherchen": [
     {
+      "id": "2026-12-14-ki-stimmen-kostenlos",
+      "datum": "2026-12-14",
+      "bereich": "youtube",
+      "titel": "Kostenlose KI-Stimmen auf Englisch für die fünf Figuren",
+      "frage": "Welche kostenlosen Wege liefern die beste Figuren-Stimme für einen monetarisierten Kanal, und was ist dafür nötig?",
+      "kurzfassung": "Drei lokale Programme sind kostenlos und für Geld-Kanäle erlaubt: Kokoro (klein, läuft auf der CPU, feste Stimmen, aber keine Gefühlssteuerung), Parler-TTS (Stimme und Laune per Textbeschreibung, auf deinem PC langsam) und Chatterbox (Gefühls-Regler, aber vom Hersteller eingestellt und nur mit Referenz-Aufnahmen). Die kostenlose Stufe von ElevenLabs ist laut AGB nicht kommerziell, die kleinste erlaubte Stufe kostet 6 $ im Monat. Ob es nach Figuren klingt, zeigt nur ein Hörtest.",
+      "empfehlung": "Mit Kokoro (CPU, englisch) einen Hörtest für alle fünf Figuren machen, dann nach Bedarf Parler-TTS. Vorher sagen, ob ein portables Python 3.12 auf D: erlaubt ist.",
+      "beleg": "teilweise",
+      "belegHinweis": "Lizenzen, Preise und YouTube-Regeln sind mit Quellen belegt (Abruf 2026-12-14). Nicht belegt sind: Klang pro Figur, Geschwindigkeit auf der CPU, Lauffähigkeit auf der GTX 1060 3 GB, Downloadgrößen von PyTorch und Parler.",
+      "status": "aktuell",
+      "ersetztDurch": null,
+      "entscheidung": null,
+      "zahlen": [
+        { "wert": "Apache-2.0", "bedeutung": "Kokoro: Code und Modellgewichte, kommerziell erlaubt; 54 Stimmen, davon 20 US-englische", "quelle": "https://huggingface.co/hexgrad/Kokoro-82M" },
+        { "wert": "ca. 114 bis 326 MB", "bedeutung": "Modelldatei von Kokoro im ONNX-Format (int8 bis volle Genauigkeit), plus 28 MB Stimmen", "quelle": "https://github.com/thewh1teagle/kokoro-onnx/releases" },
+        { "wert": "CC-BY-NC", "bedeutung": "F5-TTS-Gewichte: nicht kommerziell, ausgeschlossen", "quelle": "https://github.com/SWivid/F5-TTS" },
+        { "wert": "nur nicht kommerziell", "bedeutung": "ElevenLabs Free laut AGB; Starter ab 6 $/Monat mit Commercial License", "quelle": "https://elevenlabs.io/terms-of-use" },
+        { "wert": "MIT, eingestellt seit 08/2026", "bedeutung": "Chatterbox: Emotions-Regler, aber keine Updates mehr", "quelle": "https://github.com/resemble-ai/chatterbox" }
+      ],
+      "optionen": [
+        {
+          "name": "Kokoro (kokoro-onnx, CPU)",
+          "urteil": "empfohlen",
+          "pro": ["Apache-2.0 bei Code und Gewichten", "Läuft ohne Grafikkarte, klein", "Viele fertige englische Stimmen"],
+          "contra": ["Keine Emotionssteuerung, nur Tempo", "Männerstimmen schwächer bewertet", "Figuren können verwandt klingen"]
+        },
+        {
+          "name": "Parler-TTS Mini v1",
+          "urteil": "moeglich",
+          "pro": ["Apache-2.0", "Stimme, Tempo, Tonhöhe und Laune per Textbeschreibung"],
+          "contra": ["Auf CPU langsam (Vermutung)", "Stimmen schwanken zwischen Sätzen", "Benannte Sprecher sind echte Personen im Trainingssatz"]
+        },
+        {
+          "name": "Chatterbox",
+          "urteil": "moeglich",
+          "pro": ["MIT", "Gefühlsregler und Lach-Tags"],
+          "contra": ["Vom Hersteller eingestellt", "Eine Standardstimme, für fünf Figuren Referenz-Clips nötig", "3 GB Grafikspeicher nicht belegt"]
+        },
+        {
+          "name": "ElevenLabs Free",
+          "urteil": "abgelehnt",
+          "pro": ["Beste Qualität laut Marktlage (nicht belegt)"],
+          "contra": ["Nur nicht kommerzielle Nutzung laut AGB", "Kommerziell erst ab 6 $/Monat"]
+        }
+      ],
+      "offeneFragen": [
+        "Rechtsfrage für Harun: KI-Label bei synthetischen Cartoon-Stimmen (YouTube nimmt unrealistische Inhalte von der Pflicht aus, Cartoon-Stimmen werden nicht ausdrücklich genannt).",
+        "Rechtsfrage für Harun: Kokoro nennt keine eigene Lizenz für die Stimmen; Trainingsdaten teils synthetisch von geschlossenen Anbietern.",
+        "Darf ein portables Python 3.12 auf D: installiert werden (ca. 10 MB, Vermutung)? Python 3.14 passt nicht zu Kokoro.",
+        "Klingen die Figuren unterscheidbar? Nur per Hörtest zu klären."
+      ],
+      "freigaben": [],
+      "datei": "firma/recherche/2026-12-14-ki-stimmen-kostenlos.md"
+    },
+    {
       "id": "2026-12-14-stimmen-verfremdung",
       "datum": "2026-12-14",
       "bereich": "youtube",

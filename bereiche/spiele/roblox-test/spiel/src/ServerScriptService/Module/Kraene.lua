@@ -18,7 +18,7 @@ local function aktualisiere(slot)
 	if b == nil then
 		teil:SetAttribute("Besitzer", "")
 	elseif b.typ == "bot" then
-		teil:SetAttribute("Besitzer", "Bot-Kran")
+		teil:SetAttribute("Besitzer", "Bot Crane")
 		teil:SetAttribute("BlockFarbe", Color3.fromRGB(150, 150, 160))
 	else
 		teil:SetAttribute("Besitzer", b.spieler.DisplayName)

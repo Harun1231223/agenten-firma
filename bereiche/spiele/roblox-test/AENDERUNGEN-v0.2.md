@@ -17,3 +17,7 @@ Nichts davon wurde im Spiel getestet (kein Playtest durch den Entwickler). Alle 
 4. Nur Bots, ohne Spielerwürfe: erreicht der Turm Höhe 20? (Soll nicht.)
 5. Einzelspieler: Pause zwischen Runde 1 und 2 ca. 20 s; Start der allerersten Runde weiter nach 20 s Warten.
 6. Konsole ohne neue Fehler.
+
+## v0.3 (2026-12-14, rechte Hand, nach PRUEFBERICHT-v0.2)
+- M2 Wind zu hart: `WindStaerke` von {130, 280} auf {100, 190}. `EinsturzAbgefallen` von 6 auf 8.
+- Gezielt nachtesten: Stoß 1 wackelt sichtbar, halbiert den Turm aber nicht. Der Sturm ist mit einem gut gebauten Turm überstehbar (Sieg „sturm“ mindestens einmal erreicht). Ist Stoß 1 wieder wirkungslos (unter der Haftgrenze), auf ca. 110 erhöhen.

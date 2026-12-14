@@ -231,7 +231,7 @@ function Welt.bauen()
 	local tl = Instance.new("TextLabel")
 	tl.Size = UDim2.fromScale(1, 1)
 	tl.BackgroundTransparency = 1
-	tl.Text = "ZIEL"
+	tl.Text = "GOAL"
 	tl.TextColor3 = rot
 	tl.TextStrokeTransparency = 0.5
 	tl.Font = Enum.Font.GothamBold

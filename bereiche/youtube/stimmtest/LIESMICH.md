@@ -20,3 +20,16 @@ Oben in `stimmen.py`, Block `PRESETS` (eine Zeile pro Variante). Datei speichern
 
 Faustregel: klingt noch nach dir, dann `formant` erhöhen. Klingt nach Mickey Mouse/Roboter, dann `pitch` und `formant` verkleinern.
 Nur ffmpeg (`D:\Programme\ffmpeg\bin\ffmpeg.exe`) und Python, nichts zu installieren. Aufnahmen und Varianten bleiben außerhalb von Git.
+
+## KI-Stimmen (Kokoro, englisch) und Hörtest-Dateien
+
+**Installiert auf D:** (14.12., Freigabe Harun): portables Python 3.12.10 in `D:\Programme\python312` (36 MB, MD5 gegen python.org geprüft), `kokoro-onnx` 0.6.1 + `soundfile` + `onnxruntime` in `D:\Programme\kokoro\lib`, Modell `kokoro-v1.0.onnx` (326 MB, fp32) und `voices-v1.0.bin` (28 MB) in `D:\Programme\kokoro\modelle` (Apache-2.0, Quelle: Release `model-files-v1.0` von thewh1teagle/kokoro-onnx). Gesamt Programme ca. 513 MB, pip-Cache `D:\pip-cache` 43 MB. Download-Reste in `D:\Downloads\python312-dl`, `getpip-dl` (löschbar).
+
+**Befehle** (immer das portable Python):
+
+    D:\Programme\python312\python.exe D:\Firma\agenten-firma\bereiche\youtube\stimmtest\ki_stimmen.py
+    D:\Programme\python312\python.exe D:\Firma\agenten-firma\bereiche\youtube\stimmtest\vergleich.py
+
+`ki_stimmen.py` liest die Sätze aus `SPRECHZETTEL.md`, erzeugt `ki-<figur>-1/2.mp3` (+ .wav) in `varianten/` (Nur eine Figur: `--figur moss`). Stimmen, Tempo, Tonhöhe, Effekte stehen oben im Block `KI_PRESETS`. `vergleich.py` baut `vergleich-<figur>.mp3` und `vergleich-alle.mp3` aus `<figur>-A/B` (stimmen.py) und `ki-<figur>-1/2`; fehlende Teile werden übersprungen. Reihenfolge: siehe `HOERTEST.md`.
+Ablauf mit Haruns Aufnahmen: `stimmen.py` (nur mit Aufnahmen), dann `vergleich.py`.
+Laufzeit: ca. 6 bis 13 s pro Variante auf der CPU. Größe `varianten/` ca. 14 MB.

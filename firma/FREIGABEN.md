@@ -9,7 +9,7 @@ Hier landet alles, was nach außen geht, Geld kostet oder eine Entscheidung von 
 | Nr. | Datum | Typ | Bereich | Was zu tun ist | Datei | Dringend bis |
 |---|---|---|---|---|---|---|
 | 14 | 2026-12-14 | Entscheidung | spiele | Roblox Studio für automatische Spieltests vorbereiten: Studio aktualisieren, im Assistant „… > Manage MCP Servers > Enable Studio as MCP server“ einschalten, Claude Code neu starten und „Roblox_Studio“ bestätigen | `.mcp.json` | 2026-12-18 |
-| 16 | 2026-12-14 | Entscheidung | youtube | Serienbibel: Text im Bild? Signaturtöne? Titel-Sprache? Kip ins Roblox-Spiel? | `universum/GUTACHTEN-BIBEL-v1.md` | 2026-12-18 |
+| 16 | 2026-12-14 | Entscheidung | youtube | Serienbibel: Text im Bild? Signaturtöne? Kip ins Roblox-Spiel? (Sprache: Englisch, entschieden) | `universum/GUTACHTEN-BIBEL-v1.md` | 2026-12-18 |
 | 17 | 2026-12-14 | Entscheidung | trading | Benchmark: Halal-ETF (SPUS/HLAL) nur rechnerisch vergleichen? | `bereiche/trading/t0-recherche.md` | 2027-01-10 |
 | 15 | 2026-12-14 | Entscheidung | youtube | Zielgruppe YouTube: Kinder oder Jugendliche/Allgemein? (Empfehlung: ab ca. 13, kindgerechter Ton) | `firma/recherche/2026-12-14-youtube-humor-formate.md` | 2026-12-23 |
 | 2 | 2026-12-14 | Entscheidung | trading | Halal-Grundsatzfrage: Ist Daytrading für dich erlaubt? (du klärst noch) | `bereiche/trading/ROADMAP.md` | 2027-01-10 |

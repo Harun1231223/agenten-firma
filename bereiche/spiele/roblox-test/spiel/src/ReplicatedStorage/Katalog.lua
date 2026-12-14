@@ -7,9 +7,9 @@
 local Katalog = {}
 
 Katalog.Eintraege = {
-	{ id = "farbe_koralle", name = "Koralle", art = "blockfarbe", farbe = Color3.fromRGB(240, 98, 87), quelle = "gratis" },
-	{ id = "farbe_sonne", name = "Sonne", art = "blockfarbe", farbe = Color3.fromRGB(250, 200, 60), quelle = "gratis" },
-	{ id = "farbe_himmel", name = "Himmel", art = "blockfarbe", farbe = Color3.fromRGB(80, 160, 240), quelle = "gratis" },
+	{ id = "farbe_koralle", name = "Coral", art = "blockfarbe", farbe = Color3.fromRGB(240, 98, 87), quelle = "gratis" },
+	{ id = "farbe_sonne", name = "Sun", art = "blockfarbe", farbe = Color3.fromRGB(250, 200, 60), quelle = "gratis" },
+	{ id = "farbe_himmel", name = "Sky", art = "blockfarbe", farbe = Color3.fromRGB(80, 160, 240), quelle = "gratis" },
 	{ id = "farbe_mint", name = "Mint", art = "blockfarbe", farbe = Color3.fromRGB(90, 210, 160), quelle = "gratis" },
 	{ id = "farbe_gold", name = "Gold", art = "blockfarbe", farbe = Color3.fromRGB(212, 175, 55), quelle = "besuchstag", ab = 2 },
 }
