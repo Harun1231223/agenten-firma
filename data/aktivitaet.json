@@ -95,6 +95,12 @@
       "agent": "rechte-hand",
       "bereich": "firma",
       "text": "Dashboard-Antworten übernommen (#3, #5, #7, #8, #9 erledigt, #2 bleibt offen), Icon für Desktop-Verknüpfung erstellt"
+    },
+    {
+      "zeit": "2026-12-14T10:10:10",
+      "agent": "rechte-hand",
+      "bereich": "firma",
+      "text": "Privatsphäre korrigiert: keine Wohnadresse öffentlich, Geschäftsadresse vor der ersten Veröffentlichung"
     }
   ]
 }

@@ -5,7 +5,8 @@ Neueste oben. Format: Datum · Entscheidung · Begründung · Wer (Harun / recht
 - 2026-12-14 · Trading-Markt: US-Börse · mehr halal-taugliche Aktien und bessere Daten · Harun (Nr. 9)
 - 2026-12-14 · Halal-Filter: Waffen und Rüstung ausgeschlossen · Harun (Nr. 3)
 - 2026-12-14 · Videos ohne Musik · Harun (Nr. 7)
-- 2026-12-14 · Name, Mail und Anschrift dürfen öffentlich sein, keine Geschäftsadresse · Harun (Nr. 5)
+- 2026-12-14 · Korrektur zu Nr. 5: Wohnadresse wird nicht veröffentlicht. Vor der ersten Veröffentlichung mit Anschriftpflicht nimmt Harun eine Geschäftsadresse (Freigabe „Geld“). Name und Mail dürfen öffentlich sein · Harun
+- 2026-12-14 · ~~Name, Mail und Anschrift dürfen öffentlich sein~~ (ersetzt durch die Korrektur oben) · Harun (Nr. 5)
 - 2026-12-14 · Daytrading-Grundsatzfrage: Harun klärt noch, T1 wartet darauf · Harun (Nr. 2)
 
 - 2026-12-14 · Startfragen: AAOIFI vorläufig; Budget bleibt, mehr nur mit Zahlen; Startkapital erst vor T3; Videos erstmal ohne Stimme; fehlende Konten legt Harun bei Bedarf an · Antworten auf Freigabe Nr. 1 · Harun

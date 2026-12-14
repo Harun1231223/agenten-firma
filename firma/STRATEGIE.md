@@ -17,7 +17,7 @@ Herausfinden, wie weit ein Team aus Claude-Agenten beim Geldverdienen kommt, und
 - **Konten (Antwort 2026-12-14):** Die meisten vorhanden. Was fehlt, legt Harun an, sobald ein Projekt es braucht (über Freigabe).
 - **Kontakt:** **Nur schriftlich** und nur, wenn Kunden selbst schreiben (Nachrichten auf Plattformen, Mails, Kommentare). **Keine Telefonate, keine Calls, keine Treffen, keine Kaltakquise.**
 - **Konten:** Kein Hindernis. Harun legt bei Bedarf neue an (YouTube, TikTok, Etsy, Gumroad, itch.io usw.), jeweils über `firma/FREIGABEN.md`.
-- **Privatsphäre (Harun 2026-12-14):** Name, Mail und Anschrift dürfen öffentlich sein (Impressum, Händlerangaben in Stores, Steam). Keine Geschäftsadresse nötig.
+- **Privatsphäre (Harun 2026-12-14, korrigiert):** Haruns Wohnadresse wird **nicht** veröffentlicht. Vor der ersten Veröffentlichung, die eine Anschrift braucht (Impressum, Händlerangaben in Stores, Steam), mietet Harun eine Geschäftsadresse bzw. einen Impressum-Service. Das kostet Geld und braucht dann eine Freigabe vom Typ „Geld“. Name und Mail dürfen öffentlich sein.
 - **Nach außen:** Harun sendet und veröffentlicht selbst, die Agenten bereiten alles vor.
 - **Rechtliches:** Gewerbe anmelden, sobald Geld fließt. Nebentätigkeit mit dem aktuellen Vertrag (Praxissemester) klären.
 
