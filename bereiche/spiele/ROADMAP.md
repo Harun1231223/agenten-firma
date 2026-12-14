@@ -24,3 +24,4 @@ Wichtig aus dem ersten Scouting (2026-12-13): Bei Roblox ist die Auszahlungsschw
 ## Log
 - 2026-12-14: Bereich angelegt
 - 2026-12-14: Plattform-Recherche fertig (`firma/recherche/2026-12-14-spiele-plattformen.md`): Vorschlag 2D-Browser-Spiel, erste Nutzer über itch.io, dann CrazyGames Basic Launch; Steam (100 $) und Roblox zurückgestellt. 3 Ideen in `IDEEN-S0.md`, Empfehlung A Stapelturm. Wartet auf Haruns Wahl (Freigabe Nr. 10), dann `KONZEPT.md`.
+- 2026-12-14: Harun: Maßstab ist der beste Weg zu Gewinn, nicht der billigste. Nachrecherche (`firma/recherche/2026-12-14-spiele-gewinn-vergleich.md`): Rangfolge Roblox, Steam, Mobile, Browser. Vorschlag Roblox-Test für 0 € mit TikTok, Freigabe Nr. 10 neu gestellt.

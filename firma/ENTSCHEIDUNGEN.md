@@ -17,3 +17,4 @@ Neueste oben. Format: Datum · Entscheidung · Begründung · Wer (Harun / recht
 - 2026-12-14 · Projektvorlage nach `bereiche/_vorlage-projekt/` verschoben, `projekte/` entfällt · Projekte leben jetzt in ihrem Bereich · rechte Hand
 
 - 
+- 2026-12-14 · Spiele-Plattform wird nach dem besten Weg zu Gewinn bewertet, nicht nach dem billigsten. Roblox, Steam und Mobile mit TikTok-Werbung kommen wieder in die Auswahl. Das Budget bleibt, Ausgaben wie Steam (100 $) nur über eine Geld-Freigabe mit Zahlen · Harun

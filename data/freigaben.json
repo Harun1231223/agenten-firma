@@ -162,19 +162,20 @@
       "datum": "2026-12-14",
       "typ": "Entscheidung",
       "bereich": "spiele",
-      "titel": "Spielidee und Plattform für den ersten Prototyp wählen",
-      "beschreibung": "Plattform-Vorschlag (firma/recherche/2026-12-14-spiele-plattformen.md): 2D-Browser-Spiel, kostet 0 €, läuft auf deinem PC; erste Nutzer über itch.io, dann CrazyGames Basic Launch. Steam (100 $) und Roblox zurückgestellt. Drei Ideen in bereiche/spiele/IDEEN-S0.md: A Stapelturm (Physik-Stapeln mit Wind, Empfehlung), B Funkenkette (Kettenreaktions-Puzzle, für S1 zu aufwendig), C Kurz vor Schluss (Arcade, Boden bricht weg, Rückfalloption).",
+      "titel": "Plattform und Spielidee für den ersten Test wählen",
+      "beschreibung": "Nachrecherche nach Gewinn (firma/recherche/2026-12-14-spiele-gewinn-vergleich.md): Rangfolge 1. Roblox (einziger offizieller Median: 1.440 $/Jahr, aber nur unter Auszahlenden), 2. Steam (Median laut Dritten 250–3.600 $, 100 $ Gebühr), 3. Mobile (keine belastbaren Zahlen, Anschrift wird öffentlich), 4. Browser. Vorschlag: 1–2 Wochen Roblox-Test für 0 € mit 3–5 TikTok-Clips, Kriterium ≥ 100 echte Besucher und ≥ 15 % Rückkehr am Tag 1. Steam/Mobile erst mit Zahlen. Ideen aus IDEEN-S0.md werden für Roblox angepasst.",
       "text": null,
       "datei": "bereiche/spiele/IDEEN-S0.md",
       "prioritaet": "hoch",
       "dringendBis": "2026-12-21",
       "status": "offen",
       "optionen": [
-        "A Stapelturm (Browser)",
-        "B Funkenkette (Browser)",
-        "C Kurz vor Schluss (Browser)",
-        "Andere Plattform oder Idee"
-      ]
+        "Roblox-Test (Idee wählt game-designer neu für Roblox)",
+        "Roblox-Test mit Stapelturm",
+        "Steam (Geld-Freigabe 100 $ nötig)",
+        "Andere Wahl"
+      ],
+      "notiz": "Neu gestellt nach Nachrecherche 2026-12-14."
     },
     {
       "id": 11,
@@ -192,6 +193,25 @@
         "Portal-Werbung okay",
         "Nur wenn Kategorien sperrbar sind (vorher prüfen lassen)",
         "Keine Portal-Werbung",
+        "Ich kläre das noch"
+      ]
+    },
+    {
+      "id": 12,
+      "datum": "2026-12-14",
+      "typ": "Entscheidung",
+      "bereich": "spiele",
+      "titel": "Halal-Fragen zu Roblox-Einnahmen",
+      "beschreibung": "Nur falls Roblox gewählt wird, vor ersten Einnahmen klären: (1) Premium Payouts: Roblox zahlt nach Spielzeit von Premium-Abonnenten, ohne Verkauf an den Spieler. (2) Verkauf kosmetischer Items mit festem Preis an eine Zielgruppe mit vielen Kindern (35 % unter 13). Lootboxen/Zufall sind ohnehin ausgeschlossen.",
+      "text": null,
+      "datei": "firma/recherche/2026-12-14-spiele-gewinn-vergleich.md",
+      "prioritaet": "niedrig",
+      "dringendBis": "2027-03-31",
+      "status": "offen",
+      "optionen": [
+        "Beides okay",
+        "Nur Premium Payouts",
+        "Nur Festpreis-Items",
         "Ich kläre das noch"
       ]
     }

@@ -8,10 +8,11 @@ Hier landet alles, was nach außen geht, Geld kostet oder eine Entscheidung von 
 
 | Nr. | Datum | Typ | Bereich | Was zu tun ist | Datei | Dringend bis |
 |---|---|---|---|---|---|---|
-| 10 | 2026-12-14 | Entscheidung | spiele | Spielidee und Plattform für den ersten Prototyp wählen (Empfehlung: A Stapelturm, Browser) | `bereiche/spiele/IDEEN-S0.md` | 2026-12-21 |
+| 10 | 2026-12-14 | Entscheidung | spiele | Plattform und Spielidee für den ersten Test wählen (Vorschlag: Roblox-Test für 0 €) | `bereiche/spiele/IDEEN-S0.md` | 2026-12-21 |
 | 2 | 2026-12-14 | Entscheidung | trading | Halal-Grundsatzfrage: Ist Daytrading für dich erlaubt? (du klärst noch) | `bereiche/trading/ROADMAP.md` | 2027-01-10 |
 | 6 | 2026-12-14 | Rechtsfrage | firma | Gewerbe, Nebentätigkeit und Steuern, sobald Geld fließt | – | 2027-02-28 |
 | 4 | 2026-12-14 | Rechtsfrage | trading | Besteuerung von Trading-Gewinnen in Deutschland | – | 2027-03-14 |
+| 12 | 2026-12-14 | Entscheidung | spiele | Halal-Fragen zu Roblox-Einnahmen (Premium Payouts, Festpreis-Items an Kinder), nur falls Roblox | `firma/recherche/2026-12-14-spiele-gewinn-vergleich.md` | 2027-03-31 |
 | 11 | 2026-12-14 | Entscheidung | spiele | Halal-Frage: Portal-Werbung ohne Kategorie-Steuerung? (erst vor S3) | `firma/recherche/2026-12-14-spiele-plattformen.md` | 2027-04-30 |
 
 ## Erledigt

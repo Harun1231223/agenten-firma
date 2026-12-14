@@ -6,6 +6,7 @@ Was hat funktioniert, was nicht, und warum? Die rechte Hand liest das vor jeder 
 - 2026-12-14: Recherche (Sonnet) direkt an den Designer weiterreichen ergibt in einer Sitzung eine entscheidungsreife Vorlage für Harun, ohne Opus.
 
 ## Funktioniert nicht
+- 2026-12-14: Plattform-Recherche nach „billigstem Weg“ hat den Gewinn ausgeblendet. Rechercheur-Aufträge immer nach belegtem Gewinnpotenzial formulieren.
 
 ## Offene Fragen
 - 2026-12-14: Konditionen von Poki, GameDistribution und Steam-Anteil sind nicht auf Primärquellen belegt; Zahlen daraus nur als Vermutung nutzen.

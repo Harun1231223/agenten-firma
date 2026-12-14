@@ -119,6 +119,12 @@
       "agent": "rechte-hand",
       "bereich": "firma",
       "text": "Arbeitstag: S0 Spiele vorangebracht, Freigaben Nr. 10 und 11 angelegt, FREIGABEN.md mit data abgeglichen"
+    },
+    {
+      "zeit": "2026-12-14T21:30:00",
+      "agent": "rechercheur",
+      "bereich": "spiele",
+      "text": "Spiele-Plattformen nach Gewinn verglichen (firma/recherche/2026-12-14-spiele-gewinn-vergleich.md): Rangfolge Roblox, Steam, Mobile, Browser"
     }
   ]
 }
