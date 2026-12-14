@@ -227,6 +227,72 @@
       "agent": "harun",
       "bereich": "spiele",
       "text": "Freigabe #14 „Roblox Studio für automatische Spieltests vorbereiten (einmalig, ca. 5 Min.)“ beantwortet: Erledigt, Studio ist bereit – muss ich ausser dem aktivieren noch was machen (im Dashboard)"
+    },
+    {
+      "zeit": "2026-12-14T14:00:00",
+      "agent": "rechte-hand",
+      "bereich": "spiele",
+      "text": "Rojo-Plugin in Studio installiert (fehlte), Rojo-Server gestartet, Code nach Studio synchronisiert"
+    },
+    {
+      "zeit": "2026-12-14T14:10:00",
+      "agent": "rechercheur",
+      "bereich": "trading",
+      "text": "T0-Recherche (Broker, PDT/T+1, Daten, Halal-Screening, Studienlage) erstellt; Bericht bereiche/trading/t0-recherche.md, Eintrag in data/recherchen.json"
+    },
+    {
+      "zeit": "2026-12-14T14:15:00",
+      "agent": "youtube-autor",
+      "bereich": "youtube",
+      "text": "Serienbibel v1 „Stapelstadt“ geschrieben (5 Figuren, Welt, Ton, Format mit TikTok-Parts, Prüfliste je Folge, Staffelbogen mit 10 Folgen-Ideen); alter Stand ins Archiv"
+    },
+    {
+      "zeit": "2026-12-14T14:30:00",
+      "agent": "pruefer",
+      "bereich": "spiele",
+      "text": "Prototyp v0.1 „Gemeinsam hoch“ im Studio-Playtest geprüft (6 Runden). Urteil Mängelliste: Einsturzregel beendet Runden vor dem Sturm, Wind 1 zu schwach, Bots erreichen das Ziel allein, Pause zu lang"
+    },
+    {
+      "zeit": "2026-12-14T14:35:00",
+      "agent": "skript-doktor",
+      "bereich": "youtube",
+      "text": "Serienbibel v1 begutachtet (Urteil: überarbeiten; 4 Muss-, 8 Sollte-, 4 Kann-Punkte) → universum/GUTACHTEN-BIBEL-v1.md"
+    },
+    {
+      "zeit": "2026-12-14T15:00:00",
+      "agent": "game-entwickler",
+      "bereich": "spiele",
+      "text": "Mängel M1–M4 aus Prüfbericht v0.1 behoben (v0.2: Einsturzregel, Windstärke, Bot-Balance, Rundenpause), ungetestet, an pruefer"
+    },
+    {
+      "zeit": "2026-12-14T13:20:33",
+      "agent": "harun",
+      "bereich": "youtube",
+      "text": "Freigabe #16 „Serienbibel „Stapelstadt“: 4 Fragen vor der Überarbeitung“ beantwortet: Text im Bild ja, Töne ok, Titel Englisch, Kip ins Spiel – Normale Töne die keine Musik sind gehen absolut klar ich pr… (im Dashboard)"
+    },
+    {
+      "zeit": "2026-12-14T15:20:00",
+      "agent": "rechercheur",
+      "bereich": "youtube",
+      "text": "Stimm-Verfremdung recherchiert (klassisch, lokale KI, ElevenLabs, Plattformregeln); Empfehlung: erst klassisch, bei schwachem Hörtest ElevenLabs Starter 6 $/Monat → firma/recherche/2026-12-14-stimmen-verfremdung.md"
+    },
+    {
+      "zeit": "2026-12-14T15:25:00",
+      "agent": "rechte-hand",
+      "bereich": "youtube",
+      "text": "Sprechzettel für den Stimmtest geschrieben (bereiche/youtube/stimmtest/SPRECHZETTEL.md)"
+    },
+    {
+      "zeit": "2026-12-14T15:45:00",
+      "agent": "rechte-hand",
+      "bereich": "youtube",
+      "text": "ffmpeg 9.1 nach D:\\Programme\\ffmpeg installiert (Prüfsumme geprüft, 506 MB)"
+    },
+    {
+      "zeit": "2026-12-14T16:00:00",
+      "agent": "animationsstudio",
+      "bereich": "youtube",
+      "text": "Stimmtest-Verarbeitung gebaut (stimmen.py, 5 Figuren mit je 2 Varianten, LIESMICH); Funktionstest mit Windows-TTS fehlerfrei"
     }
   ]
 }

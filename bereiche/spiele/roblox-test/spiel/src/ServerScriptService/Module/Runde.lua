@@ -115,12 +115,15 @@ local function messen()
 			local pos = p.Position
 			if pos.Y < K.Fallgrenze then
 				b.gefallen = true
-				z.abgefallen += 1
+				if b.imTurm then
+						z.abgefallen += 1 -- nur Bloecke, die vorher im Turm lagen (Fehlwuerfe zaehlen nicht)
+					end
 			elseif os.clock() - b.t0 > 1.5 and p.AssemblyLinearVelocity.Magnitude < 5 and math.abs(pos.X) < 11 and math.abs(pos.Z) < 11 then
 				local cf = p.CFrame
 				local s = p.Size
 				local halb = (math.abs(cf.YVector.Y) * s.Y + math.abs(cf.XVector.Y) * s.X + math.abs(cf.ZVector.Y) * s.Z) / 2
-				local top = pos.Y + halb
+				b.imTurm = true
+					local top = pos.Y + halb
 				if not oben or top > oben then
 					oben = top
 				end
@@ -243,13 +246,13 @@ local function spieleRunde()
 		for _, slot in ipairs(Kraene.botSlots()) do
 			local zeit = botNaechster[slot]
 			if not zeit then
-				botNaechster[slot] = t + rng:NextNumber(2.5, 5)
+				botNaechster[slot] = t + rng:NextNumber(R.BotAbstand[1] * 0.5, R.BotAbstand[2] * 0.5)
 			elseif t >= zeit and z.genutzt < Config.BlockLimit then
 				local pos, hoehe, achse = Kraene.position(slot, jetzt())
 				local quer = achse == "X" and pos.X or pos.Z
-				if math.abs(quer) < 3.5 then
+				if math.abs(quer) < R.BotFenster then
 					erzeugeBlock(pos.X, pos.Z, hoehe, Color3.fromRGB(150, 150, 160), nil)
-					botNaechster[slot] = t + rng:NextNumber(3.5, 6.5)
+					botNaechster[slot] = t + rng:NextNumber(R.BotAbstand[1], R.BotAbstand[2])
 				end
 			end
 		end
@@ -323,7 +326,7 @@ local function warteAufStart()
 		if n == 0 then
 			t0 = os.clock()
 			info:SetAttribute("WarteBis", 0)
-		elseif n >= R.MinSpieler then
+		elseif n >= R.MinSpieler or rundenNummer > 0 then -- nach Runde 1 kein 20-s-Warten mehr
 			break
 		else
 			info:SetAttribute("WarteBis", jetzt() + R.WarteAllein - (os.clock() - t0))

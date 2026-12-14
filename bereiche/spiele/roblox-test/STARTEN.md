@@ -31,7 +31,7 @@ Ohne das läuft das Spiel trotzdem, speichert aber nichts (Ausgabe-Fenster zeigt
 - **Block-Gefühl:** Fallen die Blöcke ruhig? Wackelt der Turm glaubwürdig? Kein Zittern, kein Wegschießen?
 - **Wind:** Nach 60 s Windstoß (3 s Warnung, weißer Pfeil zeigt die Richtung), nach 120 s der Sturm. Ist er zu leicht oder zu hart? Stellschraube: `Config.Runde.WindStaerke` (26, 50).
 - **Höhenlinie** (roter Rahmen, Ziel 20): erreichbar, aber nicht trivial?
-- **Rundenende:** Einsturz (6 Blöcke von der Plattform) oder Sturm überstanden, dann neue Runde nach ca. 12 s.
+- **Rundenende:** Einsturz (6 Turm-Blöcke fallen von der Plattform; Fehlwürfe zählen nicht) oder Sturm überstanden, dann neue Runde nach ca. 20 s (12 s Pause plus 8 s Countdown; nach der ersten Runde kein Warten auf Mitspieler mehr).
 - **Tagesturm:** Block-Reihenfolge ("Nächster Block") ist an einem Tag in jeder Runde gleich.
 - **Denkmal** (rechts von der Plattform, bei x = 45): zeigt beim ersten Mal "Noch kein Turm von gestern". Mit aktivem DataStore erscheint es am nächsten UTC-Tag. Früher testbar: `Daten.meldeBester` wird nach jeder Runde aufgerufen (Ausgabe-Fenster prüfen).
 - **Emotes** (links unten), **Farbwahl** (Mitte unten): am 2. Besuchstag erscheint "Gold" (vorher ausgegraut mit "ab Tag 2").

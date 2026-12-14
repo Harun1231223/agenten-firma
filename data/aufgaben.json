@@ -5,7 +5,7 @@
       "bereich": "trading",
       "titel": "T0 Teil 1: Broker mit API für US-Aktien und Wohnsitz DE (Cash ohne Margin), Gebühren, Währungskosten, PDT/T+1, Halal-ETF als Benchmark",
       "agent": "rechercheur",
-      "status": "offen",
+      "status": "erledigt",
       "bis": "2026-12-20"
     },
     {
@@ -13,7 +13,7 @@
       "bereich": "trading",
       "titel": "T0-Recherche: Halal-Standards (AAOIFI u. a.) und Anbieter Zoya/Musaffa vergleichen, Standard vorschlagen",
       "agent": "rechercheur",
-      "status": "offen",
+      "status": "erledigt",
       "bis": "2026-12-27"
     },
     {

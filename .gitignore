@@ -44,3 +44,8 @@ bereiche/trading/bot/daten/
 dashboard/.next/
 dashboard/next-env.d.ts
 *.tsbuildinfo
+
+# Stimmtest: Rohaufnahmen und erzeugte Varianten nicht ins Repo
+bereiche/youtube/stimmtest/aufnahmen/
+bereiche/youtube/stimmtest/varianten/
+bereiche/youtube/stimmtest/test-tts/

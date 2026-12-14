@@ -1,6 +1,155 @@
 {
   "recherchen": [
     {
+      "id": "2026-12-14-stimmen-verfremdung",
+      "datum": "2026-12-14",
+      "bereich": "youtube",
+      "titel": "Eine Stimme, fünf Figuren: Wege zur Stimm-Verfremdung",
+      "frage": "Wie kann Harun alle Figuren von Stapelstadt selbst sprechen und jede Stimme deutlich verfremden, bei guter Qualität, vertretbarem Aufwand und Kosten?",
+      "kurzfassung": "Der klassische Weg (Tonhöhe, Formanten, Effekte) kostet nichts und ist rechtlich am einfachsten, klingt aber schnell nach Chipmunk. Lokale KI-Stimmwandlung ist auf deiner GTX 1060 3 GB nicht belegt und hat Lizenzfallen (RVC-Modelle, Seed-VC ist GPL-3.0 und archiviert). Der Online-Dienst ElevenLabs (Voice Changer, ab 6 $/Monat mit kommerzieller Lizenz) ist der einfachste KI-Weg, lädt aber deine Stimme in die USA hoch. Für Cartoon-Figuren verlangt YouTube laut Hilfeseite keine KI-Kennzeichnung.",
+      "empfehlung": "Erst den klassischen Weg als Hörprobe fertigstellen. Wenn er nicht reicht, einen Monat ElevenLabs Starter (6 $) als Test freigeben, mit abgeschaltetem Daten-Training.",
+      "beleg": "teilweise",
+      "belegHinweis": "Preise, Lizenzen und Plattformregeln stammen von Herstellerseiten (Abruf 2026-12-14). Klangqualität auf Deutsch und Lauffähigkeit auf der GTX 1060 3 GB sind nicht belegt, nur Vermutung.",
+      "status": "aktuell",
+      "ersetztDurch": null,
+      "entscheidung": null,
+      "zahlen": [
+        { "wert": "6 $/Monat", "bedeutung": "ElevenLabs Starter, 30.000 Credits, kommerzielle Lizenz; Voice Changer kostet 1.000 Credits je Minute (ca. 30 Min Audio)", "quelle": "https://elevenlabs.io/pricing" },
+        { "wert": "GPL-3.0, archiviert 21.11.2025", "bedeutung": "Seed-VC: Lizenz mit Pflichten, keine Updates mehr", "quelle": "https://github.com/Plachtaa/seed-vc" },
+        { "wert": "MIT", "bedeutung": "OpenVoice V1/V2: kommerziell frei, aber Tonfarben-Klonen, kein Stimmwandler 1:1", "quelle": "https://github.com/myshell-ai/OpenVoice" },
+        { "wert": "bis 3 Jahre", "bedeutung": "ElevenLabs speichert Stimmdaten bis 3 Jahre nach letzter Nutzung, Speicherort USA, Opt-out gegen Training in den Kontoeinstellungen", "quelle": "https://elevenlabs.io/privacy-policy" }
+      ],
+      "optionen": [
+        {
+          "name": "Klassisch (ffmpeg/Python: Tonhöhe, Formanten, Effekte)",
+          "urteil": "empfohlen",
+          "pro": ["0 Euro, offline, keine Stimmdaten gehen raus", "keine KI-Kennzeichnung nötig (Vermutung, Rechtsfrage)", "volle Kontrolle pro Figur"],
+          "contra": ["Starke Verfremdung klingt schnell künstlich", "Figuren mit ähnlichem Sprechrhythmus klingen verwandt"]
+        },
+        {
+          "name": "ElevenLabs Voice Changer (Online, mit Voice Design)",
+          "urteil": "moeglich",
+          "pro": ["Ab 6 $/Monat kommerzielle Rechte", "Übernimmt Betonung und Emotion, Deutsch unter 29 Sprachen", "Kein Setup, läuft auf jedem PC"],
+          "contra": ["Stimme wird in die USA hochgeladen, Training per Opt-out abschaltbar", "Deutsche Qualität nicht unabhängig belegt", "Laufende Kosten und Abhängigkeit"]
+        },
+        {
+          "name": "Lokal: RVC / Seed-VC / OpenVoice",
+          "urteil": "abgelehnt",
+          "pro": ["Keine laufenden Kosten", "Daten bleiben lokal"],
+          "contra": ["GTX 1060 3 GB nicht belegt", "Zielstimmen-Modelle mit unklarer Lizenz und Herkunft", "Seed-VC GPL-3.0 und archiviert", "Viel Bastelaufwand ohne Admin-Rechte"]
+        }
+      ],
+      "offeneFragen": [
+        "Rechtsfrage für Harun: Gilt ein per KI verfremdeter eigener Stimm-Mix für Cartoons als KI-Inhalt im Sinne von YouTube und TikTok? Hilfeseiten sagen: animierter, klar unrealistischer Inhalt braucht keine Offenlegung.",
+        "Rechtsfrage für Harun: Einwilligung und Datenschutz (DSGVO) beim Hochladen der eigenen Stimme zu einem US-Dienst.",
+        "Klingt ElevenLabs Voice Changer auf Deutsch gut genug? Nur durch Hörtest zu klären."
+      ],
+      "freigaben": [],
+      "datei": "firma/recherche/2026-12-14-stimmen-verfremdung.md"
+    },
+    {
+      "id": "2026-12-14-trading-t0",
+      "datum": "2026-12-14",
+      "bereich": "trading",
+      "titel": "Trading T0: Geht ein halal-gefilterter Daytrading-Bot an der US-Börse von Deutschland aus, und was kostet er?",
+      "frage": "Was ist der beste Weg zu Gewinn mit einem halal-gefilterten Daytrading-Bot an der US-Börse für einen Privatanleger mit Wohnsitz Deutschland?",
+      "kurzfassung": "Technisch geht es: Interactive Brokers bietet ein Cash-Konto ohne Margin mit Programmier-Schnittstelle (API) und Übungskonto, ohne Mindesteinlage. Die US-Regel mit den 25.000 Dollar (PDT) ist seit 4.6.2026 abgeschafft und betraf ein Cash-Konto sowieso nicht. Bei kleinem Kapital bremst die Abwicklung am Folgetag (T+1): Jeder Euro kann pro Tag nur einmal umgeschlagen werden, und die Mindestprovision von 1 Dollar pro Order frisst bei wenig Geld viel auf. Studien zeigen, dass die große Mehrheit der Privat-Daytrader verliert. Ob ein Bot das besser kann, ist unbelegt.",
+      "empfehlung": "Als Weg ein IBKR-Cash-Konto (erst Übungskonto) nehmen und T1 als echten Test mit offenem Ausgang planen. Vorher klären: Rechtsfragen zur Steuer, ob Alpaca für DE-Privatkunden live geht, und ob ein Halal-ETF als Benchmark für Harun überhaupt kaufbar ist.",
+      "beleg": "teilweise",
+      "belegHinweis": "Belegt: PDT-Änderung (FINRA), T+1 (SEC), Zoya- und Alpaca-Preise (Anbieterseiten), Studienlage. Nur teilweise: IBKR-Gebühren und Marktdaten (Hilfeseiten lieferten beim Abruf Fehler, Angaben aus Suchausschnitten), Free-Riding-Regel bei der irischen IBKR-Einheit. Vermutung: Umschlag pro Tag, Kostenrechnung, Handelszeiten-Lücken (selbst gerechnet), Eignung des Bots.",
+      "status": "aktuell",
+      "ersetztDurch": null,
+      "entscheidung": null,
+      "zahlen": [
+        {
+          "wert": "0,005 $/Aktie, mind. 1 $/Order",
+          "bedeutung": "IBKR Pro Fixed für US-Aktien; Tiered 0,0005 bis 0,0035 $/Aktie. Bei einem Round-Trip pro Handelstag und 2.000 $ Kapital wären das etwa 25 % pro Jahr nur an Mindestprovision (eigene Rechnung)",
+          "quelle": "https://investors.interactivebrokers.com/en/pricing/commissions-stocks.php"
+        },
+        {
+          "wert": "PDT seit 4.6.2026 ersetzt",
+          "bedeutung": "FINRA/SEC: Die 25.000-$-Grenze und der Begriff Pattern Day Trader entfallen; für Cash-Konten ohnehin ohne Wirkung",
+          "quelle": "https://www.finra.org/rules-guidance/notices/26-10"
+        },
+        {
+          "wert": "T+1 seit 28.5.2024",
+          "bedeutung": "US-Aktien werden einen Börsentag nach dem Handel abgerechnet; im Cash-Konto bestimmt das, wie oft das Geld pro Tag arbeiten kann",
+          "quelle": "https://www.sec.gov/newsroom/press-releases/2024-62"
+        },
+        {
+          "wert": "0 bis 4,50 $/Monat",
+          "bedeutung": "IBKR-Echtzeitdaten für US-Börsen (je 1,50 $ NYSE, AMEX, Nasdaq); kostenloser Strom von Cboe One und IEX; US-Preisliste, Irland-Seite nicht geprüft",
+          "quelle": "https://ibkb.interactivebrokers.com/fr/node/2840"
+        },
+        {
+          "wert": "0 $ / 99 $ pro Monat",
+          "bedeutung": "Alpaca-Marktdaten: Basic nur Börse IEX, Algo Trader Plus alle US-Börsen",
+          "quelle": "https://docs.alpaca.markets/docs/about-market-data-api"
+        },
+        {
+          "wert": "ab 39 $/Monat",
+          "bedeutung": "Zoya API Personal Basic (Halal-Ratings, US-Aktien, AAOIFI-basiert); Advanced 139 $/Monat mit Kennzahlen; Musaffa-Preis nicht öffentlich",
+          "quelle": "https://zoya.finance/api"
+        },
+        {
+          "wert": "1,1 % verdienen mehr als Mindestlohn",
+          "bedeutung": "Brasilien, Day-Trader in Index-Futures: nur 7,9 % hielten mehr als 300 Tage durch; Aussage der Autoren: davon leben praktisch unmöglich",
+          "quelle": "https://econpapers.repec.org/paper/spawpaper/2019wpecon47.htm"
+        },
+        {
+          "wert": "ca. 15 % mit Überrendite",
+          "bedeutung": "Taiwan 1992 bis 2006: Gesamtleistung der Day-Trader negativ, nur ein kleiner Teil verdient dauerhaft",
+          "quelle": "https://ideas.repec.org/a/oup/rasset/v10y2020i1p61-93..html"
+        }
+      ],
+      "optionen": [
+        {
+          "name": "Interactive Brokers (Irland), Cash-Konto, TWS-API",
+          "urteil": "empfohlen",
+          "pro": [
+            "Mindesteinlage 0, Übungskonto, bewährte API mit Python-Bibliothek",
+            "Echtzeitdaten für höchstens 4,50 $/Monat"
+          ],
+          "contra": [
+            "Mindestprovision 1 $ pro Order drückt bei kleinem Kapital",
+            "IB Gateway muss zu den Handelszeiten laufen",
+            "Zugang für DE-Privatkunden nicht durch Kontoeröffnung bestätigt"
+          ]
+        },
+        {
+          "name": "Alpaca (Trading API)",
+          "urteil": "moeglich",
+          "pro": [
+            "Provisionsfrei für US-Aktien über API, Mindesteinlage ab 1 $",
+            "Kostenlose Daten für den Backtest-Start (nur IEX)"
+          ],
+          "contra": [
+            "Live-Konto für Deutschland nicht eindeutig belegt, früher nur auf Einladung",
+            "Alpaca Europe läuft über Partner, nicht direkt für Privatkunden"
+          ]
+        },
+        {
+          "name": "Trading 212 (öffentliche API)",
+          "urteil": "abgelehnt",
+          "pro": [
+            "Keine Provision laut Anbieter (nicht geprüft)"
+          ],
+          "contra": [
+            "Live nur Market-Orders, Limit-Orders in Beta",
+            "Nicht idempotent, Doppelorder-Risiko"
+          ]
+        }
+      ],
+      "offeneFragen": [
+        "Rechtsfrage für Harun: Besteuerung von Aktien-Daytrading bei ausländischem Broker (Abgeltungsteuer, Anlage KAP, Verlustverrechnung, Gewerbe)",
+        "Rechtsfrage für Harun: Quellensteuer und W-8BEN bei US-Dividenden",
+        "Ist ein rechnerischer Benchmark (SPUS/HLAL abzüglich Kostenquote) in Ordnung, wenn US-ETFs für EU-Privatkunden wegen fehlendem KID gesperrt sein können?",
+        "Zoya-Lizenz für Privatkunden: erlaubt sie den Einsatz in einem Bot? Vor Kauf klären"
+      ],
+      "freigaben": [],
+      "datei": "bereiche/trading/t0-recherche.md"
+    },
+    {
       "id": "2026-12-14-youtube-humor-formate",
       "datum": "2026-12-14",
       "bereich": "youtube",

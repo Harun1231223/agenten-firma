@@ -35,10 +35,14 @@ Config.Runde = {
 	WindZeiten = { 60, 120 }, -- Sekunden nach Rundenstart; der letzte ist der Sturm
 	WindDauer = 5,
 	WindWarnung = 3,
-	WindStaerke = { 26, 50 }, -- Beschleunigung in Studs/s^2 (Gravitation = 196)
+	-- Beschleunigung in Studs/s^2 (Gravitation = 196). Reibung 0.9 hält Blöcke bis ca. 100-180 fest,
+	-- darunter passiert nichts (v0.1 mit 26/50 war wirkungslos). v0.2: 130 wackelt/verschiebt, 280 = Sturm.
+	WindStaerke = { 130, 280 },
 	SchlussNachSturm = 5,
 	Pause = 12,
-	EinsturzAbgefallen = 6, -- so viele Blöcke von der Plattform = Einsturz
+	EinsturzAbgefallen = 6, -- so viele Turm-Blöcke (vorher ruhend) von der Plattform = Einsturz; Fehlwürfe zählen nicht
+	BotAbstand = { 8, 12 }, -- Sekunden zwischen zwei Bot-Blöcken pro Bot-Kran (v0.1: 3.5-6.5)
+	BotFenster = 6, -- Bot wirft nur, wenn Kran weniger als so weit von der Mitte ist (v0.1: 3.5), mehr Fehlwürfe
 	ZeitFaktor = 1, -- zum Testen z. B. 0.4 (Windzeiten schrumpfen)
 }
 
