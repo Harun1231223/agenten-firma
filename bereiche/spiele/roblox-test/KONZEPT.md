@@ -38,8 +38,29 @@ Stand 2026-12-14, game-designer. Belege nur aus `firma/recherche/2026-12-14-spie
 3. **Devlog "Mein Turm fiel auf den Entwickler":** Physik-Fehler beim Bau als Blooper, mit Platzhalter-Baumeister und Link-Hinweis (Roblox-Link nur nach Freigabe).
 Kein erfundenes Lob, keine Spielerzahlen im Clip.
 
-## Monetarisierung später (nur Skizze, erst nach Test und Haruns Antwort auf Freigabe 12)
-Möglich: Premium Payouts (nur wenn halal laut Harun) und kosmetische Blockfarben/Baumeister-Hüte zum Festpreis, immer sichtbar mit Vorschau. Nie: Zufallskisten, Glücksräder, Zeitdruck-Angebote, "Kauf oder Turm fällt", Pay-to-win bei Physik, Angebote speziell an Kinder-Emotionen. Auszahlung erst ab 30.000 Robux (114 $, Recherche). Erwartung nahe 0 am Anfang (Recherche: Reichweite fehlt neuen Spielen).
+## Kaufoptionen (Antwort auf Haruns Frage)
+Stand 2026-12-14. Belege nur aus `firma/recherche/2026-12-14-spiele-gewinn-vergleich.md`; Roblox-Umsatzanteile und Gebühren sind dort NICHT belegt und stehen hier nicht als Zahl (vor Einschalten nachrecherchieren lassen).
+
+**Antwort für Harun:** Bei diesem Spiel lassen sich Kaufoptionen gut und spät einbauen, weil der Reiz (gemeinsamer Turm, Physik) nichts mit Kaufen zu tun hat und Kosmetik (Farben, Hüte, Kran-Skins) die Physik nie berührt. Ich baue den Prototyp so, dass ein Kauf später nur eine weitere Art ist, ein Kosmetik-Teil freizuschalten, ohne Umbau. Eingeschaltet wird erst, wenn Zahlen zeigen, dass Leute wiederkommen, und du Freigabe 12 beantwortet hast. Erwartung am Anfang nahe 0 (Recherche: neuen Spielen fehlt Reichweite).
+
+| Option (Roblox) | Beispiel im Spiel | Halal laut Filter | Aufwand | Geld bringt es |
+|---|---|---|---|---|
+| Developer Product (Einmal-Kauf, mehrfach kaufbar) | Einzelne Blockfarbe oder Kran-Skin zum Festpreis, mit Vorschau | Frage an Harun (Freigabe 12: Festpreis-Items an Kinder). Ohne Zufall nach Filter unkritisch | Klein, wenn Katalog steht | Vermutung. Recherche nennt Festpreis-Items als möglich, keine Zahl |
+| Gamepass (Einmal-Kauf, dauerhaft) | "Baumeister-Paket": Set aus Hut plus Spuren-Effekt, rein optisch | Frage an Harun (wie oben). Pay-to-win ausgeschlossen | Klein bis mittel | Vermutung, keine Zahl |
+| Premium Payouts (Roblox zahlt nach Spielzeit von Premium-Mitgliedern) | Kein Verkaufsobjekt, kommt nur durch Spielzeit | Frage an Harun (Freigabe 12), ausdrücklich offen | Fast keiner | Vermutung. Auszahlung erst ab 30.000 Robux = 114 $ (belegt) |
+| Private Server (zahlender Gruppenraum) | Freunde-Turm ohne Fremde | Frage an Harun; Preis fest, kein Zufall | Mittel (eigene Server-Logik) | Vermutung, in Recherche nicht belegt; später prüfen, im Prototyp nicht |
+| Lootbox, Glücksrad, Zufalls-Skin | nichts | NEIN (Halal-Filter, Roblox erlaubt sie nur mit Offenlegung, für Harun tabu) | nie | nie |
+
+**Immer, wenn eingeschaltet:** Festpreis sichtbar, Vorschau vor dem Kauf, nur Kosmetik. Nie: Zufall, Zeitdruck-Angebote, "Kauf oder Turm fällt", Pay-to-win bei Physik oder Kran, Ausnutzen von Kinder-Emotionen (Knappheits-Druck, "Freunde haben es schon"). Roblox-Kinderregeln und Altersangaben vom `app-entwickler` prüfen lassen.
+
+**Anweisung an den `game-entwickler` (Prototyp-Vorbereitung, KEIN aktiver Kauf-Code):**
+1. Kosmetik als datengetriebener Katalog (eine Lua-Tabelle/Modul): je Eintrag `id`, `name`, `art` (blockfarbe, hut, kran_skin, spur), `quelle`. Erlaubte Quellen im Prototyp: `"gratis"` und `"besuchstag"` (z. B. Farbe am 2. Besuchstag). `"kauf"` ist als Wert reserviert, wird aber noch nirgends ausgewertet.
+2. Inventar pro Spieler im DataStore: Liste freigeschalteter `id`s plus Ausrüstung. Besuchstage-Zähler dort ablegen.
+3. Eine zentrale Funktion `freischalten(spieler, id, quelle)`; Besuchstag-Belohnung läuft schon darüber. Später ruft ein Kauf dieselbe Funktion auf, nur mit `quelle = "kauf"`.
+4. Anzeige und Ausrüsten lesen nur den Katalog und das Inventar, nie die Quelle (so sieht gekaufte Kosmetik gleich aus wie gratis, und Physik bleibt unberührt).
+5. Nicht bauen: Shop-Oberfläche, MarketplaceService, Gamepass-/Product-IDs, Robux-Preise, Premium-Abfragen.
+
+**Einschalt-Bedingungen (alle nötig):** (a) S2-Zahlen liegen vor und sind nicht am Abbruchkriterium (Besucher und Rückkehr aus den Messpunkten oben), (b) Harun hat Freigabe 12 beantwortet, (c) Roblox-Anteile, Gebühren und Regeln zu Gamepass/Developer Product/Private Server sind frisch recherchiert, (d) `pruefer` hat Preise und Texte geprüft, Harun gibt frei. Auszahlung bleibt erst ab 30.000 Robux (114 $) möglich.
 
 ## Risiken
 - **Entdeckbarkeit:** Neue Spiele ohne Reichweite sehen kaum Besucher; 100 echte Besucher in 2 Wochen sind nicht sicher. Ohne Mitspieler wirkt der Mehrspieler-Teil leer (Bot-Kräne als Abfederung).

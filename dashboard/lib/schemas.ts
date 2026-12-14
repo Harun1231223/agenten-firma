@@ -207,6 +207,37 @@ export const AktivitaetSchema = z.object({
   ),
 });
 
+const RecherchenSchema = z.object({
+  recherchen: z.array(
+    z.object({
+      id: z.string(),
+      datum: datum,
+      bereich: BereichOderFirma,
+      titel: z.string(),
+      frage: z.string(),
+      kurzfassung: z.string(),
+      empfehlung: z.string().nullable(),
+      beleg: z.enum(["zahlen", "teilweise", "vermutung"]),
+      belegHinweis: z.string(),
+      status: z.enum(["aktuell", "ueberholt", "verworfen"]),
+      ersetztDurch: z.string().nullable(),
+      entscheidung: z.string().nullable(),
+      zahlen: z.array(z.object({ wert: z.string(), bedeutung: z.string(), quelle: z.string().nullable() })),
+      optionen: z.array(
+        z.object({
+          name: z.string(),
+          urteil: z.enum(["empfohlen", "moeglich", "abgelehnt"]),
+          pro: z.array(z.string()),
+          contra: z.array(z.string()),
+        }),
+      ),
+      offeneFragen: z.array(z.string()),
+      freigaben: z.array(z.number().int()),
+      datei: z.string(),
+    }),
+  ),
+});
+
 export const DATEIEN = {
   "bereiche.json": BereicheSchema,
   "kontingent.json": KontingentSchema,
@@ -218,6 +249,7 @@ export const DATEIEN = {
   "content.json": ContentSchema,
   "projekte.json": ProjekteSchema,
   "aktivitaet.json": AktivitaetSchema,
+  "recherchen.json": RecherchenSchema,
 } as const;
 
 export type Bereiche = z.infer<typeof BereicheSchema>;
@@ -232,3 +264,5 @@ export type HalalListe = z.infer<typeof HalalListeSchema>;
 export type Content = z.infer<typeof ContentSchema>;
 export type Projekte = z.infer<typeof ProjekteSchema>;
 export type Aktivitaet = z.infer<typeof AktivitaetSchema>;
+export type Recherchen = z.infer<typeof RecherchenSchema>;
+export type Recherche = Recherchen["recherchen"][number];

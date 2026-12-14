@@ -1,0 +1,362 @@
+--!nonstrict
+-- Rundenablauf, Block-Physik, Wind, Höhenmessung, Bot-Kräne.
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Workspace = game:GetService("Workspace")
+
+local Config = require(ReplicatedStorage.Shared.Config)
+local Katalog = require(ReplicatedStorage.Shared.Katalog)
+local Tagesfolge = require(ReplicatedStorage.Shared.Tagesfolge)
+
+local Modul = script.Parent
+local Kraene = require(Modul.Kraene)
+local Daten = require(Modul.Daten)
+local Analytics = require(Modul.Analytics)
+local Denkmal = require(Modul.Denkmal)
+local Welt = require(Modul.Welt)
+
+local K = Config.Karte
+local R = Config.Runde
+
+local Runde = {}
+local info, remotes, refs
+local z = nil -- Zustand der laufenden Runde
+local letzterWurf = {}
+local rundenNummer = 0
+local rng = Random.new()
+
+local function jetzt()
+	return Workspace:GetServerTimeNow()
+end
+
+local function setInfo(t)
+	for k, v in pairs(t) do
+		info:SetAttribute(k, v)
+	end
+end
+
+local function nachricht(text, art)
+	remotes.Nachricht:FireAllClients(text, art or "info")
+end
+
+-- Blöcke ------------------------------------------------------------------
+
+local function erzeugeBlock(x, zPos, kranHoehe, farbe, spieler)
+	local idx = z.genutzt + 1
+	local eintrag = z.folge.bloecke[idx]
+	local form = Config.Formen[eintrag.form]
+
+	local p = Instance.new("Part")
+	p.Name = "Block"
+	p.Size = form.groesse
+	p.Color = farbe
+	p.Material = Enum.Material.Plastic
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	p.CustomPhysicalProperties = PhysicalProperties.new(0.7, 0.9, 0, 1, 1)
+	p.CollisionGroup = "Bloecke"
+	local y = math.max(kranHoehe - 3, K.PlattformOben + z.spitze + 14)
+	p.CFrame = CFrame.new(x, y, zPos) * CFrame.Angles(0, math.rad(eintrag.drehung), 0)
+	p.Parent = refs.Bloecke
+	pcall(function()
+		p:SetNetworkOwner(nil) -- Server-Physik
+	end)
+
+	z.genutzt = idx
+	table.insert(z.bloecke, { teil = p, t0 = os.clock(), gefallen = false })
+	local naechster = z.folge.bloecke[idx + 1]
+	setInfo({ Bloecke = idx, NaechsteForm = naechster and naechster.form or "" })
+
+	if spieler then
+		z.erbauer[spieler.Name] = true
+	end
+end
+
+local function werfen(player, clientZeit)
+	if not z or info:GetAttribute("Phase") ~= "Bau" then
+		return
+	end
+	local slot = Kraene.slotVon(player)
+	if not slot then
+		return
+	end
+	if os.clock() - (letzterWurf[player] or 0) < Config.WurfPause - 0.15 then
+		return
+	end
+	if z.genutzt >= Config.BlockLimit then
+		return
+	end
+	letzterWurf[player] = os.clock()
+
+	local jetztZeit = jetzt()
+	local t = jetztZeit
+	if type(clientZeit) == "number" and clientZeit == clientZeit and math.abs(clientZeit) < 1e9 then
+		t = math.clamp(clientZeit, jetztZeit - 0.35, jetztZeit)
+	end
+	local pos, hoehe = Kraene.position(slot, t)
+
+	local farbe = Color3.fromRGB(200, 200, 200)
+	local eintrag = Katalog.hole(player:GetAttribute("Gewaehlt"))
+	if eintrag then
+		farbe = eintrag.farbe
+	end
+	erzeugeBlock(pos.X, pos.Z, hoehe, farbe, player)
+	z.teilnehmer[player] = true
+	Analytics.ersterBlock(player)
+end
+
+-- Messung: Höhe der ruhenden Blöcke, abgefallene Blöcke ------------------------
+
+local function messen()
+	local oben = nil
+	for _, b in ipairs(z.bloecke) do
+		local p = b.teil
+		if p.Parent and not b.gefallen then
+			local pos = p.Position
+			if pos.Y < K.Fallgrenze then
+				b.gefallen = true
+				z.abgefallen += 1
+			elseif os.clock() - b.t0 > 1.5 and p.AssemblyLinearVelocity.Magnitude < 5 and math.abs(pos.X) < 11 and math.abs(pos.Z) < 11 then
+				local cf = p.CFrame
+				local s = p.Size
+				local halb = (math.abs(cf.YVector.Y) * s.Y + math.abs(cf.XVector.Y) * s.X + math.abs(cf.ZVector.Y) * s.Z) / 2
+				local top = pos.Y + halb
+				if not oben or top > oben then
+					oben = top
+				end
+			end
+		end
+	end
+	z.hoehe = oben and math.max(0, oben - K.PlattformOben) or 0
+	if z.hoehe > z.spitze then
+		z.spitze = z.hoehe
+	end
+	setInfo({ Hoehe = z.hoehe, Spitze = z.spitze, Abgefallen = z.abgefallen })
+end
+
+local function windAnwenden(winkel, beschleunigung, dt)
+	local dir = Vector3.new(math.cos(winkel), 0, math.sin(winkel))
+	for _, b in ipairs(z.bloecke) do
+		local p = b.teil
+		if p.Parent and not b.gefallen then
+			local hoehenFaktor = 0.5 + 0.5 * math.clamp((p.Position.Y - K.PlattformOben) / K.ZielHoehe, 0, 2)
+			p:ApplyImpulse(dir * p.AssemblyMass * beschleunigung * hoehenFaktor * dt)
+		end
+	end
+end
+
+-- Eine Runde -----------------------------------------------------------------
+
+local function spieleRunde()
+	rundenNummer += 1
+	local tag = Tagesfolge.schluessel(0)
+	local folge = Tagesfolge.holen(tag)
+	Welt.loescheBloecke(refs)
+	z = {
+		folge = folge,
+		bloecke = {},
+		genutzt = 0,
+		abgefallen = 0,
+		spitze = 0,
+		hoehe = 0,
+		erbauer = {},
+		teilnehmer = {},
+	}
+	letzterWurf = {}
+
+	local spielerAnzahl = Kraene.anzahlSpieler()
+	Kraene.setzeBots(spielerAnzahl >= R.MinSpieler and 0 or 2)
+	for _, p in ipairs(Kraene.spielerListe()) do
+		z.teilnehmer[p] = true
+		Analytics.rundeBegonnen(p)
+	end
+
+	local windZeiten = {}
+	for i, t in ipairs(R.WindZeiten) do
+		windZeiten[i] = t * R.ZeitFaktor
+	end
+	local ende = windZeiten[#windZeiten] + R.WindDauer + R.SchlussNachSturm
+	local start = jetzt()
+
+	setInfo({
+		Phase = "Bau",
+		Tag = tag,
+		Ergebnis = "",
+		Runde = rundenNummer,
+		Bloecke = 0,
+		Limit = Config.BlockLimit,
+		Abgefallen = 0,
+		AbgefallenMax = R.EinsturzAbgefallen,
+		Hoehe = 0,
+		Spitze = 0,
+		Ziel = K.ZielHoehe,
+		StartZeit = start,
+		EndeZeit = start + ende,
+		WindNr = 1,
+		WindStart = start + windZeiten[1],
+		WindPhase = "",
+		IstSturm = false,
+		NaechsteForm = folge.bloecke[1].form,
+	})
+
+	local windNr = 1
+	local ergebnis
+	local letzteMessung = 0
+	local botNaechster = {}
+	local warnungGezeigt = false
+	local gustGestartet = false
+
+	while true do
+		local dt = task.wait()
+		local t = jetzt() - start
+
+		-- Wind
+		local wz = windZeiten[windNr]
+		if wz then
+			local ist = t - wz
+			local gust = folge.wind[windNr]
+			local istSturm = windNr == #windZeiten
+			if not warnungGezeigt and ist >= -R.WindWarnung then
+				warnungGezeigt = true
+				setInfo({ WindPhase = "warnung", IstSturm = istSturm })
+				Welt.windpfeil(refs, gust.winkel, true)
+			end
+			if ist >= 0 and ist < R.WindDauer then
+				if not gustGestartet then
+					gustGestartet = true
+					setInfo({ WindPhase = "wind" })
+					Welt.animiere(refs.Baumeister, "zittern", R.WindDauer)
+				end
+				local huellkurve = math.sin(math.pi * ist / R.WindDauer)
+				windAnwenden(gust.winkel, R.WindStaerke[windNr] * gust.faktor * huellkurve, dt)
+			elseif ist >= R.WindDauer then
+				Welt.windpfeil(refs, 0, false)
+				windNr += 1
+				warnungGezeigt = false
+				gustGestartet = false
+				local naechste = windZeiten[windNr]
+				setInfo({ WindPhase = "", WindNr = windNr, WindStart = naechste and (start + naechste) or 0 })
+			end
+		end
+
+		-- Bot-Kräne
+		for _, slot in ipairs(Kraene.botSlots()) do
+			local zeit = botNaechster[slot]
+			if not zeit then
+				botNaechster[slot] = t + rng:NextNumber(2.5, 5)
+			elseif t >= zeit and z.genutzt < Config.BlockLimit then
+				local pos, hoehe, achse = Kraene.position(slot, jetzt())
+				local quer = achse == "X" and pos.X or pos.Z
+				if math.abs(quer) < 3.5 then
+					erzeugeBlock(pos.X, pos.Z, hoehe, Color3.fromRGB(150, 150, 160), nil)
+					botNaechster[slot] = t + rng:NextNumber(3.5, 6.5)
+				end
+			end
+		end
+
+		-- Messen
+		if os.clock() - letzteMessung > 0.25 then
+			letzteMessung = os.clock()
+			messen()
+			if z.abgefallen >= R.EinsturzAbgefallen then
+				ergebnis = "einsturz"
+				break
+			end
+		end
+
+		if t >= ende then
+			ergebnis = "sturm"
+			break
+		end
+		if Kraene.anzahlSpieler() == 0 then
+			ergebnis = "abbruch"
+			break
+		end
+	end
+
+	-- Ende
+	Welt.windpfeil(refs, 0, false)
+	messen()
+	local abbruch = ergebnis == "abbruch"
+	setInfo({ Phase = "Ende", Ergebnis = ergebnis, WindPhase = "", PauseBis = jetzt() + R.Pause })
+
+	if not abbruch then
+		local erreicht = z.spitze >= K.ZielHoehe
+		if ergebnis == "sturm" then
+			nachricht(
+				erreicht and "Sturm überstanden und das Ziel erreicht. Stark!" or "Sturm überstanden! Das Ziel haben wir knapp verfehlt.",
+				"gut"
+			)
+			Welt.animiere(refs.Baumeister, "jubeln", 3)
+		else
+			nachricht("Der Turm ist eingestürzt. Gleich geht es neu los.", "schlecht")
+			Welt.animiere(refs.Baumeister, "zittern", 2)
+		end
+
+		local dauer = jetzt() - start
+		for p in pairs(z.teilnehmer) do
+			if p.Parent then
+				Analytics.rundeFertig(p, z.spitze, ergebnis, dauer)
+			end
+		end
+		if z.spitze > 0 then
+			local namen = {}
+			for n in pairs(z.erbauer) do
+				table.insert(namen, n)
+			end
+			table.sort(namen)
+			local spitze = math.floor(z.spitze * 10 + 0.5) / 10
+			task.spawn(Daten.meldeBester, tag, spitze, namen)
+		end
+	end
+
+	task.wait(R.Pause)
+	Welt.loescheBloecke(refs)
+	z = nil
+end
+
+local function warteAufStart()
+	setInfo({ Phase = "Warten", Ergebnis = "", Hoehe = 0, Spitze = 0, Bloecke = 0, Abgefallen = 0, WarteBis = 0 })
+	local t0 = os.clock()
+	while true do
+		local n = Kraene.anzahlSpieler()
+		if n == 0 then
+			t0 = os.clock()
+			info:SetAttribute("WarteBis", 0)
+		elseif n >= R.MinSpieler then
+			break
+		else
+			info:SetAttribute("WarteBis", jetzt() + R.WarteAllein - (os.clock() - t0))
+			if os.clock() - t0 >= R.WarteAllein then
+				break
+			end
+		end
+		task.wait(0.5)
+	end
+	setInfo({ Phase = "Countdown", EndeZeit = jetzt() + R.Countdown, WarteBis = 0 })
+	task.wait(R.Countdown)
+end
+
+function Runde.start(infoOrdner, remoteOrdner, refsIn)
+	info, remotes, refs = infoOrdner, remoteOrdner, refsIn
+	info:SetAttribute("Tag", Tagesfolge.schluessel(0))
+	remotes.Wurf.OnServerEvent:Connect(werfen)
+	Players.PlayerRemoving:Connect(function(p)
+		letzterWurf[p] = nil
+	end)
+	task.spawn(function()
+		while true do
+			task.spawn(Denkmal.aktualisiereWennNoetig)
+			warteAufStart()
+			local ok, err = pcall(spieleRunde)
+			if not ok then
+				warn("[Runde] Fehler: " .. tostring(err))
+				Welt.windpfeil(refs, 0, false)
+				z = nil
+				task.wait(3)
+			end
+		end
+	end)
+end
+
+return Runde

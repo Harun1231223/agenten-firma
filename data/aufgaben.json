@@ -45,7 +45,7 @@
       "bereich": "spiele",
       "titel": "Prototyp „Gemeinsam hoch“ bauen (Roblox, Luau/Rojo)",
       "agent": "game-entwickler",
-      "status": "offen",
+      "status": "wartet",
       "bis": "2027-01-04"
     },
     {
@@ -101,7 +101,7 @@
       "bereich": "youtube",
       "titel": "Humor- und Format-Recherche: welche Arten von Humor in Animations-Stories und Shorts gerade funktionieren (ohne Stimme, halal-tauglich), als Vorlage für 2–3 Pilotformate",
       "agent": "rechercheur",
-      "status": "offen",
+      "status": "erledigt",
       "bis": "2026-12-18"
     },
     {
@@ -149,8 +149,48 @@
       "bereich": "spiele",
       "titel": "KONZEPT.md: Abschnitt Kaufoptionen (Gamepasses, Dev Products, Festpreis-Kosmetik ohne Zufall), wie der Prototyp dafür vorbereitet wird",
       "agent": "game-designer",
+      "status": "erledigt",
+      "bis": "2026-12-18"
+    },
+    {
+      "id": 20,
+      "bereich": "spiele",
+      "titel": "Roblox Studio vorbereiten: aktualisieren, MCP-Server einschalten, Claude Code neu starten (Freigabe 14)",
+      "agent": "harun",
       "status": "offen",
       "bis": "2026-12-18"
+    },
+    {
+      "id": 21,
+      "bereich": "spiele",
+      "titel": "Spieltest des Prototyps in Studio über MCP (Testfälle, Konsole, Screenshots), Urteil vor Haruns Test",
+      "agent": "pruefer",
+      "status": "offen",
+      "bis": "2026-12-20"
+    },
+    {
+      "id": 22,
+      "bereich": "spiele",
+      "titel": "Prototyp 10 Minuten spielen und Spaß 1–5 bewerten (erst nach Urteil „bereit“ vom pruefer)",
+      "agent": "harun",
+      "status": "offen",
+      "bis": "2027-01-04"
+    },
+    {
+      "id": 23,
+      "bereich": "youtube",
+      "titel": "Zielgruppe des Kanals entscheiden (Freigabe 15)",
+      "agent": "harun",
+      "status": "offen",
+      "bis": "2026-12-23"
+    },
+    {
+      "id": 24,
+      "bereich": "firma",
+      "titel": "Dashboard-Seite „Recherchen“ und data/recherchen.json",
+      "agent": "dashboard-entwickler",
+      "status": "erledigt",
+      "bis": "2026-12-14"
     }
   ]
 }

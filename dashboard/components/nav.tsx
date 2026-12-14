@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Activity, BookOpen, CandlestickChart, Clapperboard, Gamepad2, Inbox, LayoutDashboard, Sparkles } from "lucide-react";
+import { Activity, BookOpen, Search, CandlestickChart, Clapperboard, Gamepad2, Inbox, LayoutDashboard, Sparkles } from "lucide-react";
 
 const PUNKTE = [
   { href: "/", label: "Übersicht", kurz: "Start", Icon: LayoutDashboard },
@@ -12,6 +12,7 @@ const PUNKTE = [
   { href: "/content", label: "Content", kurz: "Content", Icon: Clapperboard },
   { href: "/universum", label: "Universum", kurz: "Universum", Icon: Sparkles },
   { href: "/aktivitaet", label: "Aktivität", kurz: "Aktivität", Icon: Activity },
+  { href: "/recherchen", label: "Recherchen", kurz: "Recherchen", Icon: Search },
   { href: "/briefings", label: "Briefings", kurz: "Briefings", Icon: BookOpen },
 ];
 

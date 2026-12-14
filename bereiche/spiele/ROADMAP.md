@@ -28,3 +28,4 @@ Wichtig aus dem ersten Scouting (2026-12-13): Bei Roblox ist die Auszahlungsschw
 - 2026-12-14: Harun wählt Roblox-Test (Freigabe Nr. 10). Desktop-PC (Ryzen 3 1300X, GTX 1060, 8 GB) reicht für Studio. Nächster Schritt: Roblox-Konzept.
 - 2026-12-14: Konzept „Gemeinsam hoch“ in `roblox-test/KONZEPT.md` (Turm gemeinsam stapeln, Wind, Tagesturm). Wartet auf Haruns Bestätigung (Freigabe Nr. 13), dann Prototyp. S0 damit fast erfüllt.
 - 2026-12-14: S0 erfüllt (Plattform Roblox, Konzept bestätigt, Nr. 13). S1 aktiv: Prototyp auf dem Desktop-PC. Harun fragt nach Kaufoptionen: Abschnitt im Konzept folgt.
+- 2026-12-14: Kaufoptionen im Konzept beantwortet (gut und spät einbaubar, nur Festpreis-Kosmetik, Katalog im Code vorbereitet). Prototyp v0.1 gebaut (`roblox-test/spiel/`, `STARTEN.md`), `rojo build` läuft, noch nie in Studio gelaufen. Neu: Der pruefer testet jede Version über den Roblox-Studio-MCP-Server, bevor Harun sie bekommt (Freigabe 14: Studio vorbereiten).

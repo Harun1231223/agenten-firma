@@ -239,6 +239,41 @@
       "beantwortetAm": "2026-12-14",
       "erledigtAm": "2026-12-14",
       "notiz": "Bestätigt. Harun will wissen, wie gut sich später Kaufoptionen einbauen lassen: game-designer ergänzt das in KONZEPT.md, der Code wird von Anfang an darauf vorbereitet."
+    },
+    {
+      "id": 14,
+      "datum": "2026-12-14",
+      "typ": "Entscheidung",
+      "bereich": "spiele",
+      "titel": "Roblox Studio für automatische Spieltests vorbereiten (einmalig, ca. 5 Min.)",
+      "beschreibung": "Damit der pruefer den Prototyp selbst testet, bevor du ihn bekommst: (1) Roblox Studio öffnen und auf die neueste Version aktualisieren lassen. (2) Im Assistant-Fenster auf „…“ > „Manage MCP Servers“ und „Enable Studio as MCP server“ einschalten. (3) Claude Code neu starten und den Server „Roblox_Studio“ bestätigen, wenn gefragt. Beim Testen nur das Testspiel offen haben: Über die Schnittstelle kann Claude jedes Place lesen und ändern, das du öffnen kannst. Gefährliche Werkzeuge (Hochladen, Assets einfügen, Feedback an Roblox, Speichern) sind in .claude/settings.json gesperrt.",
+      "text": null,
+      "datei": ".mcp.json",
+      "prioritaet": "hoch",
+      "dringendBis": "2026-12-18",
+      "status": "offen",
+      "optionen": [
+        "Erledigt, Studio ist bereit",
+        "Klappt nicht (Fehler in Antwort schreiben)"
+      ]
+    },
+    {
+      "id": 15,
+      "datum": "2026-12-14",
+      "typ": "Entscheidung",
+      "bereich": "youtube",
+      "titel": "Zielgruppe des YouTube-Kanals: Kinder oder Jugendliche/Allgemein?",
+      "beschreibung": "Aus der Humor-Recherche (Dashboard > Recherchen): Kinder-Inhalte bringen laut einem Anbieter-Datensatz (AIR, 300 Kanäle) im Median nur 0,33 $ pro 1.000 Aufrufe (alle Kanäle: 2,30 $). „Made for Kids“ heißt außerdem: keine Kommentare, nur nicht-personalisierte Werbung. Dafür passen Kinder besser zu Roblox (viele Spieler unter 13). Ab 01.02.2027 verdoppeln sich laut YouTube-Blog die YPP-Schwellen für neue Kanäle (8.000 Std. oder 20 Mio. Shorts-Aufrufe). Empfehlung der rechten Hand: Jugendliche/Allgemein (ab ca. 13), kindgerecht im Ton, aber nicht „für Kinder“ gemacht. Beruht teilweise auf Zahlen (RPM, Regeln), ob das Format ankommt, ist Vermutung. Ob ein Video rechtlich als „für Kinder“ gilt, ist eine Rechtsfrage (COPPA): nicht raten.",
+      "text": null,
+      "datei": "firma/recherche/2026-12-14-youtube-humor-formate.md",
+      "prioritaet": "hoch",
+      "dringendBis": "2026-12-23",
+      "status": "offen",
+      "optionen": [
+        "Jugendliche/Allgemein (ab ca. 13)",
+        "Kinder (Made for Kids)",
+        "Ich kläre das noch"
+      ]
     }
   ]
 }

@@ -67,3 +67,10 @@ export async function leseBriefing(slug: string): Promise<string | null> {
   if (!/^[\w-]+$/.test(slug)) return null;
   return leseText(path.join("firma", "briefings", `${slug}.md`));
 }
+
+/** Liest einen Recherche-Bericht. Nur .md-Dateien direkt in firma/recherche/ sind erlaubt. */
+export async function leseRecherche(datei: string): Promise<string | null> {
+  const norm = datei.replace(/\\/g, "/");
+  if (!/^firma\/recherche\/[\w.-]+\.md$/.test(norm) || norm.includes("..")) return null;
+  return leseText(norm);
+}

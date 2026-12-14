@@ -83,9 +83,9 @@
           "status": "offen"
         }
       ],
-      "naechsterSchritt": "game-entwickler baut Prototyp „Gemeinsam hoch“ (Roblox), game-designer ergänzt Kaufoptionen im Konzept",
+      "naechsterSchritt": "Prototyp gebaut. pruefer testet ihn in Roblox Studio über MCP (nach Freigabe 14), danach spielt Harun 10 Minuten und bewertet den Spaß",
       "bewertung": "weiter",
-      "notiz": "Roblox-Test entschieden, Konzept liegt in bereiche/spiele/roblox-test/KONZEPT.md."
+      "notiz": "Prototyp v0.1 in bereiche/spiele/roblox-test/spiel/, Kaufoptionen im Konzept beantwortet. Noch nie in Studio gelaufen."
     },
     {
       "id": "youtube",
@@ -126,9 +126,9 @@
           "status": "offen"
         }
       ],
-      "naechsterSchritt": "Serienbibel schreiben, sobald Harun Humor und Genres beantwortet hat",
+      "naechsterSchritt": "Serienbibel (youtube-autor) nach Haruns Antwort zur Zielgruppe (Freigabe 15)",
       "bewertung": "weiter",
-      "notiz": null
+      "notiz": "Humor-Recherche fertig. Laut YouTube-Blog verdoppeln sich die YPP-Schwellen für neue Kanäle ab 01.02.2027."
     },
     {
       "id": "tiktok",

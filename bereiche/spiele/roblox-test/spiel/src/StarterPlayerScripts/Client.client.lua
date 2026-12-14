@@ -1,0 +1,469 @@
+--!nonstrict
+-- Client: Oberfläche, Kran-Anzeige (lokal bewegt), Eingabe für Maus und Touch, Emotes, Farbwahl.
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local Workspace = game:GetService("Workspace")
+local Debris = game:GetService("Debris")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Config = require(Shared:WaitForChild("Config"))
+local Katalog = require(Shared:WaitForChild("Katalog"))
+local Kran = require(Shared:WaitForChild("Kran"))
+
+local spieler = Players.LocalPlayer
+local remotes = ReplicatedStorage:WaitForChild("Remotes")
+local info = ReplicatedStorage:WaitForChild("RundenInfo")
+local kraeneOrdner = Workspace:WaitForChild("Kraene")
+
+local function neu(klasse, eigenschaften, parent)
+	local o = Instance.new(klasse)
+	for k, v in pairs(eigenschaften) do
+		o[k] = v
+	end
+	o.Parent = parent
+	return o
+end
+
+local function ton(name)
+	local id = Config.Sounds[name]
+	if id and id ~= "" then
+		local s = neu("Sound", { SoundId = id, Volume = 0.5 }, Workspace)
+		s:Play()
+		Debris:AddItem(s, 5)
+	end
+end
+
+-- Oberfläche ---------------------------------------------------------------------
+
+local weiss = Color3.fromRGB(255, 255, 255)
+local dunkel = Color3.fromRGB(25, 28, 40)
+
+local screen = neu("ScreenGui", { Name = "HUD", ResetOnSpawn = false }, spieler:WaitForChild("PlayerGui"))
+
+local kopf = neu("Frame", {
+	Size = UDim2.fromOffset(460, 70),
+	Position = UDim2.new(0.5, -230, 0, 8),
+	BackgroundColor3 = dunkel,
+	BackgroundTransparency = 0.3,
+	BorderSizePixel = 0,
+}, screen)
+neu("UICorner", { CornerRadius = UDim.new(0, 10) }, kopf)
+local statusLabel = neu("TextLabel", {
+	Size = UDim2.new(1, 0, 0, 38),
+	BackgroundTransparency = 1,
+	TextColor3 = weiss,
+	Font = Enum.Font.GothamBold,
+	TextSize = 22,
+	Text = "",
+}, kopf)
+local infoLabel = neu("TextLabel", {
+	Position = UDim2.fromOffset(0, 38),
+	Size = UDim2.new(1, 0, 0, 28),
+	BackgroundTransparency = 1,
+	TextColor3 = Color3.fromRGB(210, 220, 240),
+	Font = Enum.Font.Gotham,
+	TextSize = 16,
+	Text = "",
+}, kopf)
+
+local ecke = neu("TextLabel", {
+	Position = UDim2.fromOffset(10, 8),
+	Size = UDim2.fromOffset(200, 44),
+	BackgroundTransparency = 1,
+	TextColor3 = weiss,
+	TextStrokeTransparency = 0.5,
+	Font = Enum.Font.Gotham,
+	TextSize = 14,
+	TextXAlignment = Enum.TextXAlignment.Left,
+	Text = "",
+}, screen)
+
+local windBanner = neu("TextLabel", {
+	Size = UDim2.fromOffset(460, 54),
+	Position = UDim2.new(0.5, -230, 0, 90),
+	BackgroundColor3 = Color3.fromRGB(200, 60, 50),
+	BackgroundTransparency = 0.2,
+	TextColor3 = weiss,
+	Font = Enum.Font.GothamBlack,
+	TextSize = 28,
+	Visible = false,
+	Text = "",
+}, screen)
+neu("UICorner", { CornerRadius = UDim.new(0, 10) }, windBanner)
+
+local toast = neu("TextLabel", {
+	Size = UDim2.fromOffset(460, 40),
+	Position = UDim2.new(0.5, -230, 0, 152),
+	BackgroundColor3 = dunkel,
+	BackgroundTransparency = 0.25,
+	TextColor3 = weiss,
+	Font = Enum.Font.GothamMedium,
+	TextSize = 17,
+	TextWrapped = true,
+	Visible = false,
+	Text = "",
+}, screen)
+neu("UICorner", { CornerRadius = UDim.new(0, 8) }, toast)
+
+local hinweis = neu("TextLabel", {
+	Size = UDim2.fromOffset(460, 48),
+	Position = UDim2.new(0.5, -230, 1, -250),
+	BackgroundColor3 = dunkel,
+	BackgroundTransparency = 0.3,
+	TextColor3 = weiss,
+	Font = Enum.Font.Gotham,
+	TextSize = 15,
+	TextWrapped = true,
+	Text = "Klick, Tippen oder Taste E lässt deinen Block fallen. Zielt auf die Plattform. Gemeinsam halten wir den Turm bis nach dem Sturm.",
+}, screen)
+neu("UICorner", { CornerRadius = UDim.new(0, 8) }, hinweis)
+task.delay(40, function()
+	hinweis.Visible = false
+end)
+
+-- Wurf-Knopf mit Wartebalken
+local wurfKnopf = neu("TextButton", {
+	Size = UDim2.fromOffset(240, 60),
+	Position = UDim2.new(0.5, -120, 1, -85),
+	BackgroundColor3 = Color3.fromRGB(60, 150, 90),
+	TextColor3 = weiss,
+	Font = Enum.Font.GothamBold,
+	TextSize = 20,
+	Text = "Block fallen lassen",
+	AutoButtonColor = true,
+}, screen)
+neu("UICorner", { CornerRadius = UDim.new(0, 12) }, wurfKnopf)
+local balken = neu("Frame", {
+	Size = UDim2.new(0, 0, 0, 6),
+	Position = UDim2.new(0, 0, 1, -6),
+	BackgroundColor3 = Color3.fromRGB(255, 255, 255),
+	BackgroundTransparency = 0.3,
+	BorderSizePixel = 0,
+}, wurfKnopf)
+
+-- Emotes
+local emoteLeiste = neu("Frame", {
+	Size = UDim2.fromOffset(240, 44),
+	Position = UDim2.new(0, 10, 1, -150),
+	BackgroundTransparency = 1,
+}, screen)
+neu("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 6) }, emoteLeiste)
+for _, e in ipairs(Config.Emotes) do
+	local b = neu("TextButton", {
+		Size = UDim2.fromOffset(76, 44),
+		BackgroundColor3 = dunkel,
+		BackgroundTransparency = 0.25,
+		TextColor3 = weiss,
+		Font = Enum.Font.GothamBold,
+		TextSize = 13,
+		Text = e.text,
+		TextWrapped = true,
+	}, emoteLeiste)
+	neu("UICorner", { CornerRadius = UDim.new(0, 8) }, b)
+	b.Activated:Connect(function()
+		remotes.Emote:FireServer(e.id)
+	end)
+end
+
+-- Blockfarben
+local farbLeiste = neu("Frame", {
+	Size = UDim2.fromOffset(260, 44),
+	Position = UDim2.new(0.5, -130, 1, -140),
+	BackgroundTransparency = 1,
+}, screen)
+neu("UIListLayout", {
+	FillDirection = Enum.FillDirection.Horizontal,
+	HorizontalAlignment = Enum.HorizontalAlignment.Center,
+	Padding = UDim.new(0, 8),
+}, farbLeiste)
+local farbKnoepfe = {}
+for _, e in ipairs(Katalog.Eintraege) do
+	if e.art == "blockfarbe" then
+		local b = neu("TextButton", {
+			Size = UDim2.fromOffset(40, 40),
+			BackgroundColor3 = e.farbe,
+			TextColor3 = weiss,
+			Font = Enum.Font.GothamBold,
+			TextSize = 11,
+			Text = "",
+			TextStrokeTransparency = 0.3,
+		}, farbLeiste)
+		neu("UICorner", { CornerRadius = UDim.new(0, 8) }, b)
+		local strich = neu("UIStroke", { Color = weiss, Thickness = 0 }, b)
+		b.Activated:Connect(function()
+			remotes.FarbeWaehlen:FireServer(e.id)
+		end)
+		farbKnoepfe[e.id] = { knopf = b, strich = strich, eintrag = e }
+	end
+end
+
+local function farbenAktualisieren()
+	local inv = {}
+	for id in string.gmatch(spieler:GetAttribute("Inventar") or "", "[^,]+") do
+		inv[id] = true
+	end
+	local gewaehlt = spieler:GetAttribute("Gewaehlt")
+	for id, f in pairs(farbKnoepfe) do
+		local besitzt = inv[id] == true
+		f.knopf.BackgroundTransparency = besitzt and 0 or 0.6
+		f.knopf.Active = besitzt
+		f.knopf.AutoButtonColor = besitzt
+		f.strich.Thickness = (id == gewaehlt) and 3 or 0
+		if besitzt then
+			f.knopf.Text = ""
+		else
+			f.knopf.Text = "ab Tag " .. tostring(f.eintrag.ab or "?")
+			f.knopf.TextWrapped = true
+		end
+	end
+end
+spieler:GetAttributeChangedSignal("Inventar"):Connect(farbenAktualisieren)
+spieler:GetAttributeChangedSignal("Gewaehlt"):Connect(farbenAktualisieren)
+farbenAktualisieren()
+
+-- Nachrichten
+local toastZaehler = 0
+remotes.Nachricht.OnClientEvent:Connect(function(text, art)
+	toastZaehler += 1
+	local mein = toastZaehler
+	toast.Text = text
+	toast.BackgroundColor3 = (art == "gut" and Color3.fromRGB(40, 130, 70)) or (art == "schlecht" and Color3.fromRGB(150, 50, 50)) or dunkel
+	toast.Visible = true
+	task.delay(5, function()
+		if toastZaehler == mein then
+			toast.Visible = false
+		end
+	end)
+	if art == "gut" then
+		ton("ende_erfolg")
+	elseif art == "schlecht" then
+		ton("ende_einsturz")
+	end
+end)
+
+-- Wurf / Eingabe ----------------------------------------------------------------
+
+local letzterWurf = -100
+
+local function werfen()
+	if info:GetAttribute("Phase") ~= "Bau" or not spieler:GetAttribute("Slot") then
+		return
+	end
+	if os.clock() - letzterWurf < Config.WurfPause then
+		return
+	end
+	letzterWurf = os.clock()
+	remotes.Wurf:FireServer(Workspace:GetServerTimeNow())
+	ton("wurf")
+end
+
+wurfKnopf.Activated:Connect(werfen)
+
+UserInputService.InputBegan:Connect(function(eingabe, verarbeitet)
+	if verarbeitet then
+		return
+	end
+	if eingabe.UserInputType == Enum.UserInputType.MouseButton1 or eingabe.KeyCode == Enum.KeyCode.E then
+		werfen()
+	end
+end)
+-- Touch: nur echtes Tippen in die Welt (kein Kamera-Wischen)
+UserInputService.TouchTapInWorld:Connect(function(_position, vonUI)
+	if not vonUI then
+		werfen()
+	end
+end)
+
+-- Kran-Anzeige (lokal) -----------------------------------------------------------
+
+local lokal = neu("Folder", { Name = "KraeneLokal" }, Workspace)
+local visuals = {}
+
+local function baueVisual(teil)
+	local function stueck(name, groesse, farbe, material)
+		return neu("Part", {
+			Name = name,
+			Anchored = true,
+			CanCollide = false,
+			CanQuery = false,
+			CanTouch = false,
+			CastShadow = false,
+			Size = groesse,
+			Color = farbe,
+			Material = material or Enum.Material.SmoothPlastic,
+			Transparency = 1,
+		}, lokal)
+	end
+	local v = {}
+	v.wagen = stueck("Wagen", Vector3.new(3, 1, 3), Color3.fromRGB(230, 150, 40))
+	v.vorschau = stueck("Vorschau", Vector3.new(3, 3, 3), Color3.fromRGB(200, 200, 200), Enum.Material.Plastic)
+	v.zielstrahl = stueck("Zielstrahl", Vector3.new(0.15, 10, 0.15), Color3.fromRGB(255, 255, 255), Enum.Material.Neon)
+	local bg = neu("BillboardGui", {
+		Size = UDim2.fromOffset(140, 22),
+		StudsOffset = Vector3.new(0, 2, 0),
+		MaxDistance = 200,
+		Adornee = v.wagen,
+	}, v.wagen)
+	v.name = neu("TextLabel", {
+		Size = UDim2.fromScale(1, 1),
+		BackgroundTransparency = 1,
+		TextColor3 = weiss,
+		TextStrokeTransparency = 0.4,
+		Font = Enum.Font.GothamBold,
+		TextSize = 14,
+		Text = "",
+	}, bg)
+	v.formZuletzt = ""
+	visuals[teil] = v
+end
+
+for _, t in ipairs(kraeneOrdner:GetChildren()) do
+	baueVisual(t)
+end
+kraeneOrdner.ChildAdded:Connect(baueVisual)
+
+local function kraeneBewegen()
+	local t = Workspace:GetServerTimeNow()
+	local form = Config.Formen[info:GetAttribute("NaechsteForm") or ""]
+	local meinSlot = spieler:GetAttribute("Slot")
+	local bauPhase = info:GetAttribute("Phase") == "Bau"
+	for teil, v in pairs(visuals) do
+		local aktiv = teil:GetAttribute("Aktiv") == true
+		local zeigeVorschau = aktiv and form ~= nil and bauPhase
+		v.wagen.Transparency = aktiv and 0 or 1
+		v.vorschau.Transparency = zeigeVorschau and 0.1 or 1
+		local meins = aktiv and teil:GetAttribute("Slot") == meinSlot
+		v.zielstrahl.Transparency = (meins and bauPhase) and 0.5 or 1
+		v.name.Parent.Enabled = aktiv
+		if aktiv then
+			local pos = Kran.position(
+				teil:GetAttribute("Achse"),
+				teil:GetAttribute("Versatz"),
+				teil:GetAttribute("Hoehe"),
+				teil:GetAttribute("Amp"),
+				teil:GetAttribute("Speed"),
+				teil:GetAttribute("Phase"),
+				t
+			)
+			v.wagen.Position = pos
+			local besitzer = teil:GetAttribute("Besitzer")
+			local text = meins and "Du" or besitzer
+			if v.name.Text ~= text then
+				v.name.Text = text
+			end
+			if zeigeVorschau then
+				if v.formZuletzt ~= info:GetAttribute("NaechsteForm") then
+					v.formZuletzt = info:GetAttribute("NaechsteForm")
+					v.vorschau.Size = form.groesse
+				end
+				v.vorschau.Color = teil:GetAttribute("BlockFarbe")
+				v.vorschau.Position = pos - Vector3.new(0, 0.5 + form.groesse.Y / 2 + 0.2, 0)
+			end
+			if meins then
+				local laenge = math.max(1, pos.Y - Config.Karte.PlattformOben)
+				v.zielstrahl.Size = Vector3.new(0.15, laenge, 0.15)
+				v.zielstrahl.Position = Vector3.new(pos.X, Config.Karte.PlattformOben + laenge / 2, pos.Z)
+			end
+		end
+	end
+	-- Wartebalken am Knopf
+	local anteil = math.clamp((os.clock() - letzterWurf) / Config.WurfPause, 0, 1)
+	balken.Size = UDim2.new(anteil, 0, 0, 6)
+end
+
+-- Textanzeige --------------------------------------------------------------------
+
+local letzteWindPhase = ""
+
+local function hudAktualisieren()
+	local phase = info:GetAttribute("Phase") or "Warten"
+	local jetzt = Workspace:GetServerTimeNow()
+	local s1, s2 = "", ""
+	local zuschauer = spieler:GetAttribute("Slot") == nil
+
+	if phase == "Warten" then
+		s1 = "Warte auf Mitspieler ..."
+		local bis = info:GetAttribute("WarteBis") or 0
+		if bis > 0 then
+			s2 = string.format("Ohne Mitspieler starten in %d s mit 2 Bot-Kränen", math.max(0, math.ceil(bis - jetzt)))
+		else
+			s2 = "Der Server wartet auf den ersten Spieler"
+		end
+	elseif phase == "Countdown" then
+		s1 = string.format("Runde startet in %d", math.max(0, math.ceil((info:GetAttribute("EndeZeit") or jetzt) - jetzt)))
+		s2 = "Bereit machen!"
+	elseif phase == "Bau" then
+		local windStart = info:GetAttribute("WindStart") or 0
+		local windPhase = info:GetAttribute("WindPhase") or ""
+		local sturm = info:GetAttribute("IstSturm") == true
+		if windPhase == "wind" then
+			s1 = sturm and "STURM! Festhalten!" or "Windstoß!"
+		elseif windStart > 0 then
+			s1 = string.format("%s in %d s", sturm and "Der Sturm kommt" or "Nächster Windstoß", math.max(0, math.ceil(windStart - jetzt)))
+		else
+			s1 = "Halt durch!"
+		end
+		s2 = string.format(
+			"Höhe %.0f / Ziel %d    Blöcke %d/%d    Abgefallen %d/%d",
+			info:GetAttribute("Hoehe") or 0,
+			info:GetAttribute("Ziel") or 0,
+			info:GetAttribute("Bloecke") or 0,
+			info:GetAttribute("Limit") or 0,
+			info:GetAttribute("Abgefallen") or 0,
+			info:GetAttribute("AbgefallenMax") or 0
+		)
+	else
+		local erg = info:GetAttribute("Ergebnis")
+		if erg == "sturm" then
+			s1 = "Sturm überstanden!"
+		elseif erg == "einsturz" then
+			s1 = "Eingestürzt!"
+		else
+			s1 = "Runde beendet"
+		end
+		s2 = string.format(
+			"Höchste Höhe %.0f    Nächste Runde gleich ...",
+			info:GetAttribute("Spitze") or 0
+		)
+	end
+	if zuschauer then
+		s2 = s2 .. "    (Zuschauer)"
+	end
+	statusLabel.Text = s1
+	infoLabel.Text = s2
+
+	-- Wind-Banner
+	local wp = info:GetAttribute("WindPhase") or ""
+	if phase == "Bau" and wp ~= "" then
+		local sturm = info:GetAttribute("IstSturm") == true
+		windBanner.Visible = true
+		if wp == "warnung" then
+			windBanner.Text = string.format("%s in %d s", sturm and "STURM" or "WINDSTOSS", math.max(0, math.ceil((info:GetAttribute("WindStart") or jetzt) - jetzt)))
+		else
+			windBanner.Text = sturm and "STURM!" or "WINDSTOSS!"
+		end
+	else
+		windBanner.Visible = false
+	end
+	if wp ~= letzteWindPhase then
+		if wp == "wind" then
+			ton(info:GetAttribute("IstSturm") and "sturm" or "wind")
+		end
+		letzteWindPhase = wp
+	end
+
+	local form = Config.Formen[info:GetAttribute("NaechsteForm") or ""]
+	ecke.Text = string.format("Tagesturm %s\nNächster Block: %s", info:GetAttribute("Tag") or "", form and form.name or "-")
+end
+
+local zaehler = 0
+RunService.RenderStepped:Connect(function(dt)
+	kraeneBewegen()
+	zaehler += dt
+	if zaehler >= 0.1 then
+		zaehler = 0
+		hudAktualisieren()
+	end
+end)

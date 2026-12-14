@@ -21,3 +21,4 @@ KI-Inhalte nach Plattformregeln kennzeichnen. Nur eigene oder lizenzierte Musik 
 
 ## Log
 - 2026-12-14: Bereich angelegt
+- 2026-12-14: Humor- und Format-Recherche fertig (`firma/recherche/2026-12-14-youtube-humor-formate.md`, im Dashboard unter „Recherchen“). Vorschlag: Loop-Gag-Shorts plus Langform-Mini-Serie, Texttafel nur als Kleintest. YPP-Schwellen für neue Kanäle verdoppeln sich laut YouTube-Blog ab 01.02.2027. Zielgruppe (Kinder oder ab ca. 13) entscheidet Harun (Freigabe 15), danach Serienbibel.

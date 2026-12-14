@@ -149,6 +149,60 @@
       "agent": "harun",
       "bereich": "spiele",
       "text": "Freigabe #13 „Roblox-Konzept „Gemeinsam hoch“ bestätigen“ beantwortet: Bestätigt, Prototyp bauen – Ich will noch wissen wie gut man da später Kaufoptionen einbauen kann (im Dashboard)"
+    },
+    {
+      "zeit": "2026-12-14T11:20:00",
+      "agent": "game-designer",
+      "bereich": "spiele",
+      "text": "Abschnitt „Kaufoptionen“ in roblox-test/KONZEPT.md ergänzt (Festpreis-Kosmetik, datengetriebener Katalog, Einschalten erst nach S2 und Freigabe 12)"
+    },
+    {
+      "zeit": "2026-12-14T11:25:00",
+      "agent": "rechercheur",
+      "bereich": "youtube",
+      "text": "Humor- und Format-Recherche: YPP-Regeln 2026/2027, Kids-RPM, Inauthentic-Content-Regeln, 3 Pilotvorschläge (firma/recherche/2026-12-14-youtube-humor-formate.md)"
+    },
+    {
+      "zeit": "2026-12-14T11:35:00",
+      "agent": "game-entwickler",
+      "bereich": "spiele",
+      "text": "Roblox-Prototyp „Gemeinsam hoch“ (Luau/Rojo) gebaut, rojo build und Syntax geprüft, STARTEN.md angelegt; Studio-Test offen"
+    },
+    {
+      "zeit": "2026-12-14T11:45:00",
+      "agent": "rechte-hand",
+      "bereich": "firma",
+      "text": "Desktop-Verknüpfung fürs Dashboard auf dem PC neu angelegt; Roblox-Studio-MCP vorbereitet (.mcp.json, Sperrliste in .claude/settings.json, pruefer als Spieltester), Freigaben 14 und 15 gestellt"
+    },
+    {
+      "zeit": "2026-12-14T11:55:00",
+      "agent": "rechercheur",
+      "bereich": "firma",
+      "text": "data/recherchen.json mit 5 verständlichen Zusammenfassungen der Recherchen gefüllt"
+    },
+    {
+      "zeit": "2026-12-14T12:00:00",
+      "agent": "dashboard-entwickler",
+      "bereich": "firma",
+      "text": "Dashboard-Seite „Recherchen“ mit Schema, Navigation und Übersichtskarte gebaut; check-data und Build fehlerfrei"
+    },
+    {
+      "zeit": "2026-12-14T12:15:00",
+      "agent": "pruefer",
+      "bereich": "firma",
+      "text": "Dashboard-Seite Recherchen geprüft: bereit mit kleinen Änderungen (3 Zahlenformulierungen, von der rechten Hand korrigiert)"
+    },
+    {
+      "zeit": "2026-12-14T12:15:00",
+      "agent": "pruefer",
+      "bereich": "spiele",
+      "text": "Roblox-Prototyp statisch geprüft: bereit für den Studio-Test, 1 mittleres (NaN beim Wurf) und 5 kleine Probleme, 10 Testfälle für den Studio-Test notiert"
+    },
+    {
+      "zeit": "2026-12-14T12:30:00",
+      "agent": "game-entwickler",
+      "bereich": "spiele",
+      "text": "6 Prüfer-Punkte umgesetzt (Eingabe-Härtung, Cache-Leck, Ratenbegrenzung, Zuschauer rücken nach, STARTEN.md, PROJEKT.md), Build und Analyse erneut sauber"
     }
   ]
 }

@@ -5,9 +5,13 @@
       "bereich": "spiele",
       "name": "Gemeinsam hoch (Arbeitstitel)",
       "plattform": "Roblox",
-      "status": "Konzept bestätigt, Prototyp in Arbeit",
+      "status": "Prototyp v0.1 gebaut, Studio-Test offen",
       "beschreibung": "Bis zu 8 Spieler stapeln per Kran Blöcke auf einen gemeinsamen Turm, der alle 60 s einen Windstoß überstehen muss. Täglich neuer Tagesturm als Rückkehr-Grund. Test: ≥ 100 echte Besucher, ≥ 15 % Rückkehr Tag 1.",
-      "prototyp": null,
+      "prototyp": {
+        "version": "0.1",
+        "datum": "2026-12-14",
+        "starten": "bereiche/spiele/roblox-test/STARTEN.md"
+      },
       "tests": [],
       "kennzahlen": {}
     }

@@ -1,0 +1,310 @@
+{
+  "recherchen": [
+    {
+      "id": "2026-12-14-youtube-humor-formate",
+      "datum": "2026-12-14",
+      "bereich": "youtube",
+      "titel": "Welche Video-Formate ohne Sprache könnten auf YouTube funktionieren, und wann gibt es Geld?",
+      "frage": "Welche wortlosen Humor-Formate haben Reichweite, welche YouTube-Regeln gelten für Geld, KI-Kennzeichnung und Kinder-Videos?",
+      "kurzfassung": "Wortlose Animations-Comedy hat auf YouTube nachweislich riesige Reichweite, aber nur bei Kanälen, die seit Jahren laufen. Geld gibt es erst ab 1.000 Abos plus 4.000 Wiedergabestunden (oder 10 Mio. Shorts-Aufrufe). Ab 1.2.2027 wird die Einstiegshürde doppelt so hoch. Bei Kinder-Videos ist die Werbevergütung sehr niedrig. Dass ein bestimmtes Format bei uns funktioniert, ist nicht belegt, nur dass es solche Formate gibt.",
+      "empfehlung": "Zwei Piloten parallel testen: kurze Loop-Gag-Shorts (für Reichweite) und eine Langform-Mini-Serie mit zwei Figuren (3–5 Min., für Geld). Das Text-Tafel-Format nur als kleiner Test. Der Rest entscheidet sich an den Zahlen der Piloten.",
+      "beleg": "teilweise",
+      "belegHinweis": "Belegt: Existenz der Formate, YouTube-Regeln und Einnahme-Schwellen. Nur Vermutung: ob ein Neukanal so ein Format zum Laufen bringt und welcher Humor international trägt.",
+      "status": "aktuell",
+      "ersetztDurch": null,
+      "entscheidung": null,
+      "zahlen": [
+        {
+          "wert": "20,6 Mio. Abos",
+          "bedeutung": "Pencilmation (wortlose Slapstick-Animation), Marktführer nach über 10 Jahren, kein Maßstab für einen Neustart",
+          "quelle": "https://air.io/en/trending/10-most-popular-animation-channels-on-youtube-in-2026"
+        },
+        {
+          "wert": "1.000 Abos + 4.000 Std. oder 10 Mio. Shorts-Aufrufe (90 Tage)",
+          "bedeutung": "Aktuelle Schwelle für Werbeeinnahmen im YouTube-Partnerprogramm",
+          "quelle": "https://support.google.com/youtube/answer/72851?hl=en"
+        },
+        {
+          "wert": "8.000 Std. oder 20 Mio. Shorts-Aufrufe",
+          "bedeutung": "Neue, doppelt so hohe Einstiegsschwelle für Neukanäle ab 1.2.2027",
+          "quelle": "https://blog.youtube/news-and-events/youtube-partner-program-updates-2027-new-opportunities-earn/"
+        },
+        {
+          "wert": "0,33 $ pro 1.000 Aufrufe",
+          "bedeutung": "Mittlere Vergütung bei Kinder-Kanälen, der niedrigste Wert von 13 Nischen (Gesamtmedian 2,30 $); Anbieterdaten, nicht von YouTube",
+          "quelle": "https://air.io/en/monetization/how-to-monetize-a-kids-youtube-channel-safely-in-2026"
+        },
+        {
+          "wert": "Shorts nur 3–14 % des Langvideo-Verdiensts",
+          "bedeutung": "Shorts bringen pro Aufruf deutlich weniger Geld als lange Videos (274 Kanäle, Anbieterdaten)",
+          "quelle": "https://air.io/en/air-data-findings/youtube-shorts-rpm-vs-long-form-how-much-do-shorts-earn-in-2026"
+        }
+      ],
+      "optionen": [
+        {
+          "name": "Missgeschick-Duell (Langform-Mini-Serie, 3–5 Min.)",
+          "urteil": "empfohlen",
+          "pro": [
+            "Einziger Weg zu höherer Vergütung und Mid-Roll-Werbung",
+            "Format-Typ ist belegt (Pencilmation)"
+          ],
+          "contra": [
+            "Hoher Aufwand pro Folge (Figuren-Aufbau in Code)",
+            "Erfolg für einen Neukanal ist nur Vermutung"
+          ]
+        },
+        {
+          "name": "Loop-Gag (Shorts, 10–25 Sek.)",
+          "urteil": "empfohlen",
+          "pro": [
+            "Wenig Aufwand, viele Bausteine wiederverwendbar",
+            "Gut für Reichweite und Bekanntheit der Figuren"
+          ],
+          "contra": [
+            "Shorts-Geld erst ab 10 Mio. Aufrufe in 90 Tagen",
+            "Risiko 'inauthentic content' bei zu gleichen Folgen"
+          ]
+        },
+        {
+          "name": "Texttafel-Rätsel (30–90 Sek.)",
+          "urteil": "moeglich",
+          "pro": [
+            "Sehr wenig Aufwand",
+            "Texte leicht übersetzbar"
+          ],
+          "contra": [
+            "Keine Zahlen zu diesem Format gefunden",
+            "Größtes Risiko, als Massenware eingestuft zu werden"
+          ]
+        }
+      ],
+      "offeneFragen": [
+        "Kinder-Zielgruppe (wenig Geld, keine Kommentare, aber Nähe zu Roblox) oder Allgemein/Teens? Rechtsfrage für Harun: Wann gilt der Kanal als 'für Kinder'?",
+        "Gewerbe und Steuern, sobald Einnahmen kommen (Rechtsfrage für Harun)"
+      ],
+      "freigaben": [
+        15,
+        6
+      ],
+      "datei": "firma/recherche/2026-12-14-youtube-humor-formate.md"
+    },
+    {
+      "id": "2026-12-14-spiele-gewinn-vergleich",
+      "datum": "2026-12-14",
+      "bereich": "spiele",
+      "titel": "Welche Spiele-Plattform bringt am meisten Gewinn?",
+      "frage": "Auf welcher Plattform (Roblox, Steam, Handy, Browser) verdient ein kleines Solo-Spiel am ehesten Geld, und was kostet der Weg dahin?",
+      "kurzfassung": "Überall verdienen die meisten kleinen Entwickler fast nichts, ein paar wenige sehr viel. Roblox ist die einzige Plattform mit einem veröffentlichten Mittelwert (Median) im vierstelligen Bereich, und sie kostet 0 € Startgeld. Steam kostet 100 $ pro Spiel, für Handy-Spiele gibt es keine verlässlichen Zahlen und die Anschrift würde öffentlich. Browser-Portale bringen schnell erste Spieler, aber kaum belegtes Geld.",
+      "empfehlung": "Roblox zuerst testen: 1–2 Wochen, 0 €, mit 3–5 TikTok-Clips. Selbst gesetztes Testziel (kein Branchenwert): mindestens 100 echte Besucher und 15 % kommen am nächsten Tag wieder. Steam und Handy erst, wenn irgendwo Zahlen vorliegen.",
+      "beleg": "teilweise",
+      "belegHinweis": "Belegt: Gebühren, Regeln und der Roblox-Median (Eigenangabe von Roblox, nur für Auszahlende, also nach oben verzerrt). Steam-Zahlen sind widersprüchliche Schätzungen Dritter, für Handy und Browser fehlen belastbare Zahlen, die Zeit bis zum ersten Euro ist Vermutung.",
+      "status": "aktuell",
+      "ersetztDurch": null,
+      "entscheidung": "Harun hat den Roblox-Test gewählt (Nr. 10) und das Konzept 'Gemeinsam hoch' bestätigt (Nr. 13). Die Halal-Fragen zu Roblox-Einnahmen (Nr. 12) sind noch offen.",
+      "zahlen": [
+        {
+          "wert": "1.440 $ pro Jahr",
+          "bedeutung": "Median der Roblox-Entwickler, die sich auszahlen lassen (ca. 29.000 Personen, bis 30.6.2025); Spiele ohne Auszahlung fehlen",
+          "quelle": "https://create.roblox.com/docs/production/monetization/developer-exchange"
+        },
+        {
+          "wert": "ca. 250 bis 3.600 $",
+          "bedeutung": "Mittlerer Umsatz eines Steam-Spiels 2025, Schätzungen Dritter, die sich widersprechen; ca. 66 % der Spiele liegen unter 1.000 $ (Quellen: siehe vollständiger Bericht)",
+          "quelle": null
+        },
+        {
+          "wert": "100 $ pro Spiel",
+          "bedeutung": "Steam-Gebühr, 21 Tage Wartezeit, Erstattung erst ab 1.000 $ Umsatz",
+          "quelle": "https://partner.steamgames.com/steamdirect"
+        },
+        {
+          "wert": "114 $ (30.000 Robux)",
+          "bedeutung": "Mindestbetrag, ab dem Roblox auszahlt",
+          "quelle": "https://create.roblox.com/docs/production/monetization/developer-exchange"
+        },
+        {
+          "wert": "35 % der altersgeprüften Nutzer unter 13",
+          "bedeutung": "Nur 45 % der Roblox-Nutzer sind altersgeprüft, der Anteil bei allen Spielern ist unbekannt; TikTok erreicht Unter-13 nicht direkt",
+          "quelle": "https://about.roblox.com/newsroom/2026/02/moving-beyond-self-reported-age"
+        }
+      ],
+      "optionen": [
+        {
+          "name": "Roblox",
+          "urteil": "empfohlen",
+          "pro": [
+            "Einziger belegter Median im vierstelligen Bereich",
+            "0 € Fixkosten, Studio läuft laut Roblox auf 8 GB RAM"
+          ],
+          "contra": [
+            "Neue Spiele ohne Reichweite werden kaum gefunden",
+            "Junge Zielgruppe, Zufalls-Items (Lootboxen) tabu"
+          ]
+        },
+        {
+          "name": "Steam",
+          "urteil": "moeglich",
+          "pro": [
+            "Höchstes Umsatzpotenzial pro Treffer",
+            "Kein Werbe-Problem, nur Kaufpreis"
+          ],
+          "contra": [
+            "100 $ Gebühr, mehr als das Budget",
+            "Monate Wunschlisten-Aufbau, TikTok-Wirkung nur Einzelfälle"
+          ]
+        },
+        {
+          "name": "Handy (Google Play, App Store)",
+          "urteil": "moeglich",
+          "pro": [
+            "Werbe-Modell ist verbreitet"
+          ],
+          "contra": [
+            "Keine belastbaren Verdienstzahlen",
+            "Anschrift wird bei Händlerstatus öffentlich, Geschäftsadresse nötig"
+          ]
+        },
+        {
+          "name": "Browser-Portale (CrazyGames, Poki)",
+          "urteil": "moeglich",
+          "pro": [
+            "Schnellste erste Spieler (1–3 Wochen)",
+            "Billige Messstation"
+          ],
+          "contra": [
+            "Keine Belege für nennenswerte Einnahmen",
+            "Portal-Werbung nicht steuerbar (Halal-Frage)"
+          ]
+        }
+      ],
+      "offeneFragen": [
+        "Halal: Roblox Premium Payouts und Verkauf von Items an viele Kinder okay? (Nr. 12)",
+        "Rechtsfrage für Harun: Steuerformular (W-8BEN) und Gewerbe bei Roblox und Steam",
+        "Rechtsfrage für Harun: Muss bei Google Play und App Store die Anschrift öffentlich sein?"
+      ],
+      "freigaben": [
+        10,
+        12,
+        13
+      ],
+      "datei": "firma/recherche/2026-12-14-spiele-gewinn-vergleich.md"
+    },
+    {
+      "id": "2026-12-14-spiele-plattformen",
+      "datum": "2026-12-14",
+      "bereich": "spiele",
+      "titel": "Welche Spiele-Plattform ist am billigsten für den ersten Test?",
+      "frage": "Welche Plattform (Roblox, Steam, itch.io, Browser-Portale) hat die niedrigsten Kosten und Hürden für einen ersten Spiel-Test?",
+      "kurzfassung": "Verglichen wurden Kosten, Auszahlung, Wartezeit und Anschrift-Pflicht. Browser und itch.io waren am billigsten (0 €, ohne Konto zum Bauen). Roblox und Steam wurden damals zurückgestellt, weil Steam 100 $ kostet und Roblox Studio als zu schwer für den PC vermutet wurde. Diese Bewertung wurde später ersetzt: Die Entscheidung fällt jetzt nach Gewinn, nicht nach Kosten, und Roblox Studio läuft laut Roblox auf 8 GB RAM.",
+      "empfehlung": "Die damalige Empfehlung (Browser und itch.io zuerst, Roblox zurückstellen) gilt nicht mehr. Die Kostentabelle und Plattform-Konditionen bleiben als Nachschlagewerk nützlich.",
+      "beleg": "teilweise",
+      "belegHinweis": "Gebühren und Auszahlungsregeln sind mit Quellen belegt, die Aussage 'Roblox Studio zu schwer für den PC' war Vermutung und wurde später widerlegt.",
+      "status": "ueberholt",
+      "ersetztDurch": "2026-12-14-spiele-gewinn-vergleich",
+      "entscheidung": "Harun wollte die Plattform nach dem besten Weg zu Gewinn wählen, nicht nach dem billigsten. Entschieden wurde der Roblox-Test (Nr. 10).",
+      "zahlen": [
+        {
+          "wert": "114 $ (30.000 Robux)",
+          "bedeutung": "Roblox zahlt erst ab diesem Betrag aus",
+          "quelle": "https://create.roblox.com/docs/production/monetization/developer-exchange"
+        },
+        {
+          "wert": "100 $ pro Spiel",
+          "bedeutung": "Steam-Gebühr, nicht erstattbar bis 1.000 $ Umsatz, 21 Tage Wartezeit",
+          "quelle": "https://partner.steamgames.com/steamdirect"
+        },
+        {
+          "wert": "10 % Standard",
+          "bedeutung": "Anteil, den itch.io behält (einstellbar 0–100 %); Auszahlung ab 5 $",
+          "quelle": "https://itch.io/docs/creators/payments"
+        },
+        {
+          "wert": "100 €",
+          "bedeutung": "Mindestbetrag für Auszahlung bei CrazyGames; Test-Start in 7–21 Tagen",
+          "quelle": "https://docs.crazygames.com/payouts/"
+        }
+      ],
+      "optionen": [
+        {
+          "name": "Browser + itch.io",
+          "urteil": "moeglich",
+          "pro": [
+            "0 € Kosten, läuft auf dem PC",
+            "Sofort live, per Link testbar"
+          ],
+          "contra": [
+            "Kaum Einnahmen belegt",
+            "Portal-Werbung nicht steuerbar (Halal-Frage)"
+          ]
+        },
+        {
+          "name": "Roblox",
+          "urteil": "moeglich",
+          "pro": [
+            "0 € Startgeld"
+          ],
+          "contra": [
+            "Damals als zu schwer für den PC vermutet (später widerlegt)",
+            "Zufalls-Items tabu"
+          ]
+        },
+        {
+          "name": "Steam",
+          "urteil": "moeglich",
+          "pro": [
+            "Kaufpreis ohne Werbung, halal unkritisch"
+          ],
+          "contra": [
+            "100 $ übersteigen das 20-€-Budget",
+            "Wunschlisten-Aufbau dauert Monate"
+          ]
+        }
+      ],
+      "offeneFragen": [
+        "Halal: Portal-Werbung ohne Kategorie-Steuerung (Nr. 11), erst vor Einnahmen nötig"
+      ],
+      "freigaben": [
+        11
+      ],
+      "datei": "firma/recherche/2026-12-14-spiele-plattformen.md"
+    },
+    {
+      "id": "2026-12-13-bestehende-kandidaten",
+      "datum": "2026-12-13",
+      "bereich": "firma",
+      "titel": "Welche der 10 ersten Geschäftsideen lohnt sich?",
+      "frage": "Wie schneiden die 10 ersten Ideen (z. B. YouTube-Erklärvideos, Vorlagen, Roblox-Spiel, Web-Tools, Dienstleistungen) bei Nachfrage, Zeit bis Geld und Risiko ab?",
+      "kurzfassung": "Nur digitale Vorlagen (27 von 35 Punkten) erreichten die Startschwelle von 26. Alles mit Video oder Spielen braucht Monate bis Jahre. Telefonassistent und Websites für Betriebe scheiden wegen Kundenkontakt und Kaltakquise aus. Verdienstzahlen kamen fast nur aus Blogs mit Eigeninteresse.",
+      "empfehlung": "Keine. Die Ideen werden nicht weiterverfolgt.",
+      "beleg": "vermutung",
+      "belegHinweis": "Punkte und Zeitschätzungen sind Einschätzungen; belegt sind nur Plattformregeln und Gebühren, unabhängige Verkaufszahlen fehlten.",
+      "status": "verworfen",
+      "ersetztDurch": null,
+      "entscheidung": "Harun hat am 14.12.2026 vier Geschäftsbereiche (Trading, Spiele, Content, Apps) festgelegt. Die Ideen aus dem ersten Scouting werden nicht weiter verfolgt.",
+      "zahlen": [],
+      "optionen": [],
+      "offeneFragen": [],
+      "freigaben": [],
+      "datei": "firma/recherche/2026-12-13-bestehende-kandidaten.md"
+    },
+    {
+      "id": "2026-12-13-neue-chancen",
+      "datum": "2026-12-13",
+      "bereich": "firma",
+      "titel": "Gibt es neue Geschäftsideen jenseits der ersten 10?",
+      "frage": "Welche zusätzlichen Chancen gibt es (z. B. islamische Printables, Excel-Kanal, KDP-Ausmalbücher, Fiverr-Aufträge, Lehrmaterial) und welche Plattformregeln gelten 2026?",
+      "kurzfassung": "Die beste Idee waren islamische Familien-Printables für Ramadan 2027 (26 von 35 Punkten, knapp an der Schwelle). Verkaufszahlen einzelner Produkte wurden nirgends gefunden, nur Preise und Angebote. Plattformen wie Etsy und Teachers Pay Teachers verschärfen die Regeln gegen KI-Inhalte.",
+      "empfehlung": "Keine. Die Ideen werden nicht weiterverfolgt.",
+      "beleg": "vermutung",
+      "belegHinweis": "Belegt sind Preise und Plattformregeln; Nachfrage und Verkäufe blieben unbelegt, die Punkte sind Einschätzungen.",
+      "status": "verworfen",
+      "ersetztDurch": null,
+      "entscheidung": "Harun hat am 14.12.2026 vier Geschäftsbereiche festgelegt. Die Ideen aus dem ersten Scouting werden nicht weiter verfolgt.",
+      "zahlen": [],
+      "optionen": [],
+      "offeneFragen": [],
+      "freigaben": [],
+      "datei": "firma/recherche/2026-12-13-neue-chancen.md"
+    }
+  ]
+}

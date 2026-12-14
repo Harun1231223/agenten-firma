@@ -3,18 +3,21 @@ import { ArrowRight, Lightbulb, Target } from "lucide-react";
 import { lade } from "@/lib/data";
 import { bereichName, farbe } from "@/lib/bereiche-meta";
 import { datumDe, tageBis, zahlDe } from "@/lib/format";
+import { BelegBadge } from "@/components/recherche-teile";
 import { Ampel, Badge, BereichBadge, Fehler, Fortschritt, Karte, KartenTitel, Seite } from "@/components/ui";
 
 const FOKUS = { haupt: "Hauptfokus", neben: "nebenher", ruht: "ruht" } as const;
 const BEWERTUNG = { weiter: "weiter", "mehr-ressourcen": "mehr Ressourcen", beenden: "beenden" } as const;
 
 export default async function Uebersicht() {
-  const [b, k, z, f] = await Promise.all([
+  const [b, k, z, f, rc] = await Promise.all([
     lade("bereiche.json"),
     lade("kontingent.json"),
     lade("kennzahlen.json"),
     lade("freigaben.json"),
+    lade("recherchen.json"),
   ]);
+  const neueste = [...(rc.data?.recherchen ?? [])].filter((r) => r.status === "aktuell").sort((a, c) => c.datum.localeCompare(a.datum))[0];
 
   const woche = k.data?.wochen.at(-1);
   const wochen = z.data?.wochen ?? [];
@@ -38,6 +41,19 @@ export default async function Uebersicht() {
             </div>
           </div>
         </Karte>
+      )}
+
+      {neueste && (
+        <Link href="/recherchen" className="block">
+          <Karte akzent={farbe(neueste.bereich)}>
+            <KartenTitel rechts={<span className="text-xs text-violet-300">alle Recherchen</span>}>Neueste Recherche</KartenTitel>
+            <p className="text-sm font-medium text-zinc-100">{neueste.titel}</p>
+            {neueste.empfehlung && <p className="mt-1 text-sm text-zinc-300">Empfehlung: {neueste.empfehlung}</p>}
+            <div className="mt-2">
+              <BelegBadge beleg={neueste.beleg} />
+            </div>
+          </Karte>
+        </Link>
       )}
 
       {/* Bereiche */}

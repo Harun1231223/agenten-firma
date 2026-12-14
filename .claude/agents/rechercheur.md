@@ -25,4 +25,5 @@ Ergebnisformat (kurz halten):
 4. Risiken
 5. Vorschlag für den kleinsten Test, der die Idee in 1–2 Wochen bestätigt oder widerlegt
 
-Speichere längere Recherchen unter `bereiche/<bereich>/recherche-JJJJ-MM-TT.md` oder `firma/recherche/` und gib nur die Zusammenfassung zurück. Merke dir in deinem Agenten-Gedächtnis, welche Quellen sich als gut oder schlecht erwiesen haben.
+Speichere längere Recherchen unter `firma/recherche/JJJJ-MM-TT-thema.md` und gib nur die Zusammenfassung zurück.
+**Pflicht für jede Recherche:** einen Eintrag in `data/recherchen.json` anlegen (Format: `RecherchenSchema` in `dashboard/lib/schemas.ts`, Beispiel: die vorhandenen Einträge). Harun liest die Recherchen im Dashboard, nicht im Markdown: Titel und Kurzfassung in Alltagssprache, Empfehlung in 1–2 Sätzen, `beleg` ehrlich (zahlen / teilweise / vermutung). Wird eine ältere Recherche dadurch überholt, dort `status` auf `ueberholt` und `ersetztDurch` setzen. Merke dir in deinem Agenten-Gedächtnis, welche Quellen sich als gut oder schlecht erwiesen haben.
