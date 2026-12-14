@@ -8,10 +8,13 @@ Herausfinden, wie weit ein Team aus Claude-Agenten beim Geldverdienen kommt, und
 - **Zeit von Harun:** ca. 5–10 Stunden pro Woche (unter der Woche Vollzeit tagsüber). *Offen: genaue Zeitfenster und Ende des Praxissemesters, noch nicht bestätigt.*
 - **Harun will wenig selbst machen:** Agenten erledigen die Arbeit, Harun prüft, gibt frei, lädt hoch und spricht bei Bedarf ein. Projekte, die Haruns Handarbeit brauchen, bekommen bei „Aufwand“ wenig Punkte.
 - **Budget:** 0 € laufend zusätzlich zum Claude-Pro-Abo. **Einmalig höchstens 20 €**, und nur, wenn eine Strategie nachweislich stark ist (Scorecard ≥ 26). Jede Ausgabe nur nach Freigabe.
-  *Offen seit 2026-12-14:* Die vier Bereiche brauchen eventuell mehr (Trading-Startkapital, Datenanbieter, Steam-Gebühr, Entwicklerkonten Google/Apple, ggf. Server). Bis Harun ein neues Budget festlegt, gilt der alte Rahmen, und alles wird mit kostenlosen Wegen vorbereitet.
+  *Antwort von Harun 2026-12-14:* Der Rahmen bleibt. Mehr Budget gibt es, wenn die Zahlen zeigen, dass sich ein Bereich lohnt. Jeder Antrag auf mehr Geld braucht also einen Beleg aus `data/`. Bis dahin alles mit kostenlosen Wegen.
+- **Trading-Startkapital (Antwort 2026-12-14):** noch kein Betrag. Harun legt ihn vor T3 fest, abhängig davon, wie belastbar die Ergebnisse aus T1 und T2 sind.
 - **Tools:** Claude Pro (Chat und Claude Code), GitHub (Repository `Harun1231223/agenten-firma`, privat), kostenlose Hosting-Stufen
 - **Fähigkeiten von Harun:** Python, Streamlit, Power Apps, Power Automate, Webentwicklung mit Claude Code, Excel
-- **Video:** Haruns **Stimme ja, Gesicht nein**. Faceless-Formate mit Voiceover, Text, Animation.
+- **Video:** **Erstmal ohne Haruns Stimme** (Antwort 2026-12-14), Gesicht nein. Formate funktionieren mit Bild, Text und Geräuschen. Stimme nur, wenn ein Format sie nachweislich braucht, dann nach Rückfrage.
+- **PC (geprüft 2026-12-14):** Windows-Laptop, Intel i5-1335U (10 Kerne), 6 GB RAM, Intel Iris Xe, ca. 300 GB frei. Reicht für 2D-Spiele (Godot, Browser), Roblox Studio, Python-Backtests und kurze Renderings. Nicht geeignet für Unity/Unreal-3D oder lange 4K-Renderings. Werkzeuge entsprechend leicht wählen.
+- **Konten (Antwort 2026-12-14):** Die meisten vorhanden. Was fehlt, legt Harun an, sobald ein Projekt es braucht (über Freigabe).
 - **Kontakt:** **Nur schriftlich** und nur, wenn Kunden selbst schreiben (Nachrichten auf Plattformen, Mails, Kommentare). **Keine Telefonate, keine Calls, keine Treffen, keine Kaltakquise.**
 - **Konten:** Kein Hindernis. Harun legt bei Bedarf neue an (YouTube, TikTok, Etsy, Gumroad, itch.io usw.), jeweils über `firma/FREIGABEN.md`.
 - **Nach außen:** Harun sendet und veröffentlicht selbst, die Agenten bereiten alles vor.
@@ -65,4 +68,4 @@ Das entspricht Haruns Vorschlag. Einzige Ergänzung: Das Devlog-Format kann vor 
 ## Aktueller Fokus
 - Phase: 1. Aufbau (Neuausrichtung 2026-12-14)
 - Fokusbereiche dieser Woche: Spiele (S0) und YouTube (Y0), nebenher Trading (T0)
-- Nächster Schritt: Harun beantwortet die 8 Startfragen (Freigabe Nr. 1), danach Plattform-Recherche Spiele, Serienbibel und T0-Recherche
+- Nächster Schritt: Startfragen beantwortet (2026-12-14). Jetzt Plattform-Recherche Spiele, Humor- und Format-Recherche, Serienbibel und T0-Recherche. Offen: Markt-Entscheidung Trading (nach T0-Vergleich).

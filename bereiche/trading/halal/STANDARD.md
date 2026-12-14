@@ -1,6 +1,6 @@
 # Halal-Screening-Standard
 
-**Status: noch nicht bestätigt.** Vorschlag folgt aus der T0-Recherche (z. B. AAOIFI Standard Nr. 21 in aktueller Fassung, mit Schwellen für Verschuldung, zinstragende Anlagen und nicht erlaubte Einnahmen). Gilt erst nach Haruns Bestätigung.
+**Status: AAOIFI vorläufig als Arbeitsgrundlage (Harun, 2026-12-14).** Harun recherchiert selbst weiter. Endgültig gilt der Standard erst nach seiner Bestätigung, die nach der T0-Recherche eingeholt wird. Vorschlag folgt aus der T0-Recherche (z. B. AAOIFI Standard Nr. 21 in aktueller Fassung, mit Schwellen für Verschuldung, zinstragende Anlagen und nicht erlaubte Einnahmen). Gilt erst nach Haruns Bestätigung.
 
 ## Branchenfilter (von Harun vorgegeben)
 Ausgeschlossen: Geschäft auf Zinsbasis (konventionelle Banken, Versicherungen, Kreditgeber), Alkohol, Schweinefleisch, Glücksspiel, Erwachsenenunterhaltung, Tabak.

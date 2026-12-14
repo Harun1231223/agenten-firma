@@ -31,3 +31,4 @@ Offen (Frage an Harun): eigener PC zu den Handelszeiten oder Server (nur nach Ko
 
 ## Log
 - 2026-12-14: Bereich angelegt
+- 2026-12-14: Harun: AAOIFI vorläufig, Startkapital erst vor T3 nach Ergebnissen, Markt-Entscheidung nach Erklärung und T0-Vergleich

@@ -29,6 +29,12 @@
       "agent": "rechte-hand",
       "bereich": "firma",
       "text": "Gesamtauftrag in firma/AUFTRAG.md gesichert; Befehle auf vier Bereiche umgestellt (+ /bereich, /trading-status, /dashboard); Store-Texte dem game-designer zugeordnet; FREIGABEN.md mit data abgeglichen; Dashboard-Seiten getestet"
+    },
+    {
+      "zeit": "2026-12-14T19:00:00",
+      "agent": "rechte-hand",
+      "bereich": "firma",
+      "text": "Antworten von Harun auf die 8 Startfragen eingetragen (Strategie, Halal-Standard vorläufig, PC geprüft, Freigabe Markt-Wahl neu)"
     }
   ]
 }

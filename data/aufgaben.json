@@ -1,16 +1,108 @@
 {
   "aufgaben": [
-    { "id": 1, "bereich": "trading", "titel": "T0-Recherche: Broker mit API für Wohnsitz DE, Gebühren, Handelszeiten, PDT/T+1, Datenquellen", "agent": "rechercheur", "status": "offen", "bis": "2026-12-27" },
-    { "id": 2, "bereich": "trading", "titel": "T0-Recherche: Halal-Standards (AAOIFI u. a.) und Anbieter Zoya/Musaffa vergleichen, Standard vorschlagen", "agent": "rechercheur", "status": "offen", "bis": "2026-12-27" },
-    { "id": 3, "bereich": "trading", "titel": "Kriterien für T0–T4 schreiben (KRITERIEN.md)", "agent": "risiko-manager", "status": "offen", "bis": "2027-01-03" },
-    { "id": 4, "bereich": "spiele", "titel": "Plattform-Recherche: Roblox DevEx, Steam-Gebühr, itch.io, Web-Portale, Godot", "agent": "rechercheur", "status": "offen", "bis": "2026-12-18" },
-    { "id": 5, "bereich": "spiele", "titel": "Erstes Spielkonzept mit Prototyp-Umfang (1–2 Wochen)", "agent": "game-designer", "status": "offen", "bis": "2026-12-21" },
-    { "id": 6, "bereich": "spiele", "titel": "Prototyp bauen", "agent": "game-entwickler", "status": "offen", "bis": "2027-01-04" },
-    { "id": 7, "bereich": "youtube", "titel": "Serienbibel: Welt, Figuren, Ton, Format", "agent": "youtube-autor", "status": "wartet", "bis": "2026-12-21" },
-    { "id": 8, "bereich": "youtube", "titel": "Gutachten zur Serienbibel", "agent": "skript-doktor", "status": "offen", "bis": "2026-12-23" },
-    { "id": 9, "bereich": "youtube", "titel": "Figuren-Rigs und Werkzeugtest (Remotion oder Manim)", "agent": "animationsstudio", "status": "offen", "bis": "2026-12-28" },
-    { "id": 10, "bereich": "firma", "titel": "Fakten zu Impressum, Händlerstatus und Geschäftsadresse sammeln", "agent": "rechercheur", "status": "offen", "bis": "2027-01-10" },
-    { "id": 11, "bereich": "firma", "titel": "Dashboard bauen und prüfen", "agent": "dashboard-entwickler", "status": "erledigt", "bis": "2026-12-14" },
-    { "id": 12, "bereich": "firma", "titel": "8 Startfragen beantworten", "agent": "harun", "status": "offen", "bis": "2026-12-16" }
+    {
+      "id": 1,
+      "bereich": "trading",
+      "titel": "T0-Recherche: Broker mit API für Wohnsitz DE, Gebühren, Handelszeiten, PDT/T+1, Datenquellen",
+      "agent": "rechercheur",
+      "status": "offen",
+      "bis": "2026-12-27"
+    },
+    {
+      "id": 2,
+      "bereich": "trading",
+      "titel": "T0-Recherche: Halal-Standards (AAOIFI u. a.) und Anbieter Zoya/Musaffa vergleichen, Standard vorschlagen",
+      "agent": "rechercheur",
+      "status": "offen",
+      "bis": "2026-12-27"
+    },
+    {
+      "id": 3,
+      "bereich": "trading",
+      "titel": "Kriterien für T0–T4 schreiben (KRITERIEN.md)",
+      "agent": "risiko-manager",
+      "status": "offen",
+      "bis": "2027-01-03"
+    },
+    {
+      "id": 4,
+      "bereich": "spiele",
+      "titel": "Plattform-Recherche: Roblox DevEx, Steam-Gebühr, itch.io, Web-Portale, Godot",
+      "agent": "rechercheur",
+      "status": "offen",
+      "bis": "2026-12-18"
+    },
+    {
+      "id": 5,
+      "bereich": "spiele",
+      "titel": "Erstes Spielkonzept mit Prototyp-Umfang (1–2 Wochen)",
+      "agent": "game-designer",
+      "status": "offen",
+      "bis": "2026-12-21"
+    },
+    {
+      "id": 6,
+      "bereich": "spiele",
+      "titel": "Prototyp bauen",
+      "agent": "game-entwickler",
+      "status": "offen",
+      "bis": "2027-01-04"
+    },
+    {
+      "id": 7,
+      "bereich": "youtube",
+      "titel": "Serienbibel: Welt, Figuren, Ton, Format",
+      "agent": "youtube-autor",
+      "status": "offen",
+      "bis": "2026-12-21"
+    },
+    {
+      "id": 8,
+      "bereich": "youtube",
+      "titel": "Gutachten zur Serienbibel",
+      "agent": "skript-doktor",
+      "status": "offen",
+      "bis": "2026-12-23"
+    },
+    {
+      "id": 9,
+      "bereich": "youtube",
+      "titel": "Figuren-Rigs und Werkzeugtest (Remotion oder Manim)",
+      "agent": "animationsstudio",
+      "status": "offen",
+      "bis": "2026-12-28"
+    },
+    {
+      "id": 10,
+      "bereich": "firma",
+      "titel": "Fakten zu Impressum, Händlerstatus und Geschäftsadresse sammeln",
+      "agent": "rechercheur",
+      "status": "offen",
+      "bis": "2027-01-10"
+    },
+    {
+      "id": 11,
+      "bereich": "firma",
+      "titel": "Dashboard bauen und prüfen",
+      "agent": "dashboard-entwickler",
+      "status": "erledigt",
+      "bis": "2026-12-14"
+    },
+    {
+      "id": 12,
+      "bereich": "firma",
+      "titel": "8 Startfragen beantworten",
+      "agent": "harun",
+      "status": "erledigt",
+      "bis": "2026-12-16"
+    },
+    {
+      "id": 13,
+      "bereich": "youtube",
+      "titel": "Humor- und Format-Recherche: welche Arten von Humor in Animations-Stories und Shorts gerade funktionieren (ohne Stimme, halal-tauglich), als Vorlage für 2–3 Pilotformate",
+      "agent": "rechercheur",
+      "status": "offen",
+      "bis": "2026-12-18"
+    }
   ]
 }

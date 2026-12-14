@@ -11,7 +11,7 @@
       "datei": "firma/FREIGABEN.md",
       "prioritaet": "hoch",
       "dringendBis": "2026-12-16",
-      "status": "offen"
+      "status": "erledigt"
     },
     {
       "id": 2,
@@ -102,6 +102,19 @@
       "datei": "dashboard/",
       "prioritaet": "niedrig",
       "dringendBis": "2026-12-21",
+      "status": "offen"
+    },
+    {
+      "id": 9,
+      "datum": "2026-12-14",
+      "typ": "Entscheidung",
+      "bereich": "trading",
+      "titel": "Markt wählen: US-Börse oder Xetra",
+      "beschreibung": "Kommt mit dem T0-Bericht als Vergleichstabelle (Handelszeiten, Broker, Gebühren, Regeln, Halal-Liste). Muss vor dem Start von T1 entschieden sein, weil Backtest-Daten und Benchmark-ETF vom Markt abhängen.",
+      "text": null,
+      "datei": "bereiche/trading/ROADMAP.md",
+      "prioritaet": "mittel",
+      "dringendBis": "2027-01-10",
       "status": "offen"
     }
   ]

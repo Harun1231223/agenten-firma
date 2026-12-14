@@ -8,11 +8,11 @@ Hier landet alles, was nach außen geht, Geld kostet oder eine Entscheidung von 
 
 | Nr. | Datum | Typ | Bereich | Was zu tun ist | Datei | Dringend bis |
 |---|---|---|---|---|---|---|
-| 1 | 2026-12-14 | Entscheidung | firma | 8 Startfragen der rechten Hand beantworten | `firma/FREIGABEN.md` | 2026-12-16 |
 | 2 | 2026-12-14 | Entscheidung | trading | Halal-Grundsatzfrage: Ist Daytrading für dich erlaubt? | `bereiche/trading/ROADMAP.md` | 2027-01-10 |
 | 7 | 2026-12-14 | Entscheidung | youtube | Musik in Videos: leise Hintergrundmusik okay? | `firma/STRATEGIE.md` | 2026-12-23 |
 | 3 | 2026-12-14 | Entscheidung | trading | Weitere Branchen im Halal-Filter: Waffen und Rüstung? | `bereiche/trading/halal/STANDARD.md` | 2027-01-10 |
 | 5 | 2026-12-14 | Rechtsfrage | firma | Privatsphäre: Welche Daten von dir werden öffentlich? | – | 2027-01-17 |
+| 9 | 2026-12-14 | Entscheidung | trading | Markt wählen: US-Börse oder Xetra (nach T0-Vergleich) | `bereiche/trading/ROADMAP.md` | 2027-01-10 |
 | 4 | 2026-12-14 | Rechtsfrage | trading | Besteuerung von Trading-Gewinnen in Deutschland | – | 2027-03-14 |
 | 8 | 2026-12-14 | Entscheidung | firma | Dashboard ansehen und Rückmeldung geben | `dashboard/` | 2026-12-21 |
 | 6 | 2026-12-14 | Rechtsfrage | firma | Gewerbe, Nebentätigkeit und Steuern, sobald Geld fließt | – | 2027-02-28 |
@@ -21,6 +21,7 @@ Hier landet alles, was nach außen geht, Geld kostet oder eine Entscheidung von 
 
 | Nr. | Datum | Ergebnis |
 |---|---|---|
+| 1 | 2026-12-14 | Beantwortet: Kapital erst vor T3 nach Ergebnissen · Markt nach Erklärung (neu: Nr. 9) · AAOIFI vorläufig · Budget bleibt, mehr nur mit Zahlen · Windows-Laptop (i5, 6 GB RAM) · Konten meist da · Humor per Recherche und Test · erstmal ohne Stimme |
 
 ## Die 8 Startfragen (Freigabe Nr. 1)
 
