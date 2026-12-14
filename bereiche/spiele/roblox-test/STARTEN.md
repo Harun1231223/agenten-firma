@@ -4,7 +4,7 @@ Stand 2026-12-14. Der Code liegt in `spiel/`. Du brauchst Roblox Studio und das 
 
 ## 1. Rojo-Server starten
 1. Terminal (Git Bash oder PowerShell) öffnen.
-2. `cd C:\Users\Omran\agenten-firma\bereiche\spiele\roblox-test\spiel`
+2. `cd D:\Firma\agenten-firma\bereiche\spiele\roblox-test\spiel`
 3. `rojo serve` (falls "nicht gefunden": `~/.rokit/bin/rojo serve`)
 4. Es erscheint "Listening on port 34872". Fenster offen lassen.
 

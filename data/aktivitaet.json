@@ -203,6 +203,30 @@
       "agent": "game-entwickler",
       "bereich": "spiele",
       "text": "6 Prüfer-Punkte umgesetzt (Eingabe-Härtung, Cache-Leck, Ratenbegrenzung, Zuschauer rücken nach, STARTEN.md, PROJEKT.md), Build und Analyse erneut sauber"
+    },
+    {
+      "zeit": "2026-12-14T12:35:55",
+      "agent": "harun",
+      "bereich": "spiele",
+      "text": "Freigabe #11 „Halal-Frage: Portal-Werbung ohne Kategorie-Steuerung?“ beantwortet: Portal-Werbung okay – erstmal mach ich eh keine browsergames (im Dashboard)"
+    },
+    {
+      "zeit": "2026-12-14T12:36:14",
+      "agent": "harun",
+      "bereich": "spiele",
+      "text": "Freigabe #12 „Halal-Fragen zu Roblox-Einnahmen“ beantwortet: Beides okay – Erstmal hört sich beides okay an falls nciht geb ich nochmal bescheid (im Dashboard)"
+    },
+    {
+      "zeit": "2026-12-14T12:38:50",
+      "agent": "harun",
+      "bereich": "youtube",
+      "text": "Freigabe #15 „Zielgruppe des YouTube-Kanals: Kinder oder Jugendliche/Allgemein?“ beantwortet: Jugendliche/Allgemein (ab ca. 13) – Mach kein Kinder content die Sachen sollen schon einen roten Faden zwischen den v… (im Dashboard)"
+    },
+    {
+      "zeit": "2026-12-14T12:54:21",
+      "agent": "harun",
+      "bereich": "spiele",
+      "text": "Freigabe #14 „Roblox Studio für automatische Spieltests vorbereiten (einmalig, ca. 5 Min.)“ beantwortet: Erledigt, Studio ist bereit – muss ich ausser dem aktivieren noch was machen (im Dashboard)"
     }
   ]
 }

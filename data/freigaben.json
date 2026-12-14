@@ -191,13 +191,15 @@
       "datei": "firma/recherche/2026-12-14-spiele-plattformen.md",
       "prioritaet": "niedrig",
       "dringendBis": "2027-04-30",
-      "status": "offen",
+      "status": "beantwortet",
       "optionen": [
         "Portal-Werbung okay",
         "Nur wenn Kategorien sperrbar sind (vorher prüfen lassen)",
         "Keine Portal-Werbung",
         "Ich kläre das noch"
-      ]
+      ],
+      "antwort": "Portal-Werbung okay – erstmal mach ich eh keine browsergames",
+      "beantwortetAm": "2026-12-14"
     },
     {
       "id": 12,
@@ -210,13 +212,15 @@
       "datei": "firma/recherche/2026-12-14-spiele-gewinn-vergleich.md",
       "prioritaet": "niedrig",
       "dringendBis": "2027-03-31",
-      "status": "offen",
+      "status": "beantwortet",
       "optionen": [
         "Beides okay",
         "Nur Premium Payouts",
         "Nur Festpreis-Items",
         "Ich kläre das noch"
-      ]
+      ],
+      "antwort": "Beides okay – Erstmal hört sich beides okay an falls nciht geb ich nochmal bescheid",
+      "beantwortetAm": "2026-12-14"
     },
     {
       "id": 13,
@@ -251,11 +255,13 @@
       "datei": ".mcp.json",
       "prioritaet": "hoch",
       "dringendBis": "2026-12-18",
-      "status": "offen",
+      "status": "beantwortet",
       "optionen": [
         "Erledigt, Studio ist bereit",
         "Klappt nicht (Fehler in Antwort schreiben)"
-      ]
+      ],
+      "antwort": "Erledigt, Studio ist bereit – muss ich ausser dem aktivieren noch was machen",
+      "beantwortetAm": "2026-12-14"
     },
     {
       "id": 15,
@@ -268,12 +274,14 @@
       "datei": "firma/recherche/2026-12-14-youtube-humor-formate.md",
       "prioritaet": "hoch",
       "dringendBis": "2026-12-23",
-      "status": "offen",
+      "status": "beantwortet",
       "optionen": [
         "Jugendliche/Allgemein (ab ca. 13)",
         "Kinder (Made for Kids)",
         "Ich kläre das noch"
-      ]
+      ],
+      "antwort": "Jugendliche/Allgemein (ab ca. 13) – Mach kein Kinder content die Sachen sollen schon einen roten Faden zwischen den videos haben aber nicht immer das gleiche und so ein humor der gut ankommt und so spannend ist das man die videos auf tiktok mit kleinen videos in mehreren Parts aufteilt und da werbung indirekt für den youtuube kanal macht",
+      "beantwortetAm": "2026-12-14"
     }
   ]
 }

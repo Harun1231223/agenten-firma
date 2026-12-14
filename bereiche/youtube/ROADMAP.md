@@ -22,3 +22,4 @@ KI-Inhalte nach Plattformregeln kennzeichnen. Nur eigene oder lizenzierte Musik 
 ## Log
 - 2026-12-14: Bereich angelegt
 - 2026-12-14: Humor- und Format-Recherche fertig (`firma/recherche/2026-12-14-youtube-humor-formate.md`, im Dashboard unter „Recherchen“). Vorschlag: Loop-Gag-Shorts plus Langform-Mini-Serie, Texttafel nur als Kleintest. YPP-Schwellen für neue Kanäle verdoppeln sich laut YouTube-Blog ab 01.02.2027. Zielgruppe (Kinder oder ab ca. 13) entscheidet Harun (Freigabe 15), danach Serienbibel.
+- 2026-12-14: Harun (Nr. 15): Zielgruppe Jugendliche/Allgemein ab ca. 13, kein Kinder-Content. Vorgaben für die Bibel: roter Faden über die Folgen, aber Abwechslung; Humor plus Spannung, sodass Folgen auf TikTok als mehrteilige Parts laufen und indirekt für den Kanal werben. Nächster Schritt: Serienbibel (youtube-autor).

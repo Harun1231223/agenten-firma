@@ -1,6 +1,7 @@
 # Agenten-Firma von Harun
 
 > Der Gesamtauftrag von Harun steht in firma/AUFTRAG.md. Lies ihn zu Beginn jeder Sitzung, in der es um Aufbau, Strategie oder einen neuen Bereich geht. Änderungen am Auftrag nur nach Rücksprache mit Harun. **Den Abschnitt „Feste Arbeitsregeln von Harun“ am Ende von `firma/AUFTRAG.md` in jeder Sitzung beachten.**
+> **Gibt es `firma/NAECHSTE-SITZUNG.md`, zuerst diese Übergabe lesen und abarbeiten.**
 
 Diese Datei liest Claude Code bei jeder Sitzung zuerst. Sie ist die Verfassung der Firma.
 

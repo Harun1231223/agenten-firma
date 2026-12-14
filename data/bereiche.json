@@ -83,7 +83,7 @@
           "status": "offen"
         }
       ],
-      "naechsterSchritt": "Prototyp gebaut. pruefer testet ihn in Roblox Studio über MCP (nach Freigabe 14), danach spielt Harun 10 Minuten und bewertet den Spaß",
+      "naechsterSchritt": "Studio-MCP bereit (Nr. 14). Claude Code aus D: neu starten, pruefer testet den Prototyp in Studio, danach spielt Harun 10 Minuten",
       "bewertung": "weiter",
       "notiz": "Prototyp v0.1 in bereiche/spiele/roblox-test/spiel/, Kaufoptionen im Konzept beantwortet. Noch nie in Studio gelaufen."
     },
@@ -126,7 +126,7 @@
           "status": "offen"
         }
       ],
-      "naechsterSchritt": "Serienbibel (youtube-autor) nach Haruns Antwort zur Zielgruppe (Freigabe 15)",
+      "naechsterSchritt": "Serienbibel (youtube-autor): Zielgruppe ab ca. 13, roter Faden, Humor und Spannung, TikTok-Parts als Werbung",
       "bewertung": "weiter",
       "notiz": "Humor-Recherche fertig. Laut YouTube-Blog verdoppeln sich die YPP-Schwellen für neue Kanäle ab 01.02.2027."
     },
