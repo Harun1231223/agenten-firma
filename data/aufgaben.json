@@ -141,8 +141,16 @@
       "bereich": "spiele",
       "titel": "Roblox-Konzept bestätigen (Freigabe Nr. 13)",
       "agent": "harun",
-      "status": "offen",
+      "status": "erledigt",
       "bis": "2026-12-21"
+    },
+    {
+      "id": 19,
+      "bereich": "spiele",
+      "titel": "KONZEPT.md: Abschnitt Kaufoptionen (Gamepasses, Dev Products, Festpreis-Kosmetik ohne Zufall), wie der Prototyp dafür vorbereitet wird",
+      "agent": "game-designer",
+      "status": "offen",
+      "bis": "2026-12-18"
     }
   ]
 }

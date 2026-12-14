@@ -50,19 +50,19 @@
       "untertitel": "Kleine Spiele, Plattform nach Recherche",
       "ampel": "laeuft",
       "fokus": "haupt",
-      "stufeAktuell": "S0",
+      "stufeAktuell": "S1",
       "stufen": [
         {
           "id": "S0",
           "name": "Plattform und Konzept",
           "frist": "2026-12-21",
-          "status": "aktiv"
+          "status": "erledigt"
         },
         {
           "id": "S1",
           "name": "Prototyp",
           "frist": "2027-01-04",
-          "status": "offen"
+          "status": "aktiv"
         },
         {
           "id": "S2",
@@ -83,7 +83,7 @@
           "status": "offen"
         }
       ],
-      "naechsterSchritt": "Harun bestätigt Konzept „Gemeinsam hoch“ (Freigabe Nr. 13), dann baut der game-entwickler den Prototyp",
+      "naechsterSchritt": "game-entwickler baut Prototyp „Gemeinsam hoch“ (Roblox), game-designer ergänzt Kaufoptionen im Konzept",
       "bewertung": "weiter",
       "notiz": "Roblox-Test entschieden, Konzept liegt in bereiche/spiele/roblox-test/KONZEPT.md."
     },

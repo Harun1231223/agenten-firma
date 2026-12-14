@@ -19,3 +19,4 @@ Neueste oben. Format: Datum · Entscheidung · Begründung · Wer (Harun / recht
 - 
 - 2026-12-14 · Spiele-Plattform wird nach dem besten Weg zu Gewinn bewertet, nicht nach dem billigsten. Roblox, Steam und Mobile mit TikTok-Werbung kommen wieder in die Auswahl. Das Budget bleibt, Ausgaben wie Steam (100 $) nur über eine Geld-Freigabe mit Zahlen · Harun
 - 2026-12-14 · Spiele-Plattform: Roblox-Test (1–2 Wochen, 0 €, mit TikTok-Clips, Kriterium ≥ 100 echte Besucher und ≥ 15 % Rückkehr Tag 1). Idee wählt der game-designer neu für Roblox. Entwicklung auf dem Desktop-PC · bester belegter Gewinn-Median (Recherche) · Harun (Nr. 10)
+- 2026-12-14 · Konzept „Gemeinsam hoch“ bestätigt, Prototyp bauen. Kaufoptionen später einbauen können, Code darauf vorbereiten · Harun (Nr. 13)

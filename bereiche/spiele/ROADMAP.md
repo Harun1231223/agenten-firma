@@ -27,3 +27,4 @@ Wichtig aus dem ersten Scouting (2026-12-13): Bei Roblox ist die Auszahlungsschw
 - 2026-12-14: Harun: Maßstab ist der beste Weg zu Gewinn, nicht der billigste. Nachrecherche (`firma/recherche/2026-12-14-spiele-gewinn-vergleich.md`): Rangfolge Roblox, Steam, Mobile, Browser. Vorschlag Roblox-Test für 0 € mit TikTok, Freigabe Nr. 10 neu gestellt.
 - 2026-12-14: Harun wählt Roblox-Test (Freigabe Nr. 10). Desktop-PC (Ryzen 3 1300X, GTX 1060, 8 GB) reicht für Studio. Nächster Schritt: Roblox-Konzept.
 - 2026-12-14: Konzept „Gemeinsam hoch“ in `roblox-test/KONZEPT.md` (Turm gemeinsam stapeln, Wind, Tagesturm). Wartet auf Haruns Bestätigung (Freigabe Nr. 13), dann Prototyp. S0 damit fast erfüllt.
+- 2026-12-14: S0 erfüllt (Plattform Roblox, Konzept bestätigt, Nr. 13). S1 aktiv: Prototyp auf dem Desktop-PC. Harun fragt nach Kaufoptionen: Abschnitt im Konzept folgt.

@@ -177,8 +177,8 @@
       ],
       "antwort": "Roblox-Test (Idee wählt game-designer neu für Roblox)",
       "beantwortetAm": "2026-12-14",
-      "notiz": "Roblox-Test für 0 €. game-designer wählt die Idee neu für Roblox (KONZEPT.md).",
-      "erledigtAm": "2026-12-14"
+      "erledigtAm": "2026-12-14",
+      "notiz": "Roblox-Test für 0 €. game-designer wählt die Idee neu für Roblox (KONZEPT.md)."
     },
     {
       "id": 11,
@@ -229,12 +229,16 @@
       "datei": "bereiche/spiele/roblox-test/KONZEPT.md",
       "prioritaet": "hoch",
       "dringendBis": "2026-12-21",
-      "status": "offen",
+      "status": "erledigt",
       "optionen": [
         "Bestätigt, Prototyp bauen",
         "Änderungen (in Antwort schreiben)",
         "Anderes Konzept"
-      ]
+      ],
+      "antwort": "Bestätigt, Prototyp bauen – Ich will noch wissen wie gut man da später Kaufoptionen einbauen kann",
+      "beantwortetAm": "2026-12-14",
+      "erledigtAm": "2026-12-14",
+      "notiz": "Bestätigt. Harun will wissen, wie gut sich später Kaufoptionen einbauen lassen: game-designer ergänzt das in KONZEPT.md, der Code wird von Anfang an darauf vorbereitet."
     }
   ]
 }
