@@ -9,11 +9,36 @@
       "fokus": "neben",
       "stufeAktuell": "T0",
       "stufen": [
-        { "id": "T0", "name": "Recherche", "frist": "2027-01-10", "status": "aktiv" },
-        { "id": "T1", "name": "Backtest", "frist": "2027-03-14", "status": "offen" },
-        { "id": "T2", "name": "Paper-Trading (≥ 3 Monate)", "frist": null, "status": "offen" },
-        { "id": "T3", "name": "Live klein", "frist": null, "status": "offen" },
-        { "id": "T4", "name": "Erhöhung", "frist": null, "status": "offen" }
+        {
+          "id": "T0",
+          "name": "Recherche",
+          "frist": "2027-01-10",
+          "status": "aktiv"
+        },
+        {
+          "id": "T1",
+          "name": "Backtest",
+          "frist": "2027-03-14",
+          "status": "offen"
+        },
+        {
+          "id": "T2",
+          "name": "Paper-Trading (≥ 3 Monate)",
+          "frist": null,
+          "status": "offen"
+        },
+        {
+          "id": "T3",
+          "name": "Live klein",
+          "frist": null,
+          "status": "offen"
+        },
+        {
+          "id": "T4",
+          "name": "Erhöhung",
+          "frist": null,
+          "status": "offen"
+        }
       ],
       "naechsterSchritt": "T0-Recherche: Broker mit API für Wohnsitz DE, Halal-Standard, Datenquellen, Gebühren",
       "bewertung": "weiter",
@@ -27,15 +52,40 @@
       "fokus": "haupt",
       "stufeAktuell": "S0",
       "stufen": [
-        { "id": "S0", "name": "Plattform und Konzept", "frist": "2026-12-21", "status": "aktiv" },
-        { "id": "S1", "name": "Prototyp", "frist": "2027-01-04", "status": "offen" },
-        { "id": "S2", "name": "Erste echte Nutzer", "frist": "2027-02-28", "status": "offen" },
-        { "id": "S3", "name": "Erste Einnahmen", "frist": "2027-05-31", "status": "offen" },
-        { "id": "S4", "name": "Ausbau", "frist": null, "status": "offen" }
+        {
+          "id": "S0",
+          "name": "Plattform und Konzept",
+          "frist": "2026-12-21",
+          "status": "aktiv"
+        },
+        {
+          "id": "S1",
+          "name": "Prototyp",
+          "frist": "2027-01-04",
+          "status": "offen"
+        },
+        {
+          "id": "S2",
+          "name": "Erste echte Nutzer",
+          "frist": "2027-02-28",
+          "status": "offen"
+        },
+        {
+          "id": "S3",
+          "name": "Erste Einnahmen",
+          "frist": "2027-05-31",
+          "status": "offen"
+        },
+        {
+          "id": "S4",
+          "name": "Ausbau",
+          "frist": null,
+          "status": "offen"
+        }
       ],
-      "naechsterSchritt": "Plattform-Recherche (Gebühren, DevEx, Steam, Browser) und erstes Konzept",
+      "naechsterSchritt": "Harun wählt Idee und Plattform (Freigabe Nr. 10), dann KONZEPT.md und Prototyp-Start",
       "bewertung": "weiter",
-      "notiz": null
+      "notiz": "Plattform-Recherche und 3 Ideen fertig. Vorschlag: Browser-Spiel, Empfehlung A Stapelturm."
     },
     {
       "id": "youtube",
@@ -45,11 +95,36 @@
       "fokus": "haupt",
       "stufeAktuell": "Y0",
       "stufen": [
-        { "id": "Y0", "name": "Serienbibel", "frist": "2026-12-23", "status": "aktiv" },
-        { "id": "Y1", "name": "Piloten (2–3 Formate)", "frist": "2027-01-24", "status": "offen" },
-        { "id": "Y2", "name": "Pilot-Auswertung", "frist": "2027-02-14", "status": "offen" },
-        { "id": "Y3", "name": "Serie", "frist": "2027-06-30", "status": "offen" },
-        { "id": "Y4", "name": "Monetarisierung", "frist": null, "status": "offen" }
+        {
+          "id": "Y0",
+          "name": "Serienbibel",
+          "frist": "2026-12-23",
+          "status": "aktiv"
+        },
+        {
+          "id": "Y1",
+          "name": "Piloten (2–3 Formate)",
+          "frist": "2027-01-24",
+          "status": "offen"
+        },
+        {
+          "id": "Y2",
+          "name": "Pilot-Auswertung",
+          "frist": "2027-02-14",
+          "status": "offen"
+        },
+        {
+          "id": "Y3",
+          "name": "Serie",
+          "frist": "2027-06-30",
+          "status": "offen"
+        },
+        {
+          "id": "Y4",
+          "name": "Monetarisierung",
+          "frist": null,
+          "status": "offen"
+        }
       ],
       "naechsterSchritt": "Serienbibel schreiben, sobald Harun Humor und Genres beantwortet hat",
       "bewertung": "weiter",
@@ -63,10 +138,30 @@
       "fokus": "ruht",
       "stufeAktuell": "K0",
       "stufen": [
-        { "id": "K0", "name": "Vorbereitung", "frist": "2027-01-04", "status": "aktiv" },
-        { "id": "K1", "name": "Erstes Paket online", "frist": "2027-01-25", "status": "offen" },
-        { "id": "K2", "name": "Wirkung messbar", "frist": "2027-03-15", "status": "offen" },
-        { "id": "K3", "name": "Ausbau", "frist": null, "status": "offen" }
+        {
+          "id": "K0",
+          "name": "Vorbereitung",
+          "frist": "2027-01-04",
+          "status": "aktiv"
+        },
+        {
+          "id": "K1",
+          "name": "Erstes Paket online",
+          "frist": "2027-01-25",
+          "status": "offen"
+        },
+        {
+          "id": "K2",
+          "name": "Wirkung messbar",
+          "frist": "2027-03-15",
+          "status": "offen"
+        },
+        {
+          "id": "K3",
+          "name": "Ausbau",
+          "frist": null,
+          "status": "offen"
+        }
       ],
       "naechsterSchritt": "Startet, sobald der Spielprototyp zeigbar ist",
       "bewertung": "weiter",
@@ -80,11 +175,36 @@
       "fokus": "ruht",
       "stufeAktuell": "A0",
       "stufen": [
-        { "id": "A0", "name": "Recherche", "frist": "2027-01-31", "status": "offen" },
-        { "id": "A1", "name": "Konzept und Prototyp", "frist": "2027-03-15", "status": "offen" },
-        { "id": "A2", "name": "Store", "frist": "2027-04-30", "status": "offen" },
-        { "id": "A3", "name": "Erste Nutzer und Einnahmen", "frist": "2027-07-31", "status": "offen" },
-        { "id": "A4", "name": "Ausbau", "frist": null, "status": "offen" }
+        {
+          "id": "A0",
+          "name": "Recherche",
+          "frist": "2027-01-31",
+          "status": "offen"
+        },
+        {
+          "id": "A1",
+          "name": "Konzept und Prototyp",
+          "frist": "2027-03-15",
+          "status": "offen"
+        },
+        {
+          "id": "A2",
+          "name": "Store",
+          "frist": "2027-04-30",
+          "status": "offen"
+        },
+        {
+          "id": "A3",
+          "name": "Erste Nutzer und Einnahmen",
+          "frist": "2027-07-31",
+          "status": "offen"
+        },
+        {
+          "id": "A4",
+          "name": "Ausbau",
+          "frist": null,
+          "status": "offen"
+        }
       ],
       "naechsterSchritt": "Ruht bis Februar 2027, vorher nur Recherche",
       "bewertung": "weiter",

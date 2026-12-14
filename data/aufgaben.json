@@ -29,7 +29,7 @@
       "bereich": "spiele",
       "titel": "Plattform-Recherche: Roblox DevEx, Steam-Gebühr, itch.io, Web-Portale, Godot",
       "agent": "rechercheur",
-      "status": "offen",
+      "status": "erledigt",
       "bis": "2026-12-18"
     },
     {
@@ -37,7 +37,7 @@
       "bereich": "spiele",
       "titel": "2–3 Spielideen mit Plattform-Begründung und Prototyp-Umfang (1–2 Wochen)",
       "agent": "game-designer",
-      "status": "offen",
+      "status": "erledigt",
       "bis": "2026-12-20"
     },
     {
@@ -75,7 +75,7 @@
     {
       "id": 10,
       "bereich": "firma",
-      "titel": "Fakten: Anschriftpflicht je Plattform (Impressum, Händlerstatus) und Anbieter für Geschäftsadresse/Impressum-Service mit Kosten",
+      "titel": "Fakten: Anschriftpflicht je Plattform (Impressum, Händlerstatus) und Anbieter für Geschäftsadresse/Impressum-Service mit Kosten (inkl. itch.io, CrazyGames: wird die Anschrift öffentlich?)",
       "agent": "rechercheur",
       "status": "offen",
       "bis": "2027-01-10"
@@ -127,6 +127,14 @@
       "agent": "harun",
       "status": "offen",
       "bis": "2026-12-27"
+    },
+    {
+      "id": 17,
+      "bereich": "spiele",
+      "titel": "KONZEPT.md mit Prototyp-Umfang für die gewählte Idee",
+      "agent": "game-designer",
+      "status": "offen",
+      "bis": "2026-12-21"
     }
   ]
 }

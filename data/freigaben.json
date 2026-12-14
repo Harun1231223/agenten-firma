@@ -156,6 +156,44 @@
       "antwort": "US-Börse",
       "beantwortetAm": "2026-12-14",
       "erledigtAm": "2026-12-14"
+    },
+    {
+      "id": 10,
+      "datum": "2026-12-14",
+      "typ": "Entscheidung",
+      "bereich": "spiele",
+      "titel": "Spielidee und Plattform für den ersten Prototyp wählen",
+      "beschreibung": "Plattform-Vorschlag (firma/recherche/2026-12-14-spiele-plattformen.md): 2D-Browser-Spiel, kostet 0 €, läuft auf deinem PC; erste Nutzer über itch.io, dann CrazyGames Basic Launch. Steam (100 $) und Roblox zurückgestellt. Drei Ideen in bereiche/spiele/IDEEN-S0.md: A Stapelturm (Physik-Stapeln mit Wind, Empfehlung), B Funkenkette (Kettenreaktions-Puzzle, für S1 zu aufwendig), C Kurz vor Schluss (Arcade, Boden bricht weg, Rückfalloption).",
+      "text": null,
+      "datei": "bereiche/spiele/IDEEN-S0.md",
+      "prioritaet": "hoch",
+      "dringendBis": "2026-12-21",
+      "status": "offen",
+      "optionen": [
+        "A Stapelturm (Browser)",
+        "B Funkenkette (Browser)",
+        "C Kurz vor Schluss (Browser)",
+        "Andere Plattform oder Idee"
+      ]
+    },
+    {
+      "id": 11,
+      "datum": "2026-12-14",
+      "typ": "Entscheidung",
+      "bereich": "spiele",
+      "titel": "Halal-Frage: Portal-Werbung ohne Kategorie-Steuerung?",
+      "beschreibung": "Browser-Portale (CrazyGames, Poki, GameDistribution) zeigen in Spielen eigene Werbung. Vermutlich (nicht geprüft) lässt sich nicht ausschließen, welche Kategorien erscheinen (z. B. Glücksspiel, Dating). Erst vor Einnahmen (S3) nötig. Bis dahin: Veröffentlichung ohne Werbung, Einnahmen nur über Festpreis/Pay-what-you-want auf itch.io.",
+      "text": null,
+      "datei": "firma/recherche/2026-12-14-spiele-plattformen.md",
+      "prioritaet": "niedrig",
+      "dringendBis": "2027-04-30",
+      "status": "offen",
+      "optionen": [
+        "Portal-Werbung okay",
+        "Nur wenn Kategorien sperrbar sind (vorher prüfen lassen)",
+        "Keine Portal-Werbung",
+        "Ich kläre das noch"
+      ]
     }
   ]
 }

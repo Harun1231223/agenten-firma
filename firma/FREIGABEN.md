@@ -8,19 +8,21 @@ Hier landet alles, was nach außen geht, Geld kostet oder eine Entscheidung von 
 
 | Nr. | Datum | Typ | Bereich | Was zu tun ist | Datei | Dringend bis |
 |---|---|---|---|---|---|---|
-| 2 | 2026-12-14 | Entscheidung | trading | Halal-Grundsatzfrage: Ist Daytrading für dich erlaubt? | `bereiche/trading/ROADMAP.md` | 2027-01-10 |
-| 7 | 2026-12-14 | Entscheidung | youtube | Musik in Videos: leise Hintergrundmusik okay? | `firma/STRATEGIE.md` | 2026-12-23 |
-| 3 | 2026-12-14 | Entscheidung | trading | Weitere Branchen im Halal-Filter: Waffen und Rüstung? | `bereiche/trading/halal/STANDARD.md` | 2027-01-10 |
-| 5 | 2026-12-14 | Rechtsfrage | firma | Privatsphäre: Welche Daten von dir werden öffentlich? | – | 2027-01-17 |
-| 9 | 2026-12-14 | Entscheidung | trading | Markt wählen: US-Börse oder Xetra (nach T0-Vergleich) | `bereiche/trading/ROADMAP.md` | 2027-01-10 |
-| 4 | 2026-12-14 | Rechtsfrage | trading | Besteuerung von Trading-Gewinnen in Deutschland | – | 2027-03-14 |
-| 8 | 2026-12-14 | Entscheidung | firma | Dashboard ansehen und Rückmeldung geben | `dashboard/` | 2026-12-21 |
+| 10 | 2026-12-14 | Entscheidung | spiele | Spielidee und Plattform für den ersten Prototyp wählen (Empfehlung: A Stapelturm, Browser) | `bereiche/spiele/IDEEN-S0.md` | 2026-12-21 |
+| 2 | 2026-12-14 | Entscheidung | trading | Halal-Grundsatzfrage: Ist Daytrading für dich erlaubt? (du klärst noch) | `bereiche/trading/ROADMAP.md` | 2027-01-10 |
 | 6 | 2026-12-14 | Rechtsfrage | firma | Gewerbe, Nebentätigkeit und Steuern, sobald Geld fließt | – | 2027-02-28 |
+| 4 | 2026-12-14 | Rechtsfrage | trading | Besteuerung von Trading-Gewinnen in Deutschland | – | 2027-03-14 |
+| 11 | 2026-12-14 | Entscheidung | spiele | Halal-Frage: Portal-Werbung ohne Kategorie-Steuerung? (erst vor S3) | `firma/recherche/2026-12-14-spiele-plattformen.md` | 2027-04-30 |
 
 ## Erledigt
 
 | Nr. | Datum | Ergebnis |
 |---|---|---|
+| 3 | 2026-12-14 | Waffen und Rüstung ausschließen |
+| 5 | 2026-12-14 | Keine Wohnadresse öffentlich, Geschäftsadresse vor erster Veröffentlichung |
+| 7 | 2026-12-14 | Ohne Musik |
+| 8 | 2026-12-14 | Icon für Desktop-Verknüpfung erstellt |
+| 9 | 2026-12-14 | US-Börse |
 | 1 | 2026-12-14 | Beantwortet: Kapital erst vor T3 nach Ergebnissen · Markt nach Erklärung (neu: Nr. 9) · AAOIFI vorläufig · Budget bleibt, mehr nur mit Zahlen · Windows-Laptop (i5, 6 GB RAM) · Konten meist da · Humor per Recherche und Test · erstmal ohne Stimme |
 
 ## Die 8 Startfragen (Freigabe Nr. 1)

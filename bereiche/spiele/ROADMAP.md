@@ -23,3 +23,4 @@ Wichtig aus dem ersten Scouting (2026-12-13): Bei Roblox ist die Auszahlungsschw
 
 ## Log
 - 2026-12-14: Bereich angelegt
+- 2026-12-14: Plattform-Recherche fertig (`firma/recherche/2026-12-14-spiele-plattformen.md`): Vorschlag 2D-Browser-Spiel, erste Nutzer über itch.io, dann CrazyGames Basic Launch; Steam (100 $) und Roblox zurückgestellt. 3 Ideen in `IDEEN-S0.md`, Empfehlung A Stapelturm. Wartet auf Haruns Wahl (Freigabe Nr. 10), dann `KONZEPT.md`.
