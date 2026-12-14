@@ -371,6 +371,12 @@
       "agent": "pruefer",
       "bereich": "spiele",
       "text": "Nachtest v0.5 (5 Runden): bereit mit Hinweisen; Sturm 3 von 5 überstanden, Lost-Zähler korrekt, Stoß 1 streut noch → PRUEFBERICHT-v0.5.md"
+    },
+    {
+      "zeit": "2026-12-14T20:40:00",
+      "agent": "animationsstudio",
+      "bereich": "youtube",
+      "text": "Stimmtest Runde 2: Kip-Stimme final, Parler-TTS Mini auf D: (4,7 GB), je 2 Kokoro- und 2 Parler-Varianten für Nubo, Rakel, Fiep, Moss, Hörtest vergleich2-alle.mp3"
     }
   ]
 }

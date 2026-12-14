@@ -4,14 +4,14 @@ Geschrieben: 2026-12-14 abends. Die rechte Hand liest diese Datei zu Beginn, arb
 
 ## Stand
 - **Spiele:** „Up Together“ (vorher „Gemeinsam hoch“) v0.5 ist vom pruefer „bereit mit Hinweisen“ (`bereiche/spiele/roblox-test/PRUEFBERICHT-v0.5.md`). Alle Texte englisch. Offene Balance: Windstoß 1 streut noch mit der Turmhöhe (Regler im Bericht).
-- **YouTube:** Serienbibel v1 „Stapelstadt“ steht, Gutachten „überarbeiten“. Sprache nach außen: Englisch. Stimmtest in `bereiche/youtube/stimmtest/`: Kip = Kokoro af_heart, Tempo 1.20 (gesetzt). Runde 2 für Nubo, Rakel, Fiep, Moss (Kokoro ohne Effekte + Parler-TTS) lief bei Sitzungsende noch im animationsstudio, Ergebnis siehe `HOERTEST.md` (Abschnitt Runde 2) und `varianten/vergleich2-alle.mp3`. Haruns eigene Aufnahmen fehlen noch (Sprachrekorder, landen in `Dokumente\Audioaufzeichnungen`, Reihenfolge 0 normal, 1 Kip … 5 Moss).
+- **YouTube:** Serienbibel v1 „Stapelstadt“ steht, Gutachten „überarbeiten“. Sprache nach außen: Englisch. Stimmtest in `bereiche/youtube/stimmtest/`: Kip = Kokoro af_heart, Tempo 1.20 (gesetzt). Runde 2 für Nubo, Rakel, Fiep, Moss ist fertig (je 2× Kokoro ohne Effekte, 2× Parler-TTS): `varianten/vergleich2-alle.mp3`, Tabelle in `HOERTEST.md` (Runde 2). Hinweis: Kokoro und Parler bekamen leicht unterschiedliche Textfassungen. Fiep-Windhauch erst nach Haruns Wahl. Haruns eigene Aufnahmen fehlen noch (Sprachrekorder, landen in `Dokumente\Audioaufzeichnungen`, Reihenfolge 0 normal, 1 Kip … 5 Moss).
 - **Trading:** T0-Bericht fertig (`bereiche/trading/t0-recherche.md`). Wartet auf Freigabe 2 (Halal-Grundsatzfrage) und 17 (Benchmark).
-- **Werkzeuge auf D:** ffmpeg (`D:\Programme\ffmpeg`), Python 3.12 + Kokoro (`D:\Programme\python312`, `D:\Programme\kokoro`), ggf. Parler (`D:\Programme\parler`, HF-Cache `D:\hf-cache`).
+- **Werkzeuge auf D:** ffmpeg (`D:\Programme\ffmpeg`), Python 3.12 + Kokoro (`D:\Programme\python312`, `D:\Programme\kokoro`), Parler-TTS (`D:\Programme\parler`, 1,4 GB; Modell in `D:\hf-cache`, 3,3 GB).
 - Alter Ordner `C:\Users\Omran\agenten-firma` ist geleert. Nur der leere Ordner blieb, weil ein Programm ihn offen hielt: löschen, falls noch da.
 
 ## Zuerst
 1. Rojo-Server im Hintergrund starten: `rojo serve` in `bereiche/spiele/roblox-test/spiel`. Prüfen, ob `mcp__Roblox_Studio__*` verbunden ist.
-2. Prüfen, ob Runde 2 der Stimmen fertig ist (Dateien in `varianten/`, `HOERTEST.md`). Falls der Lauf abgebrochen ist: Ursache nennen, nicht raten.
+2. Haruns Hörurteil zu Runde 2 abholen und pro Figur Stimme festlegen.
 
 ## Dann (Haruns Aufgaben, mit ihm durchgehen)
 - **Freigabe 18:** Harun spielt „Up Together“ 10 Minuten (Studio > Baseplate > Plugins > Rojo > Connect > Play), Spaß 1–5. Danach Wind-Feinschliff nach seinem Gefühl (game-entwickler, dann pruefer).

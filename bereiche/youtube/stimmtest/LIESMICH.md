@@ -33,3 +33,17 @@ Nur ffmpeg (`D:\Programme\ffmpeg\bin\ffmpeg.exe`) und Python, nichts zu installi
 `ki_stimmen.py` liest die Sätze aus `SPRECHZETTEL.md`, erzeugt `ki-<figur>-1/2.mp3` (+ .wav) in `varianten/` (Nur eine Figur: `--figur moss`). Stimmen, Tempo, Tonhöhe, Effekte stehen oben im Block `KI_PRESETS`. `vergleich.py` baut `vergleich-<figur>.mp3` und `vergleich-alle.mp3` aus `<figur>-A/B` (stimmen.py) und `ki-<figur>-1/2`; fehlende Teile werden übersprungen. Reihenfolge: siehe `HOERTEST.md`.
 Ablauf mit Haruns Aufnahmen: `stimmen.py` (nur mit Aufnahmen), dann `vergleich.py`.
 Laufzeit: ca. 6 bis 13 s pro Variante auf der CPU. Größe `varianten/` ca. 14 MB.
+
+## Runde 2: Kokoro ohne Verbiegen + Parler-TTS (14.12., Freigabe Harun)
+
+**Befehle** (portables Python):
+
+    D:\Programme\python312\python.exe ...\stimmtest\runde2.py kokoro      (auch ki-kip-final)
+    D:\Programme\python312\python.exe ...\stimmtest\runde2.py parler [--figur moss]   (HF_HOME=D:\hf-cache setzen)
+    D:\Programme\python312\python.exe ...\stimmtest\vergleich2.py
+
+**Parler-Installation:** Das portable Python (Embeddable) hat kein `venv`, deshalb wie bei Kokoro `pip install --target D:\Programme\parler\lib` (setuptools/wheel einmalig ins portable Python). PyTorch 2.15 CPU (Index download.pytorch.org/whl/cpu), transformers 4.46.1, `parler_tts` 0.2.2 direkt von GitHub (huggingface/parler-tts, Commit d108732). Modell `parler-tts/parler-tts-mini-v1` (Apache-2.0) im HF-Cache `D:\hf-cache`. PIP_CACHE_DIR=D:\pip-cache. Nichts auf C:.
+**Größen:** `D:\Programme\parler` 1,4 GB, `D:\hf-cache` 3,3 GB, gesamt neu ca. 4,7 GB (Grenze 6 GB nicht erreicht). `varianten/` jetzt 37 MB.
+**Laufzeit:** Kokoro 10 bis 14 s pro Variante. Parler (CPU, 3 Sätze) 90 bis 300 s pro Variante (Fiep am kürzesten, Nubo am längsten); Modell laden/Erstdownload (3,3 GB) zusätzlich ca. 20 min einmalig.
+**Reproduzierbar:** Seeds und Beschreibungen stehen in `runde2.py` (`PARLER_VAR`) und in `HOERTEST.md`. Der Seed wird vor jedem Satz gesetzt; gleiche CPU/Software ergibt sehr wahrscheinlich dieselbe Stimme (nicht garantiert bitgleich).
+**Nachbearbeitung:** nur Hochpass 70 Hz und -18 LUFS. Der optionale Fiep-Luft-/Windhauch als separates Geräusch darunter ist nicht eingebaut (erst, wenn Harun eine Fiep-Stimme wählt).

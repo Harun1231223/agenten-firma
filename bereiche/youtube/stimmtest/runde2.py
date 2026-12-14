@@ -17,7 +17,9 @@ os.environ.setdefault("HF_HOME", r"D:\hf-cache")
 os.environ.setdefault("TMP", r"D:\Downloads")
 os.environ.setdefault("TEMP", r"D:\Downloads")
 sys.path.insert(0, str(HIER))
-sys.path.append(r"D:\Programme\kokoro\lib")  # numpy/soundfile (Parler-lib kommt davor, falls vorhanden)
+if "parler" in sys.argv[1:2]:
+    sys.path.insert(0, r"D:\Programme\parler\lib")  # eigene numpy/torch/soundfile fuer Parler
+sys.path.append(r"D:\Programme\kokoro\lib")  # sonst numpy/soundfile von Kokoro
 import numpy as np
 import soundfile as sf
 import stimmen
