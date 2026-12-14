@@ -335,6 +335,42 @@
       "agent": "animationsstudio",
       "bereich": "youtube",
       "text": "Kokoro (portables Python 3.12, kokoro-onnx) auf D: installiert (ca. 513 MB); 10 englische KI-Stimmvarianten und Hörtest-Dateien erzeugt (varianten/vergleich-alle.mp3, HOERTEST.md)"
+    },
+    {
+      "zeit": "2026-12-14T19:00:00",
+      "agent": "pruefer",
+      "bereich": "spiele",
+      "text": "Nachtest v0.4 (5 Runden): Sturm 2 von 2 überstanden, Englisch vollständig; Stoß 1 streut zu stark, Zählung Abgefallen enthält Fehlwürfe → Mängelliste (PRUEFBERICHT-v0.4.md)"
+    },
+    {
+      "zeit": "2026-12-14T19:05:00",
+      "agent": "rechte-hand",
+      "bereich": "firma",
+      "text": "Alter Firmenordner auf C: nach Prüfung gelöscht (sauber, Stand 54eca54); Stand nach GitHub gepusht"
+    },
+    {
+      "zeit": "2026-12-14T19:30:00",
+      "agent": "game-entwickler",
+      "bereich": "spiele",
+      "text": "Up Together v0.5: Wind nach Abstand zur Spitze, Tempo-Deckel auf Gesamtgeschwindigkeit, Zähler „Lost“ korrigiert, HUD/Datum englisch; ungetestet, an pruefer"
+    },
+    {
+      "zeit": "2026-12-14T19:35:00",
+      "agent": "harun",
+      "bereich": "youtube",
+      "text": "Hörtest KI-Stimmen: Kip echt gut, die anderen vier zu robotisch, komplett überarbeiten"
+    },
+    {
+      "zeit": "2026-12-14T19:45:00",
+      "agent": "harun",
+      "bereich": "youtube",
+      "text": "Kip-Stimme festgelegt (KI 2 im Tempo von KI 1); Runde 2 für die anderen vier Figuren freigegeben"
+    },
+    {
+      "zeit": "2026-12-14T20:10:00",
+      "agent": "pruefer",
+      "bereich": "spiele",
+      "text": "Nachtest v0.5 (5 Runden): bereit mit Hinweisen; Sturm 3 von 5 überstanden, Lost-Zähler korrekt, Stoß 1 streut noch → PRUEFBERICHT-v0.5.md"
     }
   ]
 }

@@ -22,3 +22,23 @@ Solange deine Aufnahmen fehlen, enthalten die Dateien nur die KI-Teile (3 bzw. 4
 | Moss | bf_emma, 0.65, tiefer + Hall | bm_george, 0.65, tiefer + Hall |
 
 Zum Bewerten: Trifft die Stimme die Figur (Sprechzettel „Spielen“)? Deine Aufnahme, KI oder gemischt? Das Urteil trifft Harun.
+
+---
+
+## Runde 2 (nach Haruns Urteil zu Runde 1)
+
+**Kip ist gesetzt:** `ki-kip-final.mp3` (Kokoro af_heart, Tempo 1.20, kein Effekt). Läuft in `vergleich2-alle.mp3` einmal am Anfang als Referenz.
+Für Nubo, Rakel, Fiep, Moss: kein Verbiegen mehr (kein Tonhöhen-/Formant-Shift, keine Modulationseffekte, kein Hall). Nachbearbeitung nur Hochpass 70 Hz und Lautheit -18 LUFS. Zögern/Pausen kommen aus dem Text („…“, „I— I measured it“).
+Runde-1-Dateien (`ki-*`, `vergleich-*`) bleiben unverändert.
+
+Dateien in `varianten/`: `vergleich2-<figur>.mp3` (nubo, rakel, fiep, moss) und `vergleich2-alle.mp3`. Einzeln: `kokoro-<figur>-1/2.mp3`, `parler-<figur>-1/2.mp3`.
+**Piepse pro Figur:** 1 = kokoro-1, 2 = kokoro-2, 3 = parler-1, 4 = parler-2.
+
+Parler-TTS Mini v1 (Apache-2.0): Stimme per englischer Beschreibung, keine Namen echter Sprecher. Seed fix (derselbe Seed vor jedem Satz); gleiche Beschreibung + Seed ergibt wieder die gleiche Stimme.
+
+| Piepse | Variante | Engine / Stimme / Beschreibung | Seed | Tempo |
+|---|---|---|---|---|
+PLATZHALTER_TABELLE
+
+Hinweis Text: Kokoro bekommt die gezögerten Textfassungen (siehe `KOKORO_TEXT` in `runde2.py`), Parler die Sätze aus dem Sprechzettel (`...` wird zu Komma). Moss/Fiep klingen dadurch inhaltlich leicht anders gesetzt, nicht schlechter oder besser.
+Das Urteil trifft Harun.

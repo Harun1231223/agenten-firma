@@ -26,6 +26,16 @@ local function neu(klasse, eigenschaften, parent)
 	return o
 end
 
+-- "2026-12-14" -> "Dec 14, 2026" (nur Anzeige, der Schluessel bleibt ISO)
+local MONATE = { "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" }
+local function datumEnglisch(tag)
+	local j, m, t = string.match(tostring(tag or ""), "^(%d+)-(%d+)-(%d+)$")
+	if not j then
+		return tostring(tag or "")
+	end
+	return string.format("%s %d, %s", MONATE[tonumber(m)] or m, tonumber(t), j)
+end
+
 local function ton(name)
 	local id = Config.Sounds[name]
 	if id and id ~= "" then
@@ -406,7 +416,7 @@ local function hudAktualisieren()
 			s1 = "Hang in there!"
 		end
 		s2 = string.format(
-			"Height %.0f / Goal %d    Blocks %d/%d    Fallen %d/%d",
+			"Height %.0f / Goal %d    Blocks %d/%d    Lost %d/%d",
 			info:GetAttribute("Hoehe") or 0,
 			info:GetAttribute("Ziel") or 0,
 			info:GetAttribute("Bloecke") or 0,
@@ -455,7 +465,7 @@ local function hudAktualisieren()
 	end
 
 	local form = Config.Formen[info:GetAttribute("NaechsteForm") or ""]
-	ecke.Text = string.format("Daily tower %s\nNext block: %s", info:GetAttribute("Tag") or "", form and form.name or "-")
+	ecke.Text = string.format("Daily tower %s\nNext block: %s", datumEnglisch(info:GetAttribute("Tag")), form and form.name or "-")
 end
 
 local zaehler = 0

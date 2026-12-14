@@ -109,6 +109,7 @@ end
 
 local function messen()
 	local oben = nil
+	local jetztOs = os.clock()
 	for _, b in ipairs(z.bloecke) do
 		local p = b.teil
 		if p.Parent and not b.gefallen then
@@ -116,18 +117,30 @@ local function messen()
 			if pos.Y < K.Fallgrenze then
 				b.gefallen = true
 				if b.imTurm then
-						z.abgefallen += 1 -- nur Bloecke, die vorher im Turm lagen (Fehlwuerfe zaehlen nicht)
-					end
-			elseif os.clock() - b.t0 > 1.5 and p.AssemblyLinearVelocity.Magnitude < 5 and math.abs(pos.X) < 11 and math.abs(pos.Z) < 11 then
+					z.abgefallen += 1 -- nur Bloecke, die vorher im Turm lagen (Fehlwuerfe zaehlen nicht)
+				end
+			elseif jetztOs - b.t0 > 1.5 and p.AssemblyLinearVelocity.Magnitude < 5 and math.abs(pos.X) < 11 and math.abs(pos.Z) < 11 then
 				local cf = p.CFrame
 				local s = p.Size
 				local halb = (math.abs(cf.YVector.Y) * s.Y + math.abs(cf.XVector.Y) * s.X + math.abs(cf.ZVector.Y) * s.Z) / 2
-				b.imTurm = true
-					local top = pos.Y + halb
+				-- v0.5: "Teil des Turms" erst nach R.TurmRuhe s ruhig auf der Plattform (Fehlwuerfe, die nur kurz
+				-- am Rand wippen oder rutschen, zaehlen nie als Turm-Block)
+				if p.AssemblyLinearVelocity.Magnitude < 1.5 and math.abs(pos.X) < R.TurmRand and math.abs(pos.Z) < R.TurmRand then
+					b.ruhe = (b.ruhe or 0) + (jetztOs - (b.letzteMessung or jetztOs))
+					if b.ruhe >= R.TurmRuhe then
+						b.imTurm = true
+					end
+				else
+					b.ruhe = 0
+				end
+				local top = pos.Y + halb
 				if not oben or top > oben then
 					oben = top
 				end
+			else
+				b.ruhe = 0
 			end
+			b.letzteMessung = jetztOs
 		end
 	end
 	z.hoehe = oben and math.max(0, oben - K.PlattformOben) or 0
@@ -137,20 +150,22 @@ local function messen()
 	setInfo({ Hoehe = z.hoehe, Spitze = z.spitze, Abgefallen = z.abgefallen })
 end
 
--- v0.4 Wind-Modell: Kraft waechst mit der relativen Hoehe im Turm (unten fast nichts, oben voll),
--- kommt in kurzen Boeen mit Pausen und ist durch eine Maximalgeschwindigkeit begrenzt.
--- w = Config.Wind (Werte und Begruendung dort).
-local function windAnwenden(winkel, beschleunigung, dt, tempoMax)
+-- v0.5 Wind-Modell: Kraft haengt vom ABSTAND zur Turmspitze ab (nicht von der relativen Hoehe), damit ein
+-- hoher Turm nicht mehr Bloecke "oben" hat als ein niedriger. Nur die obersten Studs (Config.Wind.Band) bekommen
+-- volle Kraft, der Rest nur UntenFaktor. Boeen mit Pausen, Tempo-Deckel auf die waagerechte Gesamtgeschwindigkeit.
+local function windAnwenden(winkel, beschleunigung, dt, tempoMax, band)
 	local w = Config.Wind
 	local dir = Vector3.new(math.cos(winkel), 0, math.sin(winkel))
-	local bezug = math.max(z.hoehe, w.MinBezugHoehe) -- Hoehe des Turms jetzt (mind. MinBezugHoehe)
+	local spitzeY = K.PlattformOben + z.hoehe
 	for _, b in ipairs(z.bloecke) do
 		local p = b.teil
 		if p.Parent and not b.gefallen then
-			local rel = math.clamp((p.Position.Y - K.PlattformOben) / bezug, 0, 1)
-			local faktor = w.UntenFaktor + (1 - w.UntenFaktor) * rel ^ w.HoehenExponent
-			-- Tempo-Deckel: schneller als tempoMax in Windrichtung wird nicht weiter beschleunigt
-			if p.AssemblyLinearVelocity:Dot(dir) < tempoMax then
+			local d = spitzeY - p.Position.Y -- Studs unter der Spitze
+			local nah = math.clamp(1 - d / band, 0, 1)
+			local faktor = w.UntenFaktor + (1 - w.UntenFaktor) * nah ^ w.HoehenExponent
+			-- Tempo-Deckel: ist der Block waagerecht schon schneller als tempoMax, wird nicht weiter beschleunigt
+			local v = p.AssemblyLinearVelocity
+			if Vector3.new(v.X, 0, v.Z).Magnitude < tempoMax then
 				p:ApplyImpulse(dir * p.AssemblyMass * beschleunigung * faktor * dt)
 			end
 		end
@@ -244,7 +259,7 @@ local function spieleRunde()
 				local huellkurve = 0.5 + 0.5 * math.sin(math.pi * ist / R.WindDauer)
 				local ph = (ist % w.PulsPeriode) / w.PulsPeriode
 				local puls = ph < w.PulsAnteil and math.sin(math.pi * ph / w.PulsAnteil) or 0
-				windAnwenden(gust.winkel, R.WindStaerke[windNr] * gust.faktor * huellkurve * puls, dt, w.TempoMax[windNr])
+				windAnwenden(gust.winkel, R.WindStaerke[windNr] * gust.faktor * huellkurve * puls, dt, w.TempoMax[windNr], w.Band[windNr])
 			elseif ist >= R.WindDauer then
 				Welt.windpfeil(refs, 0, false)
 				windNr += 1

@@ -1,32 +1,24 @@
 # Übergabe an die nächste Sitzung
 
-Geschrieben: 2026-12-14, vor dem Neustart von Claude Code (Wechsel von C: nach D:, Studio-MCP aktivieren).
-Die rechte Hand liest diese Datei zu Beginn der nächsten Sitzung, arbeitet sie ab und verschiebt sie danach nach `archiv/` (nicht löschen).
+Geschrieben: 2026-12-14 abends. Die rechte Hand liest diese Datei zu Beginn, arbeitet sie in Etappen ab (nach jeder Etappe kurz berichten, auf Haruns OK warten) und verschiebt sie danach nach `archiv/firma/`.
 
 ## Stand
-- Harun hat die Freigaben 11, 12, 14 und 15 beantwortet. Das ist eingetragen in `firma/ENTSCHEIDUNGEN.md`, in den Roadmaps und in `data/bereiche.json`. Noch nicht committet.
-- Freigabe 2 (Halal-Grundsatzfrage Daytrading): Harun klärt das noch. T0 läuft, T1 wartet darauf.
-- Roblox Studio läuft, „Enable Studio as MCP server“ ist eingeschaltet. In der alten Sitzung war der Server „Roblox_Studio“ nicht verbunden, weil sie vor dem Einschalten gestartet war.
+- **Spiele:** „Up Together“ (vorher „Gemeinsam hoch“) v0.5 ist vom pruefer „bereit mit Hinweisen“ (`bereiche/spiele/roblox-test/PRUEFBERICHT-v0.5.md`). Alle Texte englisch. Offene Balance: Windstoß 1 streut noch mit der Turmhöhe (Regler im Bericht).
+- **YouTube:** Serienbibel v1 „Stapelstadt“ steht, Gutachten „überarbeiten“. Sprache nach außen: Englisch. Stimmtest in `bereiche/youtube/stimmtest/`: Kip = Kokoro af_heart, Tempo 1.20 (gesetzt). Runde 2 für Nubo, Rakel, Fiep, Moss (Kokoro ohne Effekte + Parler-TTS) lief bei Sitzungsende noch im animationsstudio, Ergebnis siehe `HOERTEST.md` (Abschnitt Runde 2) und `varianten/vergleich2-alle.mp3`. Haruns eigene Aufnahmen fehlen noch (Sprachrekorder, landen in `Dokumente\Audioaufzeichnungen`, Reihenfolge 0 normal, 1 Kip … 5 Moss).
+- **Trading:** T0-Bericht fertig (`bereiche/trading/t0-recherche.md`). Wartet auf Freigabe 2 (Halal-Grundsatzfrage) und 17 (Benchmark).
+- **Werkzeuge auf D:** ffmpeg (`D:\Programme\ffmpeg`), Python 3.12 + Kokoro (`D:\Programme\python312`, `D:\Programme\kokoro`), ggf. Parler (`D:\Programme\parler`, HF-Cache `D:\hf-cache`).
+- Alter Ordner `C:\Users\Omran\agenten-firma` ist geleert. Nur der leere Ordner blieb, weil ein Programm ihn offen hielt: löschen, falls noch da.
 
-## Zuerst prüfen
-1. Arbeitsordner ist `D:\Firma\agenten-firma` (nicht C:).
-2. Sind die Werkzeuge `mcp__Roblox_Studio__*` verbunden? Falls nicht: Harun bitten, Studio offen zu lassen und Claude Code noch einmal neu zu starten. Den Fehler nennen, nicht raten.
-3. Die Änderungen der Vor-Sitzung committen (Freigaben-Antworten, Übergabe-Datei, Startknopf).
+## Zuerst
+1. Rojo-Server im Hintergrund starten: `rojo serve` in `bereiche/spiele/roblox-test/spiel`. Prüfen, ob `mcp__Roblox_Studio__*` verbunden ist.
+2. Prüfen, ob Runde 2 der Stimmen fertig ist (Dateien in `varianten/`, `HOERTEST.md`). Falls der Lauf abgebrochen ist: Ursache nennen, nicht raten.
 
-## Dann diese Etappe (alle drei parallel, danach kurz berichten und auf Haruns OK warten)
-1. **Spiele: Prototyp-Test durch den `pruefer`**
-   - Rojo-Server im Hintergrund starten: in `bereiche/spiele/roblox-test/spiel` `rojo serve` ausführen (falls nicht gefunden: `~/.rokit/bin/rojo serve`).
-   - Harun bitten: in Studio nur das Testspiel (Baseplate) offen haben und Plugins > Rojo > Connect klicken.
-   - `pruefer` testet nach `bereiche/spiele/roblox-test/STARTEN.md` (Abschnitt 5) über den Studio-MCP: Start ohne Fehler im Ausgabe-Fenster, Kran, Blöcke, Wind, Rundenende, Leistung. Urteil „bereit“ oder Mängelliste.
-   - Bei Mängeln: `game-entwickler` behebt, `pruefer` prüft erneut. Erst bei „bereit“ spielt Harun 10 Minuten und bewertet den Spaß (1–5).
-2. **YouTube: Serienbibel durch den `youtube-autor`** (Frist Y0: 2026-12-23)
-   - Haruns Vorgaben (Nr. 15): Zielgruppe Jugendliche/Allgemein ab ca. 13, kein Kinder-Content. Roter Faden zwischen den Folgen, aber nicht immer dasselbe. Humor, der ankommt, und Spannung, sodass sich Folgen auf TikTok in mehrere Parts teilen lassen und indirekt für den Kanal werben.
-   - Grundlage: `firma/recherche/2026-12-14-youtube-humor-formate.md`, Ziel: `universum/BIBEL.md` nach den Y0-Kriterien in `bereiche/youtube/ROADMAP.md`.
-   - Danach Gutachten durch den `skript-doktor` (nicht der Autor selbst).
-3. **Trading: T0-Bericht durch den `rechercheur`**
-   - Ziel: `bereiche/trading/t0-recherche.md` nach den T0-Kriterien in `bereiche/trading/ROADMAP.md` (Markt US-Börse, Handelszeiten MEZ, ≥ 2 Broker mit API für Wohnsitz DE inkl. Gebühren, Cash-Konto ohne Margin, PDT/T+1/Free-Riding, Datenquellen mit Kosten, Vergleich Zoya/Musaffa/eigene Berechnung nach AAOIFI, Steuerfragen nur als Rechtsfragen).
-   - Auftrag so formulieren: „bester Weg zu Gewinn, mit Belegen“ (Arbeitsregel 2). Waffen/Rüstung ausgeschlossen.
-   - Zusammenfassung in `data/recherchen.json` (Dashboard „Recherchen“).
+## Dann (Haruns Aufgaben, mit ihm durchgehen)
+- **Freigabe 18:** Harun spielt „Up Together“ 10 Minuten (Studio > Baseplate > Plugins > Rojo > Connect > Play), Spaß 1–5. Danach Wind-Feinschliff nach seinem Gefühl (game-entwickler, dann pruefer).
+- **Hörtest Runde 2** (`vergleich2-alle.mp3`) und ggf. eigene Aufnahmen; danach pro Figur Stimme festlegen.
+- **Freigabe 16** (Bibel: Text im Bild, Signaturtöne, Kip ins Roblox-Spiel), **17** (Benchmark), **2** (Halal Daytrading).
 
-## Aufräumen (nur mit Haruns ausdrücklichem OK)
-- Ordner `C:\Users\Omran\agenten-firma` ist wieder vollständig da (gleicher Git-Stand wie D:). Harun hatte das Löschen früher schon freigegeben, trotzdem vorher noch einmal fragen.
+## Danach (nur mit Haruns OK)
+- YouTube: Bibel überarbeiten (youtube-autor) nach Gutachten + englische Dialoge + Stimmentscheidung; Namen Fiep/Moss auf Marken prüfen (rechercheur); dann skript-doktor.
+- Spiele: Wenn Spaß ≥ 3, S2 vorbereiten (Store-Text englisch durch game-designer, TikTok-Clips durch tiktok-team). Veröffentlichen nur Harun.
+- Trading: risiko-manager schreibt Kriterien T0–T4, sobald Nr. 2 und 17 beantwortet sind.

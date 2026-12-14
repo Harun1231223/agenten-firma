@@ -55,3 +55,27 @@ Code-Bezeichner, Kommentare, Konsolen-Logs bleiben deutsch. Analytics-Events/Fun
 | Denkmal | Bester Turm von gestern / Höhe / Noch kein Turm von gestern. Baut heute den ersten! | Best tower of yesterday / Height / No tower from yesterday yet. Build the first one today! |
 | Zielschild | ZIEL | GOAL |
 | Emotes | Wow! / Oops! | unverändert (schon englisch) |
+
+# v0.5 – Stoß 1 stabilisiert, "Lost"-Zähler korrigiert (nach PRUEFBERICHT-v0.4)
+
+Nicht im Spiel getestet (kein Playtest durch den Entwickler).
+
+## Ursachen
+- **Tempo-Deckel:** Er galt pro Block nur für den eigenen Wind-Impuls (Dot mit Windrichtung). Blöcke über 10 entstanden durch Stöße, Kippen und Ketteneffekte (ein rutschender oberer Block schiebt andere), nicht durch den Wind selbst. Jetzt zählt die waagerechte Gesamtgeschwindigkeit, und der Deckel ist niedriger.
+- **Streuung:** Höhengewichtung relativ zur Turmhöhe (rel^1.5). Bei hohem Turm liegt ein ganzer Block-Stapel über der Rutschschwelle, bei niedrigem (Höhe 7,8, MinBezug 6) fast keiner, bei Spitze 125 und Puls/Hüllkurve oft unter der Haftgrenze 95–100. Daher: niedrig wirkungslos, hoch Einsturz.
+- **Zähler (M1):** `imTurm` wurde schon nach einer einzigen Messung mit Tempo < 5 gesetzt. Fehlwürfe, die kurz am Plattformrand wippten (auch Blöcke im Landeanflug mit langsamer Phase, Grenze ±11 statt Plattform ±9), galten als "Turm" und zählten beim Abrutschen. Das passierte schon vor dem Wind (R5: 7 von 8).
+
+## Änderungen
+1. **Wind absolut statt relativ** (`Runde.windAnwenden`): Faktor = 0.1 + 0.9 * (1 − Abstand zur Spitze / Band). Nur die obersten Band-Studs spüren Wind, unabhängig von der Turmhöhe. Neu `Config.Wind.Band = {7, 10}`; `MinBezugHoehe` entfällt, `HoehenExponent` 1.
+2. **Werte:** WindStaerke {145, 160} (v0.4: 125/150), TempoMax {7, 14} (v0.4: 10/16, jetzt auf waagerechte Gesamtgeschwindigkeit).
+3. **Zähler:** Ein Block zählt als Turm erst, wenn er ≥ `Runde.TurmRuhe` = 2 s mit Tempo < 1,5 innerhalb `Runde.TurmRand` = 9,5 (Plattform ±9) ruht. Nur dann zählt sein Sturz in "Lost". Die Höhenmessung ist unverändert.
+4. **HUD:** "Fallen" → "Lost 0/8". Datum in der Ecke englisch ("Dec 14, 2026", nur Anzeige; der Schlüssel bleibt ISO für Denkmal/DataStore).
+
+## Rechnung (nicht gemessen)
+Stoß 1: Spitzenblock Faktor ca. 0.8–0.9, zweiter Block (ca. 3 Studs tiefer) ca. 0.55 → bei 145 × Gust 0.85–1.15 × Hüllkurve × Puls nur in den Böenspitzen über der Haftgrenze 95–100: oberster Block rutscht, der zweite selten. Wird der oberste gelöst, ist der nächste die neue Spitze und kommt in den folgenden Böen dran. Erwartung: 0–3 Blöcke, Dauer über mehrere Böen, Tempo ≤ ca. 8. Sturm: Band 10, 160: oberste 2–3 Blöcke je Böe, mehrere Böen → Verluste wahrscheinlich, Einsturz (8) nur bei schmalem Turm.
+
+## Messpunkte für den pruefer (je ≥ 4 Runden)
+- Stoß 1 bei Höhe ca. 8, ca. 12 und über 17: Lost 0–3, sichtbares Rutschen, max. waagerechtes Blocktempo ≤ ca. 8, kein Einsturz im Stoß 1.
+- "Lost" vor dem ersten Wind bleibt 0 (auch mit Fehlwürfen/Bots).
+- Sturm: Anteil überstanden (v0.4: 2 von 2), Verluste über mehrere Böen.
+- Regler: Stoß 1 zu schwach → WindStaerke[1] 155 oder Band[1] 9; zu stark → Band[1] 5 oder TempoMax[1] 6. Sturm zu mild → WindStaerke[2] 175; zu hart → 145 oder Band[2] 8. Zähler zu streng → TurmRuhe 1,5.

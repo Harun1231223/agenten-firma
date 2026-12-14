@@ -32,7 +32,8 @@ PAUSE = {"kip": 0.5, "nubo": 0.8, "rakel": 1.0, "fiep": 0.4, "moss": 1.6}
 KI_PRESETS = {
     "kip": [
         dict(voice="af_bella", speed=1.20, lang="en-us", pitch=0, eq=[], fx=[]),
-        dict(voice="af_heart", speed=1.25, lang="en-us", pitch=0, eq=["equalizer=f=3500:t=q:w=1:g=2"], fx=[]),
+        # GESETZT (Haruns Urteil Runde 1): af_heart, Tempo 1.20 wie KI 1. Feste Kip-Stimme -> ki-kip-final.mp3
+        dict(voice="af_heart", speed=1.20, lang="en-us", pitch=0, eq=["equalizer=f=3500:t=q:w=1:g=2"], fx=[]),
     ],
     "nubo": [
         dict(voice="am_puck", speed=0.95, lang="en-us", pitch=0, eq=[], fx=[]),

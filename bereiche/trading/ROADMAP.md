@@ -36,3 +36,4 @@ Offen (Frage an Harun): eigener PC zu den Handelszeiten oder Server (nur nach Ko
 - 2026-12-14: Harun: Markt US-Börse, Waffen/Rüstung ausgeschlossen, Daytrading-Grundsatzfrage klärt er noch (T0 läuft weiter, T1 wartet darauf)
 - 2026-12-14: Bereich angelegt
 - 2026-12-14: Harun: AAOIFI vorläufig, Startkapital erst vor T3 nach Ergebnissen, Markt-Entscheidung nach Erklärung und T0-Vergleich
+- 2026-12-14: T0-Bericht (`t0-recherche.md`, Belegstärke teilweise): Interactive Brokers (Irland) mit Cash-Konto und Python-API empfohlen, Mindestgebühr 1 $/Order (bei 2.000 $ und 1 Round-Trip/Tag ca. 25 % Kosten pro Jahr, eigene Rechnung). PDT seit 04.06.2026 ersetzt, im Cash-Konto bremst T+1. Halal-Screening: eigene AAOIFI-Berechnung + Zoya (39 $/Monat) als Zweitmeinung. Studienlage spricht gegen Privat-Daytrader. Offen: Benchmark-Frage (Freigabe 17), Halal-Grundsatzfrage (Nr. 2), Rechtsfragen Steuern. Konten/Abos erst vor T1.

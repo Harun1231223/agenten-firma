@@ -40,9 +40,9 @@
           "status": "offen"
         }
       ],
-      "naechsterSchritt": "T0-Recherche: Broker mit API für Wohnsitz DE, Halal-Standard, Datenquellen, Gebühren",
+      "naechsterSchritt": "T0 fast fertig: Harun beantwortet Benchmark-Frage (Nr. 17) und Halal-Grundsatzfrage (Nr. 2); danach Kriterien T0–T4 durch den risiko-manager",
       "bewertung": "weiter",
-      "notiz": "Vor T1 muss Harun die Halal-Grundsatzfrage zum Daytrading beantworten."
+      "notiz": "T0-Bericht liegt vor (IBKR empfohlen, Belegstärke teilweise). Konten und Datenabos erst vor T1."
     },
     {
       "id": "spiele",
@@ -83,9 +83,9 @@
           "status": "offen"
         }
       ],
-      "naechsterSchritt": "Studio-MCP bereit (Nr. 14). Claude Code aus D: neu starten, pruefer testet den Prototyp in Studio, danach spielt Harun 10 Minuten",
+      "naechsterSchritt": "Harun spielt „Up Together“ v0.5 10 Minuten in Studio und bewertet den Spaß 1–5 (Freigabe 18); danach Wind-Feinschliff nach seinem Gefühl",
       "bewertung": "weiter",
-      "notiz": "Prototyp v0.1 in bereiche/spiele/roblox-test/spiel/, Kaufoptionen im Konzept beantwortet. Noch nie in Studio gelaufen."
+      "notiz": "v0.5 vom pruefer „bereit mit Hinweisen“ (5 Prüfrunden). Alle Texte englisch. Offene Balance: Stoß 1 streut noch mit der Turmhöhe."
     },
     {
       "id": "youtube",
@@ -126,9 +126,9 @@
           "status": "offen"
         }
       ],
-      "naechsterSchritt": "Serienbibel (youtube-autor): Zielgruppe ab ca. 13, roter Faden, Humor und Spannung, TikTok-Parts als Werbung",
+      "naechsterSchritt": "Hörtest Runde 2 (Kokoro ohne Effekte + Parler-TTS) und Haruns eigene Aufnahmen; danach Bibel überarbeiten mit englischen Dialogen (Freigabe 16)",
       "bewertung": "weiter",
-      "notiz": "Humor-Recherche fertig. Laut YouTube-Blog verdoppeln sich die YPP-Schwellen für neue Kanäle ab 01.02.2027."
+      "notiz": "Bibel v1 „Stapelstadt“ steht (Gutachten: überarbeiten). Sprache Englisch. Kip-Stimme gesetzt (Kokoro af_heart, Tempo 1.20)."
     },
     {
       "id": "tiktok",

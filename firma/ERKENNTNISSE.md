@@ -10,6 +10,9 @@ Was hat funktioniert, was nicht, und warum? Die rechte Hand liest das vor jeder 
 
 - 2026-12-14: Roblox bietet einen offiziellen Studio-MCP-Server (Playtest starten, Konsole lesen, Screenshots, Eingaben simulieren). Damit können Agenten Roblox-Spiele selbst testen; Spaß bleibt Haruns Urteil.
 - 2026-12-14: Subagenten ohne Bash (z. B. rechercheur) können `npm run check-data` nicht ausführen: Die rechte Hand prüft danach selbst.
+- 2026-12-14: Physik-Balance in Roblox lässt sich nicht per Zahlendrehen allein einstellen, wenn das Modell eine harte Schwelle hat (gleiche Kraft auf alle Blöcke + Haftreibung = alles oder nichts). Erst das Modell prüfen, dann die Werte. Jede Prüfrunde des pruefer kostet ca. 80k Tokens.
+- 2026-12-14: Kokoro-TTS klingt bei energischen Figuren gut, wird aber durch starkes Nachbearbeiten (Zeitdehnung, Tonhöhe, Modulation) robotisch. Charakter über Stimmwahl und Text erzeugen, nicht über Effekte.
+- 2026-12-14: Agenten-Berichte nicht blind übernehmen: einmal wurden Platzhalter-Dateien gemeldet, die nicht existierten, und ein JSON-Eintrag war ungültig. Nach jedem Agenten selbst nachsehen und check-data laufen lassen.
 
 ## Offene Fragen
 - 2026-12-14: Konditionen von Poki, GameDistribution und Steam-Anteil sind nicht auf Primärquellen belegt; Zahlen daraus nur als Vermutung nutzen.

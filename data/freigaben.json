@@ -319,6 +319,26 @@
         "In der EU kaufbaren Halal-ETF suchen",
         "Ich kläre das noch"
       ]
+    },
+    {
+      "id": 18,
+      "datum": "2026-12-14",
+      "typ": "Entscheidung",
+      "bereich": "spiele",
+      "titel": "„Up Together“ v0.5: 10 Minuten spielen und Spaß bewerten (1–5)",
+      "beschreibung": "Der pruefer hat v0.5 nach 5 Prüfrunden „bereit mit Hinweisen“ gegeben (PRUEFBERICHT-v0.5.md): läuft fehlerfrei, Sturm in 3 von 5 Runden überstanden, alle Texte englisch. Bekannt: der erste Windstoß kostet bei hohen Türmen bis 4 Blöcke und wirkt bei niedrigen kaum. So geht es: Claude Code starten (Rojo-Server startet die rechte Hand), Studio mit Baseplate öffnen, Plugins > Rojo > Connect, dann oben auf „Play“. 10 Minuten spielen. Bewerte: Spaß 1–5, war der Wind fair, war das Ziel (Höhe 20) erreichbar, was hat genervt?",
+      "text": null,
+      "datei": "bereiche/spiele/roblox-test/STARTEN.md",
+      "prioritaet": "hoch",
+      "dringendBis": "2026-12-18",
+      "status": "offen",
+      "optionen": [
+        "1 – kein Spaß",
+        "2",
+        "3",
+        "4",
+        "5 – macht richtig Spaß"
+      ]
     }
   ]
 }
