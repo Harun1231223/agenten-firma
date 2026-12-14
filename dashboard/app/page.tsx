@@ -21,6 +21,7 @@ export default async function Uebersicht() {
   const jetzt = wochen.at(-1);
   const vorher = wochen.at(-2);
   const offen = (f.data?.freigaben ?? []).filter((x) => x.status === "offen");
+  const beantwortet = (f.data?.freigaben ?? []).filter((x) => x.status === "beantwortet").length;
   const dringend = [...offen].sort((a, c) => (a.dringendBis ?? "9999").localeCompare(c.dringendBis ?? "9999")).slice(0, 3);
 
   return (
@@ -181,6 +182,11 @@ export default async function Uebersicht() {
                 </li>
               ))}
               {!dringend.length && <li className="text-sm text-muted">Nichts offen.</li>}
+              {beantwortet > 0 && (
+                <li className="text-xs text-violet-300">
+                  {beantwortet} beantwortet, wartet auf Übernahme durch die rechte Hand
+                </li>
+              )}
             </ul>
           </Karte>
         </div>

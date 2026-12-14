@@ -24,7 +24,13 @@
       "datei": "bereiche/trading/ROADMAP.md",
       "prioritaet": "hoch",
       "dringendBis": "2027-01-10",
-      "status": "offen"
+      "status": "offen",
+      "optionen": [
+        "Daytrading erlaubt",
+        "Nur Swing-Trading (Haltedauer ≥ 1 Tag)",
+        "Bereich Trading beenden",
+        "Ich kläre das noch"
+      ]
     },
     {
       "id": 3,
@@ -37,7 +43,12 @@
       "datei": "bereiche/trading/halal/STANDARD.md",
       "prioritaet": "mittel",
       "dringendBis": "2027-01-10",
-      "status": "offen"
+      "status": "offen",
+      "optionen": [
+        "Ausschließen",
+        "Erlauben",
+        "Ich kläre das noch"
+      ]
     },
     {
       "id": 4,
@@ -89,7 +100,11 @@
       "datei": "firma/STRATEGIE.md",
       "prioritaet": "mittel",
       "dringendBis": "2026-12-23",
-      "status": "offen"
+      "status": "offen",
+      "optionen": [
+        "Ja, leise Hintergrundmusik ist okay",
+        "Nein, ohne Musik"
+      ]
     },
     {
       "id": 8,
@@ -115,7 +130,12 @@
       "datei": "bereiche/trading/ROADMAP.md",
       "prioritaet": "mittel",
       "dringendBis": "2027-01-10",
-      "status": "offen"
+      "status": "offen",
+      "optionen": [
+        "US-Börse",
+        "Xetra",
+        "Erst nach dem T0-Vergleich"
+      ]
     }
   ]
 }

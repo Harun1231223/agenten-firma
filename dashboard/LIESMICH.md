@@ -6,7 +6,8 @@
 ## Wie es funktioniert
 - Next.js (App Router), Tailwind, Recharts, react-markdown. Die Seiten lesen bei jedem Neuladen `data/*.json`, `firma/briefings/*.md` und `universum/BIBEL.md`.
 - Schemata: `lib/schemas.ts`. Prüfen: `npm run check-data` (im Hauptordner).
-- Einziger Schreibweg: Freigaben als erledigt, abgelehnt oder offen markieren (`app/api/freigaben/route.ts`). Das wird auch in `data/aktivitaet.json` vermerkt. Mit `DASHBOARD_READONLY=1` ist das gesperrt.
+- Einziger Schreibweg: Freigaben setzen (erledigt, abgelehnt, offen) und beantworten (`app/api/freigaben/route.ts`). Das wird auch in `data/aktivitaet.json` vermerkt. Mit `DASHBOARD_READONLY=1` ist das gesperrt.
+- Freigaben beantworten: Auf der Seite Freigaben eine Option antippen und/oder Text eingeben, dann "Antwort senden". Die Freigabe wechselt auf "beantwortet" (Antwort in `data/freigaben.json`: `antwort`, `beantwortetAm`). Die rechte Hand übernimmt sie in die Dateien und setzt auf "erledigt". Vorgegebene Knöpfe kommen aus dem Feld `optionen`. Bis zur Übernahme lässt sich die Antwort ändern.
 - Keine API-Schlüssel und keine Kontodaten: Das Dashboard liest nur `data/`, Markdown aus `firma/briefings/` und `universum/BIBEL.md`.
 
 ## Später: Version fürs Handy (PWA auf Vercel), nur nach Haruns Freigabe

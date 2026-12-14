@@ -41,6 +41,18 @@
       "agent": "rechte-hand",
       "bereich": "firma",
       "text": "Startplan für 2 Wochen geschrieben, Kontingent KW 52 eingetragen"
+    },
+    {
+      "zeit": "2026-12-14T20:30:00",
+      "agent": "dashboard-entwickler",
+      "bereich": "firma",
+      "text": "Freigaben im Dashboard beantworten: Antwort-Knöpfe, Textfeld, Status beantwortet; Check und Build fehlerfrei"
+    },
+    {
+      "zeit": "2026-12-14T20:45:00",
+      "agent": "pruefer",
+      "bereich": "firma",
+      "text": "Freigaben-Antworten geprüft (API, Validierung, Origin, Ändern, Seiten) und freigegeben; Testdaten zurückgesetzt"
     }
   ]
 }

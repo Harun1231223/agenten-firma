@@ -19,7 +19,67 @@ const TYP_FARBE: Record<string, string> = {
   "Konto anlegen": "#60a5fa",
 };
 
-type Filter = "offen" | "erledigt" | "abgelehnt";
+type Filter = "offen" | "beantwortet" | "erledigt" | "abgelehnt";
+
+function AntwortFormular({
+  f,
+  laeuft,
+  senden,
+  startText = "",
+}: {
+  f: Freigabe;
+  laeuft: boolean;
+  senden: (antwort: string) => void;
+  startText?: string;
+}) {
+  const [option, setOption] = useState<string | null>(null);
+  const [text, setText] = useState(startText);
+  const antwort = [option, text.trim()].filter(Boolean).join(" – ");
+  const zuLang = antwort.length > 2000;
+
+  return (
+    <div className="mt-3 space-y-3 rounded-xl border border-violet-500/30 bg-violet-500/5 p-3">
+      <p className="text-[11px] uppercase tracking-wider text-violet-300">Deine Antwort</p>
+      {f.optionen && f.optionen.length > 0 && (
+        <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+          {f.optionen.map((o) => (
+            <button
+              key={o}
+              type="button"
+              aria-pressed={option === o}
+              disabled={laeuft}
+              onClick={() => setOption(option === o ? null : o)}
+              className={`min-h-11 rounded-xl border px-4 py-2 text-left text-sm transition ${
+                option === o
+                  ? "border-violet-400 bg-violet-500/25 text-violet-100"
+                  : "border-line bg-bg/60 text-zinc-300 hover:bg-zinc-800"
+              }`}
+            >
+              {option === o ? "✓ " : ""}
+              {o}
+            </button>
+          ))}
+        </div>
+      )}
+      <textarea
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        rows={3}
+        maxLength={2000}
+        placeholder={f.optionen?.length ? "Ergänzung (optional)" : "Deine Antwort"}
+        className="w-full rounded-xl border border-line bg-bg px-3 py-2 text-base text-zinc-100 placeholder:text-zinc-600 focus:border-violet-400 focus:outline-none"
+      />
+      <button
+        type="button"
+        disabled={laeuft || !antwort || zuLang}
+        onClick={() => senden(antwort)}
+        className="min-h-11 w-full rounded-xl bg-violet-500/25 px-4 py-2 text-sm font-medium text-violet-100 ring-1 ring-violet-400/40 hover:bg-violet-500/35 disabled:opacity-40 sm:w-auto"
+      >
+        Antwort senden
+      </button>
+    </div>
+  );
+}
 
 export function FreigabenListe({ freigaben, nurLesen }: { freigaben: Freigabe[]; nurLesen: boolean }) {
   const [filter, setFilter] = useState<Filter>("offen");
@@ -42,14 +102,21 @@ export function FreigabenListe({ freigaben, nurLesen }: { freigaben: Freigabe[];
 
   const anzahl = (s: Filter) => freigaben.filter((f) => f.status === s).length;
 
-  function setze(id: number, status: Filter) {
+  const [aendern, setAendern] = useState<number | null>(null);
+
+  function setze(id: number, status: "offen" | "erledigt" | "abgelehnt") {
+    sende({ id, status });
+  }
+
+  function sende(body: { id: number; status?: string; antwort?: string }) {
     setFehler(null);
     starte(async () => {
       const r = await fetch("/api/freigaben", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id, status }),
+        body: JSON.stringify(body),
       });
+      if (r.ok) setAendern(null);
       if (!r.ok) setFehler((await r.json().catch(() => null))?.fehler ?? "Speichern fehlgeschlagen");
       router.refresh();
     });
@@ -58,12 +125,12 @@ export function FreigabenListe({ freigaben, nurLesen }: { freigaben: Freigabe[];
   return (
     <div className="space-y-4">
       <div className="flex gap-1 rounded-xl border border-line bg-panel p-1 text-sm">
-        {(["offen", "erledigt", "abgelehnt"] as Filter[]).map((f) => (
+        {(["offen", "beantwortet", "erledigt", "abgelehnt"] as Filter[]).map((f) => (
           <button
             key={f}
             type="button"
             onClick={() => setFilter(f)}
-            className={`flex-1 rounded-lg px-3 py-1.5 capitalize transition ${filter === f ? "bg-zinc-800 text-zinc-50" : "text-zinc-400 hover:text-zinc-200"}`}
+            className={`flex-1 rounded-lg px-1.5 py-2 text-xs capitalize transition sm:px-3 sm:text-sm ${filter === f ? "bg-zinc-800 text-zinc-50" : "text-zinc-400 hover:text-zinc-200"}`}
           >
             {f} <span className="text-xs text-muted">{anzahl(f)}</span>
           </button>
@@ -102,6 +169,26 @@ export function FreigabenListe({ freigaben, nurLesen }: { freigaben: Freigabe[];
               </div>
             )}
 
+            {f.antwort && f.status !== "offen" && (
+              <div className="mt-3 rounded-xl border border-violet-500/30 bg-violet-500/5 p-3">
+                <div className="mb-1 flex flex-wrap items-center gap-2">
+                  <span className="text-[11px] uppercase tracking-wider text-violet-300">Deine Antwort</span>
+                  {f.status === "beantwortet" && (
+                    <Badge farbe="#a78bfa">
+                      <Clock className="h-3 w-3" /> beantwortet – wartet auf Übernahme
+                    </Badge>
+                  )}
+                  {f.beantwortetAm && <span className="text-xs text-muted">{datumDe(f.beantwortetAm)}</span>}
+                </div>
+                <p className="whitespace-pre-line text-sm text-zinc-100">{f.antwort}</p>
+              </div>
+            )}
+
+            {!nurLesen && f.status === "offen" && <AntwortFormular f={f} laeuft={laeuft} senden={(a) => sende({ id: f.id, antwort: a })} />}
+            {!nurLesen && f.status === "beantwortet" && aendern === f.id && (
+              <AntwortFormular f={f} laeuft={laeuft} startText={f.antwort ?? ""} senden={(a) => sende({ id: f.id, antwort: a })} />
+            )}
+
             <div className="mt-3 flex flex-wrap items-center gap-2">
               {f.datei && (
                 <span className="inline-flex items-center gap-1 font-mono text-xs text-zinc-500">
@@ -130,6 +217,16 @@ export function FreigabenListe({ freigaben, nurLesen }: { freigaben: Freigabe[];
                       <Check className="h-3.5 w-3.5" /> Erledigt
                     </button>
                   </>
+                )}
+                {!nurLesen && f.status === "beantwortet" && (
+                  <button
+                    type="button"
+                    disabled={laeuft}
+                    onClick={() => setAendern(aendern === f.id ? null : f.id)}
+                    className="inline-flex min-h-10 items-center gap-1 rounded-lg border border-violet-500/40 px-3 py-1.5 text-xs text-violet-200 hover:bg-violet-500/15"
+                  >
+                    {aendern === f.id ? "Abbrechen" : "Antwort ändern"}
+                  </button>
                 )}
                 {!nurLesen && f.status !== "offen" && (
                   <button
