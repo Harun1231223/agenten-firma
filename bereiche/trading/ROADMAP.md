@@ -37,6 +37,7 @@ Maximaler Einsatz pro Trade, Tagesverlust-Limit, maximale offene Positionen, Not
 Offen (Frage an Harun): eigener PC zu den Handelszeiten oder Server (nur nach Kostenfreigabe).
 
 ## Log
+- 2026-12-14: Harun: Benchmark ist SPUS, rein rechnerisch (Freigabe 17). Nächster Schritt: Kriterien T0–T4 durch den risiko-manager
 - 2026-12-14: Harun: Bot-Auftrag erweitert (AUFTRAG-BOT.md). Nur halal-konforme Anlagen, Daytrading und Swing werden verglichen, Meldungen per ntfy, ab 21.12. Fokusbereich. Nächster Schritt: Kriterien (risiko-manager), dann Bot-Gerüst
 - 2026-12-14: Harun: Markt US-Börse, Waffen/Rüstung ausgeschlossen, Daytrading-Grundsatzfrage klärt er noch (T0 läuft weiter, T1 wartet darauf)
 - 2026-12-14: Bereich angelegt

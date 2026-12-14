@@ -313,12 +313,15 @@
       "datei": "bereiche/trading/t0-recherche.md",
       "prioritaet": "mittel",
       "dringendBis": "2027-01-10",
-      "status": "offen",
+      "status": "erledigt",
       "optionen": [
         "Rechnerisch mit SPUS/HLAL",
         "In der EU kaufbaren Halal-ETF suchen",
         "Ich kläre das noch"
-      ]
+      ],
+      "antwort": "SPUS als Messlatte, rein rechnerisch (Rückfrage im Chat: Harun hatte zuerst nicht verstanden, dass SPUS/HLAL nur Vergleich sind und selbst halal)",
+      "beantwortetAm": "2026-12-14",
+      "erledigtAm": "2026-12-14"
     },
     {
       "id": 18,

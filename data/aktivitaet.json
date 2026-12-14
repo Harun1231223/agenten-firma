@@ -395,6 +395,18 @@
       "agent": "rechte Hand",
       "bereich": "firma",
       "text": "Teams eingerichtet: neue Agenten trading-entwickler, spieltester, ton-studio (Sonnet) und buero (Haiku); CLAUDE.md, AUFTRAG.md, /arbeitstag und betroffene Agenten angepasst; Lauf-Budget pro Team in kontingent.json"
+    },
+    {
+      "zeit": "2026-12-14T19:57:38",
+      "agent": "harun",
+      "bereich": "trading",
+      "text": "Freigabe #17 „Benchmark: Halal-ETF nur rechnerisch vergleichen?“ beantwortet: SPUS und HLAL hab ich nicht ganz verstanden sag wenn das grenzwertig ist mit halal filter einfach rausnehmen (im Dashboard)"
+    },
+    {
+      "zeit": "2026-12-14T23:00:00",
+      "agent": "rechte Hand",
+      "bereich": "trading",
+      "text": "Freigabe 17 geklärt: Benchmark ist SPUS (S&P 500 Shariah, rein rechnerisch, wird nicht gekauft). Eingetragen in KRITERIEN.md, ROADMAP und Entscheidungen."
     }
   ]
 }

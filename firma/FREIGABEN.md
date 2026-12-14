@@ -11,7 +11,6 @@ Hier landet alles, was nach außen geht, Geld kostet oder eine Entscheidung von 
 | 14 | 2026-12-14 | Entscheidung | spiele | Roblox Studio für automatische Spieltests vorbereiten: Studio aktualisieren, im Assistant „… > Manage MCP Servers > Enable Studio as MCP server“ einschalten, Claude Code neu starten und „Roblox_Studio“ bestätigen | `.mcp.json` | 2026-12-18 |
 | 18 | 2026-12-14 | Entscheidung | spiele | „Up Together“ v0.5: 10 Minuten spielen, Spaß 1–5 bewerten | `bereiche/spiele/roblox-test/STARTEN.md` | 2026-12-18 |
 | 16 | 2026-12-14 | Entscheidung | youtube | Serienbibel: Text im Bild? Signaturtöne? Kip ins Roblox-Spiel? (Sprache: Englisch, entschieden) | `universum/GUTACHTEN-BIBEL-v1.md` | 2026-12-18 |
-| 17 | 2026-12-14 | Entscheidung | trading | Benchmark: Halal-ETF (SPUS/HLAL) nur rechnerisch vergleichen? | `bereiche/trading/t0-recherche.md` | 2027-01-10 |
 | 15 | 2026-12-14 | Entscheidung | youtube | Zielgruppe YouTube: Kinder oder Jugendliche/Allgemein? (Empfehlung: ab ca. 13, kindgerechter Ton) | `firma/recherche/2026-12-14-youtube-humor-formate.md` | 2026-12-23 |
 | 2 | 2026-12-14 | Entscheidung | trading | Halal-Grundsatzfrage: Ist Daytrading für dich erlaubt? (erst vor Echtgeld nötig, Zeitmaschine testet beides) | `bereiche/trading/ROADMAP.md` | 2027-06-30 |
 | 6 | 2026-12-14 | Rechtsfrage | firma | Gewerbe, Nebentätigkeit und Steuern, sobald Geld fließt | – | 2027-02-28 |
@@ -23,6 +22,7 @@ Hier landet alles, was nach außen geht, Geld kostet oder eine Entscheidung von 
 
 | Nr. | Datum | Ergebnis |
 |---|---|---|
+| 17 | 2026-12-14 | Benchmark: SPUS als Messlatte, rein rechnerisch |
 | 19 | 2026-12-14 | Bestätigen: 4 neue Agenten angelegt |
 | 13 | 2026-12-14 | Konzept bestätigt, Kaufoptionen sollen später einbaubar sein |
 | 10 | 2026-12-14 | Roblox-Test, Idee wählt der game-designer neu |

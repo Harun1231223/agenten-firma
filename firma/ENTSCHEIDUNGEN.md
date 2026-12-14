@@ -36,4 +36,5 @@ Neueste oben. Format: Datum · Entscheidung · Begründung · Wer (Harun / recht
 - 2026-12-14 · Melder: Handy-Push über ntfy (kostenlos), Meldungen ohne Kontodaten, Topic-Name nur in `.env` · Harun
 - 2026-12-14 · Bot-Agenten sind Python-Module, keine Claude-Agenten im laufenden Betrieb · Kontingent und Regel 10 (Claude entscheidet nie über Trades) · rechte Hand
 - 2026-12-14 · Teams pro Bereich eingerichtet (Freigabe 19): neue Agenten `trading-entwickler`, `spieltester`, `ton-studio` (Sonnet) und `buero` (Haiku). Lauf-Budget pro Team und Woche in `data/kontingent.json`, Opus nur an Prüf-Toren. `trading-quant` nur noch Strategie, Technik beim `trading-entwickler`; `pruefer` bleibt letztes Tor nach dem `spieltester`; Stimmen macht das `ton-studio` · Qualität durch Prüfketten, ohne das Pro-Limit sofort zu erreichen · Harun
+- 2026-12-14 · Benchmark für den Trading-Bot: SPUS (S&P 500 Shariah), rein rechnerisch aus dem Kursverlauf. Der Bot kauft ihn nicht. Beantwortet Freigabe 17 · Harun
 - 2026-12-14 · Woche ab 21.12.: Fokus Trading + Spiele, YouTube Nebenbereich · Spiele und YouTube warten auf Haruns Spieltest und Hörurteil · Harun
