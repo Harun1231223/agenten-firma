@@ -377,6 +377,24 @@
       "agent": "animationsstudio",
       "bereich": "youtube",
       "text": "Stimmtest Runde 2: Kip-Stimme final, Parler-TTS Mini auf D: (4,7 GB), je 2 Kokoro- und 2 Parler-Varianten für Nubo, Rakel, Fiep, Moss, Hörtest vergleich2-alle.mp3"
+    },
+    {
+      "zeit": "2026-12-14T22:00:00",
+      "agent": "rechte Hand",
+      "bereich": "trading",
+      "text": "Bot-Auftrag von Harun gesichert (AUFTRAG-BOT.md) und in Bot-Module übersetzt, Entscheidungen: nur halal-konforme Anlagen, Daytrading und Swing testen, Meldungen per ntfy, Trading ab 21.12. Fokus. Team-Vorschlag geschrieben."
+    },
+    {
+      "zeit": "2026-12-14T19:42:57",
+      "agent": "harun",
+      "bereich": "firma",
+      "text": "Freigabe #19 „Teams pro Bereich: Vorschlag bestätigen (4 neue Agenten, Lauf-Budget pro Woche)“ beantwortet: Bestätigen (im Dashboard)"
+    },
+    {
+      "zeit": "2026-12-14T22:30:00",
+      "agent": "rechte Hand",
+      "bereich": "firma",
+      "text": "Teams eingerichtet: neue Agenten trading-entwickler, spieltester, ton-studio (Sonnet) und buero (Haiku); CLAUDE.md, AUFTRAG.md, /arbeitstag und betroffene Agenten angepasst; Lauf-Budget pro Team in kontingent.json"
     }
   ]
 }

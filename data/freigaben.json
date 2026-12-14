@@ -19,11 +19,11 @@
       "typ": "Entscheidung",
       "bereich": "trading",
       "titel": "Halal-Grundsatzfrage: Ist Daytrading für dich erlaubt?",
-      "beschreibung": "Gelehrte sind uneinig, ob häufiges Kaufen und Verkaufen am selben Tag (teils vor Lieferung der Aktie, Abwicklung T+1) Spekulation ist. Optionen: (a) Daytrading erlaubt, (b) nur Swing-Trading mit Haltedauer ≥ 1 Tag, (c) Bereich beenden. Gerne vorher bei einem Gelehrten deines Vertrauens nachfragen. Die Frage zum Kopieren steht unten.",
+      "beschreibung": "Gelehrte sind uneinig, ob häufiges Kaufen und Verkaufen am selben Tag (teils vor Lieferung der Aktie, Abwicklung T+1) Spekulation ist. Seit 14.12.: Die Zeitmaschine testet Daytrading UND Swing-Trading (Haltedauer ≥ 1 Tag) mit Paper-Geld. Die Antwort wird erst vor Echtgeld (T3) gebraucht. Optionen: (a) Daytrading erlaubt, (b) nur Swing-Trading, (c) Bereich beenden. Gerne vorher bei einem Gelehrten deines Vertrauens nachfragen. Die Frage zum Kopieren steht unten.",
       "text": "Assalamu alaikum, ich plane einen automatisierten Handel mit Aktien von Unternehmen, die nach AAOIFI-Kriterien als halal eingestuft sind (Kauf mit eigenem Geld, kein Margin, keine Leerverkäufe, keine Derivate, keine Zinserträge). Ist es erlaubt, eine Aktie am selben Tag zu kaufen und wieder zu verkaufen (Daytrading), auch wenn die Lieferung (Settlement) erst am nächsten Handelstag erfolgt? Oder sollte ich Aktien mindestens bis zur Lieferung halten? Jazakallahu khairan.",
       "datei": "bereiche/trading/ROADMAP.md",
-      "prioritaet": "hoch",
-      "dringendBis": "2027-01-10",
+      "prioritaet": "niedrig",
+      "dringendBis": "2027-06-30",
       "status": "offen",
       "optionen": [
         "Daytrading erlaubt",
@@ -339,6 +339,27 @@
         "4",
         "5 – macht richtig Spaß"
       ]
+    },
+    {
+      "id": 19,
+      "datum": "2026-12-14",
+      "typ": "Entscheidung",
+      "bereich": "firma",
+      "titel": "Teams pro Bereich: Vorschlag bestätigen (4 neue Agenten, Lauf-Budget pro Woche)",
+      "beschreibung": "Vorschlag in firma/briefings/2026-12-14-vorschlag-teams.md: neue Agenten trading-entwickler, spieltester, ton-studio (alle Sonnet) und buero (Haiku, pflegt data/). Die rechte Hand plant pro Woche ein Lauf-Budget je Team, Opus nur an Prüf-Toren. Erst nach deinem OK werden CLAUDE.md, AUFTRAG.md und .claude/agents/ angepasst.",
+      "text": null,
+      "datei": "firma/briefings/2026-12-14-vorschlag-teams.md",
+      "prioritaet": "hoch",
+      "dringendBis": "2026-12-21",
+      "status": "erledigt",
+      "optionen": [
+        "Bestätigen",
+        "Bestätigen mit Änderungen",
+        "Ablehnen"
+      ],
+      "antwort": "Bestätigen",
+      "beantwortetAm": "2026-12-14",
+      "erledigtAm": "2026-12-14"
     }
   ]
 }

@@ -43,43 +43,67 @@
     {
       "woche": "2026-12-21",
       "fokus": [
-        "spiele",
-        "youtube"
+        "trading",
+        "spiele"
       ],
       "verteilung": [
         {
+          "bereich": "trading",
+          "anteil": 35,
+          "aufgaben": "Kriterien T0–T4 (risiko-manager), Gerüst des Bots: Daten, Halal-Screening, Journal, Wächter, Melder, Paper-Simulator",
+          "laeufe": {
+            "gesamt": 8,
+            "opus": 2
+          }
+        },
+        {
           "bereich": "spiele",
           "anteil": 35,
-          "aufgaben": "Spielidee wählen, Prototyp beginnen"
+          "aufgaben": "Haruns Spieltest auswerten, Wind-Feinschliff, S2 vorbereiten",
+          "laeufe": {
+            "gesamt": 7,
+            "opus": 0
+          }
         },
         {
           "bereich": "youtube",
-          "anteil": 35,
-          "aufgaben": "Gutachten Bibel, 2–3 Pilotformate, Werkzeugtest Animation"
-        },
-        {
-          "bereich": "trading",
           "anteil": 20,
-          "aufgaben": "T0 Teil 2 (Halal-Standard, Datenquellen), Kriterien-Entwurf"
+          "aufgaben": "Stimmen nach Haruns Hörurteil festlegen, Bibel überarbeiten",
+          "laeufe": {
+            "gesamt": 3,
+            "opus": 1
+          }
         },
         {
           "bereich": "firma",
           "anteil": 10,
-          "aufgaben": "Briefing, Dashboard-Rückmeldung umsetzen"
+          "aufgaben": "Teams einrichten (nach OK), Briefing",
+          "laeufe": {
+            "gesamt": 2,
+            "opus": 0
+          }
         },
         {
           "bereich": "tiktok",
           "anteil": 0,
-          "aufgaben": "ruht bis Prototyp"
+          "aufgaben": "ruht bis Prototyp",
+          "laeufe": {
+            "gesamt": 0,
+            "opus": 0
+          }
         },
         {
           "bereich": "apps",
           "anteil": 0,
-          "aufgaben": "ruht"
+          "aufgaben": "ruht",
+          "laeufe": {
+            "gesamt": 0,
+            "opus": 0
+          }
         }
       ],
       "proLimitErreicht": null
     }
   ],
-  "empfehlung": "Startplan steht (firma/briefings/2026-12-14-startplan.md). Diese Woche: Plattform- und Humor-Recherche, Serienbibel, T0 Teil 1. Harun: Dashboard ansehen, Musik-Frage beantworten."
+  "empfehlung": "Ab 21.12. Trading und Spiele im Fokus (Harun 14.12.). Trading: erst Kriterien, dann Bot-Gerüst mit Paper-Geld. YouTube Nebenbereich bis zum Hörurteil."
 }

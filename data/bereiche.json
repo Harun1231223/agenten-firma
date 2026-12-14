@@ -4,7 +4,7 @@
     {
       "id": "trading",
       "name": "Trading",
-      "untertitel": "Daytrading-Bot mit Halal-Filter",
+      "untertitel": "Halal-Trading-Bot (Paper zuerst), Daytrading und Swing im Vergleich",
       "ampel": "laeuft",
       "fokus": "neben",
       "stufeAktuell": "T0",
@@ -40,9 +40,9 @@
           "status": "offen"
         }
       ],
-      "naechsterSchritt": "T0 fast fertig: Harun beantwortet Benchmark-Frage (Nr. 17) und Halal-Grundsatzfrage (Nr. 2); danach Kriterien T0–T4 durch den risiko-manager",
+      "naechsterSchritt": "Harun bestätigt Teams (Nr. 19) und Benchmark (Nr. 17). Dann risiko-manager: Kriterien T0–T4 inkl. Verlustgrenzen, danach Gerüst des Bots (Paper-Simulator, Journal, Wächter, ntfy-Melder)",
       "bewertung": "weiter",
-      "notiz": "T0-Bericht liegt vor (IBKR empfohlen, Belegstärke teilweise). Konten und Datenabos erst vor T1."
+      "notiz": "Erweiterter Bot-Auftrag vom 14.12. in bereiche/trading/AUFTRAG-BOT.md. Nur halal-konforme Anlagen, Paper-Geld zuerst. Grundsatzfrage Nr. 2 erst vor T3 nötig."
     },
     {
       "id": "spiele",

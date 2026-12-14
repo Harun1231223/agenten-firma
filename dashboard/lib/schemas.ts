@@ -39,7 +39,13 @@ export const KontingentSchema = z.object({
       woche: datum,
       fokus: z.array(BereichOderFirma),
       verteilung: z.array(
-        z.object({ bereich: BereichOderFirma, anteil: z.number().min(0).max(100), aufgaben: z.string() }),
+        z.object({
+          bereich: BereichOderFirma,
+          anteil: z.number().min(0).max(100),
+          aufgaben: z.string(),
+          // Lauf-Budget des Teams in dieser Woche (Agenten-Läufe, davon Opus), optional
+          laeufe: z.object({ gesamt: z.number().int().min(0), opus: z.number().int().min(0) }).optional(),
+        }),
       ),
       proLimitErreicht: z.boolean().nullable(),
     }),

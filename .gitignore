@@ -49,3 +49,7 @@ dashboard/next-env.d.ts
 bereiche/youtube/stimmtest/aufnahmen/
 bereiche/youtube/stimmtest/varianten/
 bereiche/youtube/stimmtest/test-tts/
+
+# Trading-Bot: Python-Umgebung und Not-Aus-Datei
+bereiche/trading/bot/.venv/
+bereiche/trading/bot/STOP

@@ -21,4 +21,4 @@ Geschrieben: 2026-12-14 abends. Die rechte Hand liest diese Datei zu Beginn, arb
 ## Danach (nur mit Haruns OK)
 - YouTube: Bibel überarbeiten (youtube-autor) nach Gutachten + englische Dialoge + Stimmentscheidung; Namen Fiep/Moss auf Marken prüfen (rechercheur); dann skript-doktor.
 - Spiele: Wenn Spaß ≥ 3, S2 vorbereiten (Store-Text englisch durch game-designer, TikTok-Clips durch tiktok-team). Veröffentlichen nur Harun.
-- Trading: risiko-manager schreibt Kriterien T0–T4, sobald Nr. 2 und 17 beantwortet sind.
+- Trading (neu 14.12. spät, ersetzt die alte Zeile): Bot-Auftrag in `bereiche/trading/AUFTRAG-BOT.md`, Teams sind eingerichtet (Nr. 19 erledigt, neue Agenten: trading-entwickler, spieltester, ton-studio, buero; ab der neuen Sitzung nutzbar). Lauf-Budget der Woche in `data/kontingent.json` beachten. Nach Nr. 17: risiko-manager schreibt Kriterien T0–T4 inkl. Verlustgrenzen. Nr. 2 wird erst vor Echtgeld gebraucht.

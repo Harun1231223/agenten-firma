@@ -3,6 +3,7 @@
 Die Ideen aus dem ersten Scouting (Etsy, digitale Vorlagen usw.) verfolgen wir nicht weiter, sie stehen in firma/IDEEN.md unter „Verworfen – Entscheidung von Harun“. Die Firma ist um vier Geschäftsbereiche aufgebaut. Die rechte Hand (Hauptsitzung) entwirft und führt das Team aus Subagenten. Alle Regeln aus CLAUDE.md gelten: Nichts geht ohne Harun nach außen, kein Geld ohne seine Freigabe, ehrlich bleiben, Erfolg nur mit echten Zahlen.
 
 ## 1. Trading: Daytrading-Bot mit Halal-Filter
+- **Erweiterter Bot-Auftrag (Harun 2026-12-14):** wörtlich in `bereiche/trading/AUFTRAG-BOT.md` (Bot-Module, Zeitmaschine mit 10.000 Läufen, Paper zuerst, Melder per ntfy, Dashboard). Nur halal-konforme Anlagen. Daytrading und Swing werden verglichen, die Grundsatzfrage gilt vor Echtgeld.
 - Der Bot geht erst live, wenn die rechte Hand nach vorher festgelegten Kriterien sagt, dass er gut genug ist. Auch dann schaltet Harun ihn live, niemals ein Agent.
 - Der Halal-Filter ist Pflicht und nicht verhandelbar:
   - Branchenfilter: keine Firmen, deren Geschäft auf Zinsen beruht (konventionelle Banken, Versicherungen, Kreditgeber), Alkohol, Schweinefleisch, Glücksspiel, Erwachsenenunterhaltung, Tabak. Weitere Branchen (z. B. Waffen) werden Harun als Frage vorgelegt.
@@ -59,6 +60,7 @@ Eine eigene Benutzeroberfläche, mit der Harun die ganze Firma verfolgen kann: m
 
 ## Team
 Die rechte Hand ist die Hauptsitzung und verteilt die Arbeit, weil Subagenten keine weiteren Subagenten starten können. Ausgangsvorschlag: trading-quant, risiko-manager, game-designer, game-entwickler, app-entwickler, tiktok-team, youtube-autor, skript-doktor, animationsstudio, dashboard-entwickler, rechercheur, pruefer, kommunikation. Wer etwas baut, prüft es nie selbst. Sonnet für ausführende Aufgaben, das stärkere Modell nur, wo Qualität entscheidend ist.
+- **Teams pro Bereich (Harun 2026-12-14):** Zu jedem Thema arbeiten mehrere Subagenten als Kette zusammen (Planen → Bauen → unabhängig Prüfen), damit die Qualität steigt. Neu dazu: `trading-entwickler`, `spieltester`, `ton-studio` (Sonnet) und `buero` (Haiku). Die rechte Hand teilt die Arbeit mit einem Lauf-Budget pro Team und Woche so auf, dass das Pro-Limit nicht sofort erreicht wird. Details: `CLAUDE.md` (Team, Kontingent-Planung) und `firma/briefings/2026-12-14-vorschlag-teams.md`.
 
 ## Befehle
 /arbeitstag (mit Kontingent-Planung), /briefing (ein Abschnitt pro Bereich), /bereich <name>, /trading-status, /dashboard, dazu die bestehenden Befehle.

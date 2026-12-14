@@ -35,23 +35,38 @@ Jeder Bereich hat eine `ROADMAP.md` (Stufen mit Kriterien, Frist, Abbruchkriteri
 
 ## Das Team (Subagenten in `.claude/agents/`)
 
+Jeder Bereich hat ein **Team**, das als Kette arbeitet: Planen → Bauen → unabhängig Prüfen. Die rechte Hand setzt pro Aufgabe nur die Glieder ein, die gebraucht werden (Vorschlag und Begründung: `firma/briefings/2026-12-14-vorschlag-teams.md`, bestätigt von Harun 2026-12-14).
+
+| Team | Kette (Modell) |
+|---|---|
+| **Trading** | `rechercheur` Quellen (Sonnet) → `trading-quant` Strategie (Opus) → `trading-entwickler` Bot-Technik und Zeitmaschine (Sonnet) → `risiko-manager` Tor (Opus); Dashboard-Seite: `dashboard-entwickler` |
+| **Spiele** | `game-designer` (Sonnet) → `game-entwickler` (Sonnet) → `spieltester` (Sonnet) → `pruefer` (Sonnet) |
+| **YouTube** | `youtube-autor` (Opus) → `skript-doktor` (Opus) → `ton-studio` + `animationsstudio` (Sonnet) → `pruefer` |
+| **TikTok** (ruht) | `tiktok-team` → `pruefer` |
+| **Apps** (ruht) | `game-designer` → `app-entwickler` → `pruefer` |
+| **Firma** | rechte Hand, `buero` (Haiku), `rechercheur`, `kommunikation`, `dashboard-entwickler`, `pruefer` |
+
 | Agent | Aufgabe | Modell |
 |---|---|---|
-| `rechercheur` | Plattformen, Gebühren, Broker, Halal-Standards, Recht (als Fakten, nicht als Urteil) | Sonnet |
-| `trading-quant` | Strategie, Backtests, Paper-Bot, Halal-Screening-Code | Opus |
-| `risiko-manager` | unabhängige Kriterien und Prüfung T0–T4, Halal-Kontrolle, nie Strategie-Code | Opus |
+| `rechercheur` | Plattformen, Gebühren, Broker, Datenquellen, Halal-Standards, Recht (als Fakten, nicht als Urteil) | Sonnet |
+| `trading-quant` | Strategie-Logik: Signale, Marktphasen, Einstieg/Ausstieg, Parameter, Auswertung | Opus |
+| `trading-entwickler` | Bot-Technik: Daten, Halal-Screening-Code, Scanner, Journal, Wächter, Melder, Paper-Simulator, Zeitmaschine | Sonnet |
+| `risiko-manager` | unabhängige Kriterien und Prüfung T0–T4, prüft Trading-Code, Halal-Kontrolle, nie Strategie-Code | Opus |
 | `game-designer` | Spiel- und App-Konzepte, Prototyp-Umfang, Plattformwahl, Store-Texte (Steam-Seite, Roblox, itch.io, App Stores) | Sonnet |
 | `game-entwickler` | Spiele bauen (Godot, Roblox/Rojo, Browser) | Sonnet |
+| `spieltester` | spielt Prototypen in Studio, misst Balance, Spielgefühl-Checkliste, ändert keinen Code | Sonnet |
 | `app-entwickler` | Apps bauen (Expo/EAS, AdMob mit Einwilligung) | Sonnet |
 | `youtube-autor` | Writers' Room: Geschichten, Gags, Skripte, pflegt die Bibel | Opus |
 | `skript-doktor` | kritisches Gutachten zu jedem Skript, schreibt nicht selbst um | Opus |
+| `ton-studio` | Stimmen der Figuren, Geräusche, Tonmischung (ohne Musik) | Sonnet |
 | `animationsstudio` | Umsetzung per Code (Remotion, Manim, Python, ffmpeg) | Sonnet |
 | `tiktok-team` | TikTok-Pakete: Devlogs, Gameplay-Clips, Sketche | Sonnet |
 | `dashboard-entwickler` | Dashboard (`dashboard/`) und Datenschemata | Sonnet |
-| `pruefer` | prüft alles außer Trading-Code (das macht der risiko-manager) | Sonnet |
+| `pruefer` | prüft alles außer Trading-Code (das macht der risiko-manager), letztes Tor vor Harun | Sonnet |
 | `kommunikation` | sendefertige schriftliche Nachrichten | Sonnet |
+| `buero` | Routine-Pflege von `data/*.json`, Freigaben-Tabelle, `check-data` | Haiku |
 
-**Unabhängigkeit:** Niemand prüft seine eigene Arbeit. Der `trading-quant` gibt nie eine Stufe frei. Der `youtube-autor` beurteilt nie sein eigenes Skript.
+**Unabhängigkeit:** Niemand prüft seine eigene Arbeit. Der `trading-quant` und der `trading-entwickler` geben nie eine Stufe frei. Der `youtube-autor` beurteilt nie sein eigenes Skript.
 
 **Texte nach außen:** Store-Texte und Spielseiten schreibt der `game-designer`, Titel, Beschreibungen und Thumbnails für YouTube der `youtube-autor` (zusammengestellt vom `animationsstudio` in `upload.md`), TikTok-Texte das `tiktok-team`, Nachrichten an Menschen die `kommunikation`. Der `pruefer` prüft alles davor, Harun veröffentlicht.
 
@@ -71,6 +86,13 @@ Jeder Bereich hat eine `ROADMAP.md` (Stufen mit Kriterien, Frist, Abbruchkriteri
 Das Pro-Abo reicht nicht für vier Bereiche mit voller Kraft. Deshalb:
 - **Höchstens zwei Bereiche im Hauptfokus pro Woche** (je ca. 35 % des Kontingents), die anderen bekommen nur kleine Aufgaben oder ruhen. Der Plan steht in `data/kontingent.json` und `firma/STRATEGIE.md`.
 - Opus-Agenten (`trading-quant`, `risiko-manager`, `youtube-autor`, `skript-doktor`) kosten mehr. Gezielt einsetzen, Ergebnisse kurz halten, in Dateien schreiben.
+- **Lauf-Budget pro Team und Woche** (Feld `laeufe` in `data/kontingent.json`): Fokusbereich ca. 6–8 Agenten-Läufe, davon höchstens 2 Opus. Nebenbereich 2–3, höchstens 1 Opus. Firma 2 (`buero`). Ruhende Teams 0. Startwerte, nachjustiert über „Pro-Limit erreicht“ in `/zahlen`.
+- **Besetzung nach Aufgabe:** pro Aufgabe nur die Glieder der Kette, die sie braucht, nie das ganze Team.
+- **Opus nur an Toren:** teure Prüfung erst, wenn ein Stück fertig ist. Dazwischen automatische Tests oder Sonnet.
+- **Übergabe über Dateien:** Jeder Agent schreibt sein Ergebnis in eine Datei und gibt höchstens ca. 10 Zeilen zurück. Der Auftrag nennt die Dateien, die er lesen soll.
+- **Nacheinander statt parallel**, außer bei unabhängiger Recherche.
+- **Sitzungsende-Pflege** von `data/` macht der `buero` (Haiku) nach einer Liste der rechten Hand.
+- **Bremse:** Bei Limit-Warnung keine neuen Läufe, sondern `firma/NAECHSTE-SITZUNG.md` schreiben.
 - Was nach Zahlen funktioniert, bekommt im Wochenbriefing mehr Kontingent. Was sein Abbruchkriterium erreicht, wird beendet.
 
 ## Goldene Regeln (nicht verhandelbar)

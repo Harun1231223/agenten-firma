@@ -13,7 +13,7 @@ Hier landet alles, was nach außen geht, Geld kostet oder eine Entscheidung von 
 | 16 | 2026-12-14 | Entscheidung | youtube | Serienbibel: Text im Bild? Signaturtöne? Kip ins Roblox-Spiel? (Sprache: Englisch, entschieden) | `universum/GUTACHTEN-BIBEL-v1.md` | 2026-12-18 |
 | 17 | 2026-12-14 | Entscheidung | trading | Benchmark: Halal-ETF (SPUS/HLAL) nur rechnerisch vergleichen? | `bereiche/trading/t0-recherche.md` | 2027-01-10 |
 | 15 | 2026-12-14 | Entscheidung | youtube | Zielgruppe YouTube: Kinder oder Jugendliche/Allgemein? (Empfehlung: ab ca. 13, kindgerechter Ton) | `firma/recherche/2026-12-14-youtube-humor-formate.md` | 2026-12-23 |
-| 2 | 2026-12-14 | Entscheidung | trading | Halal-Grundsatzfrage: Ist Daytrading für dich erlaubt? (du klärst noch) | `bereiche/trading/ROADMAP.md` | 2027-01-10 |
+| 2 | 2026-12-14 | Entscheidung | trading | Halal-Grundsatzfrage: Ist Daytrading für dich erlaubt? (erst vor Echtgeld nötig, Zeitmaschine testet beides) | `bereiche/trading/ROADMAP.md` | 2027-06-30 |
 | 6 | 2026-12-14 | Rechtsfrage | firma | Gewerbe, Nebentätigkeit und Steuern, sobald Geld fließt | – | 2027-02-28 |
 | 4 | 2026-12-14 | Rechtsfrage | trading | Besteuerung von Trading-Gewinnen in Deutschland | – | 2027-03-14 |
 | 12 | 2026-12-14 | Entscheidung | spiele | Halal-Fragen zu Roblox-Einnahmen (Premium Payouts, Festpreis-Items an Kinder), nur falls Roblox | `firma/recherche/2026-12-14-spiele-gewinn-vergleich.md` | 2027-03-31 |
@@ -23,6 +23,7 @@ Hier landet alles, was nach außen geht, Geld kostet oder eine Entscheidung von 
 
 | Nr. | Datum | Ergebnis |
 |---|---|---|
+| 19 | 2026-12-14 | Bestätigen: 4 neue Agenten angelegt |
 | 13 | 2026-12-14 | Konzept bestätigt, Kaufoptionen sollen später einbaubar sein |
 | 10 | 2026-12-14 | Roblox-Test, Idee wählt der game-designer neu |
 | 3 | 2026-12-14 | Waffen und Rüstung ausschließen |
