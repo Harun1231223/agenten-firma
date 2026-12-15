@@ -334,14 +334,16 @@
       "datei": "bereiche/spiele/roblox-test/STARTEN.md",
       "prioritaet": "hoch",
       "dringendBis": "2026-12-18",
-      "status": "offen",
+      "status": "beantwortet",
       "optionen": [
         "1 – kein Spaß",
         "2",
         "3",
         "4",
         "5 – macht richtig Spaß"
-      ]
+      ],
+      "antwort": "2 – An scih hat es Potenzial ich will aber alles viel schneller haben es ist bis jz ein sehr langsames spiel das Goal von 20 mit so wenigen Blöcken zu erreichen finde ich zu wenig weil man sehr robust bauen muss weil der Wind echt stark ist also alles viel schneller machen es soll mehr abgehen und mehr spass erzeugen das reich fürs erste als feedback habe noch mehr zu sagen aber kommt dann später man bracuht also wenn der win so stark bleiben soll mehr blöcke schnelleres spiel und coole soundeffekte die zum temppo des spieks passen",
+      "beantwortetAm": "2026-12-15"
     },
     {
       "id": 19,
@@ -375,12 +377,14 @@
       "datei": "bereiche/trading/risiko/KRITERIEN.md",
       "prioritaet": "hoch",
       "dringendBis": "2026-12-23",
-      "status": "offen",
+      "status": "beantwortet",
       "optionen": [
         "Bestätigen",
         "Bestätigen mit Änderungen",
         "Ablehnen"
-      ]
+      ],
+      "antwort": "Bestätigen",
+      "beantwortetAm": "2026-12-15"
     }
   ]
 }

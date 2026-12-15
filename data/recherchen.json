@@ -1,6 +1,34 @@
 {
   "recherchen": [
     {
+      "id": "2026-12-15-namenspruefung",
+      "datum": "2026-12-15",
+      "bereich": "firma",
+      "titel": "Namensprüfung fürs Universum: Figuren, Stapelstadt, Up Together",
+      "frage": "Gibt es Marken oder bekannte Figuren, Serien und Spiele mit denselben oder sehr ähnlichen Namen wie unsere?",
+      "kurzfassung": "Nur per Websuche geprüft, nicht in den Markenregistern selbst. Größtes Problem: Ein Kletterspiel namens Up Together gibt es schon (Iron Fox Games, Poki, Dezember 2023, laut Forum über 3 Mio. Spieler). Stapelstadt und Rakel sind ohne Treffer. Kip, Nubo, Fiep, Stack City sind gelb (ähnliche Namen, nichts Kritisches gefunden). Moss ist der Titel eines Spiels von Polyarc, die Figur dort heißt aber anders.",
+      "empfehlung": "Roblox-Spiel umbenennen, bevor es erscheint. Danach die Namen einmal direkt in TMview, DPMAregister und USPTO prüfen, Marken-Entscheidung liegt bei dir.",
+      "beleg": "teilweise",
+      "belegHinweis": "Belegt: bestehendes Spiel Up Together, Moss-Marke laut Pressetext, Kipper und Fiep Westendorp. Nicht belegt: Registerstände (nur Aggregatoren, teils widersprüchlich). Nicht gefunden ist nicht frei.",
+      "status": "aktuell",
+      "ersetztDurch": null,
+      "entscheidung": null,
+      "zahlen": [
+        { "wert": "4,2 bei 153.867 Stimmen", "bedeutung": "Up Together (Iron Fox Games), Poki, Dezember 2023", "quelle": "https://poki.com/en/g/up-together" },
+        { "wert": "über 3 Mio. Spieler", "bedeutung": "Angabe des Entwicklers in einem Forum-Post (nicht geprüft)", "quelle": "https://discourse.threejs.org/t/uptogether-multiplayer-threejs-game/62263" }
+      ],
+      "optionen": [
+        { "name": "Up Together behalten", "urteil": "abgelehnt", "pro": ["Eigener Plan, passt zum Spielprinzip"], "contra": ["Gleichnamiges bekanntes Kletterspiel", "Schlecht auffindbar"] },
+        { "name": "Spiel umbenennen (z. B. Climb Crew, Topple Tower)", "urteil": "empfohlen", "pro": ["Eigene Auffindbarkeit"], "contra": ["Vorschläge nur kurz geprüft"] }
+      ],
+      "offeneFragen": [
+        "Rechtsfrage für Harun: Markenregister (TMview, DPMAregister, USPTO) direkt prüfen, besonders Up Together, Kip, Nubo, Stack City.",
+        "Rechtsfrage für Harun: Eigene Marke für Stapelstadt anmelden (Kosten, nur mit Freigabe)."
+      ],
+      "freigaben": [],
+      "datei": "firma/recherche/2026-12-15-namenspruefung.md"
+    },
+    {
       "id": "2026-12-14-ki-stimmen-kostenlos",
       "datum": "2026-12-14",
       "bereich": "youtube",
