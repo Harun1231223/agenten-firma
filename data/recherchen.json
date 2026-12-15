@@ -1,6 +1,59 @@
 {
   "recherchen": [
     {
+      "id": "2026-12-15-terminkalender",
+      "datum": "2026-12-15",
+      "bereich": "trading",
+      "titel": "Termine von Zinsentscheid, Inflationszahl und Arbeitsmarktbericht 2016 bis 2026",
+      "frage": "An welchen Tagen gab es die großen US-Wirtschaftsmeldungen (FOMC, CPI, Arbeitsmarkt), an denen der Bot im Backtest pausieren soll?",
+      "kurzfassung": "Alle Termine von Januar 2016 bis November 2026 stehen jetzt in einer Datei außerhalb des Repos, jeder aus der Seite der US-Notenbank oder des US-Arbeitsamts. Es gibt 88 Zinsentscheide, 130 Inflationstermine und 130 Arbeitsmarkttermine. 2025 fehlt der Oktober (Shutdown, laut Quelle nicht veröffentlicht), und Anfang 2026 kamen die Zahlen verspätet.",
+      "empfehlung": "Datei im Backtest verwenden und zehn Termine zur Sicherheit von Hand gegen die Originalseiten prüfen. Entscheide, ob die Konferenzschalte vom 4.10.2019 und Abstimmungen ohne Sitzung (2020, 2025) auch als Pausetage gelten sollen.",
+      "beleg": "teilweise",
+      "belegHinweis": "Jeder Termin stammt aus federalreserve.gov oder bls.gov (Abruf 2026-12-15). Die Seiten wurden über ein zusammenfassendes Abruf-Werkzeug gelesen und die BLS-Jahresseiten sind Terminpläne, kein Protokoll der tatsächlichen Veröffentlichung.",
+      "status": "aktuell",
+      "ersetztDurch": null,
+      "entscheidung": null,
+      "zahlen": [
+        { "wert": "88 / 130 / 130", "bedeutung": "Zinsentscheide / Inflationstermine / Arbeitsmarkttermine 2016 bis 11.2026", "quelle": "https://www.bls.gov/bls/archived_sched.htm" },
+        { "wert": "2 außerplanmäßige", "bedeutung": "Zinsentscheide im März 2020 (3. und 15.3.), geplante Sitzung 17./18.3. abgesagt", "quelle": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2020.htm" }
+      ],
+      "optionen": [],
+      "offeneFragen": [
+        "Sollen Tage ohne Zinsentscheid (Konferenzschalte 2019-10-04, Abstimmungen ohne Sitzung) ebenfalls pausiert werden?",
+        "Stichprobe von Hand gegen die Originalseiten prüfen."
+      ],
+      "freigaben": [],
+      "datei": "firma/recherche/2026-12-15-terminkalender.md"
+    },
+    {
+      "id": "2026-12-15-namenspruefung-2",
+      "datum": "2026-12-15",
+      "bereich": "spiele",
+      "titel": "Namensprüfung Turmrennspiel: Sky Race und Crane Clash",
+      "frage": "Gibt es schon Spiele oder Marken mit den Namen Sky Race oder Crane Clash?",
+      "kurzfassung": "Nur per Websuche geprüft, nicht in den Markenregistern. Sky Race gibt es schon zweimal: als Roblox-Spiel (Yuqi Studio, seit Februar 2023, ca. 3,3 Mio. Besuche) und als Browserspiel auf Poki (AM-Games, 4,4 bei rund 96.000 Stimmen). Crane Clash fand sich nirgends als Spielname. Allerdings gibt es sehr viele Spiele mit Clash im Namen.",
+      "empfehlung": "Sky Race nicht nehmen. Crane Clash ist die bessere Wahl; vorher in der Roblox-Suche selbst und in TMview/DPMAregister nachsehen (Marken: deine Entscheidung).",
+      "beleg": "teilweise",
+      "belegHinweis": "Belegt: die beiden Sky-Race-Spiele (Roblox-Zahlen von einer Drittseite). Nicht belegt: Registerstände, Roblox-Direktsuche. Nicht gefunden ist nicht frei.",
+      "status": "aktuell",
+      "ersetztDurch": null,
+      "entscheidung": null,
+      "zahlen": [
+        { "wert": "3,3 Mio. Besuche", "bedeutung": "Roblox-Spiel Sky Race, Yuqi Studio, seit 10.02.2023 (Drittseite)", "quelle": "https://www.game.guide/roblox-codes/sky-race" },
+        { "wert": "4,4 bei 96.091 Stimmen", "bedeutung": "Sky Race (AM-Games), Poki, November 2025", "quelle": "https://poki.com/en/g/sky-race" }
+      ],
+      "optionen": [
+        { "name": "Sky Race", "urteil": "abgelehnt", "pro": ["Kurz, eingängig"], "contra": ["Zwei gleichnamige Spiele", "Generisch", "Passt nicht zum Kranbau"] },
+        { "name": "Crane Clash", "urteil": "empfohlen", "pro": ["Kein gleichnamiges Spiel gefunden", "Beschreibt das Spiel"], "contra": ["Clash ist in Spielenamen häufig", "Registerprüfung fehlt"] }
+      ],
+      "offeneFragen": [
+        "Roblox-Suche in der App für Crane Clash selbst ausführen.",
+        "Rechtsfrage für Harun: Marken Crane Clash und Clash-Marken in Klasse 9/41 in TMview/DPMAregister prüfen."
+      ],
+      "freigaben": [],
+      "datei": "firma/recherche/2026-12-15-namenspruefung-2.md"
+    },
+    {
       "id": "2026-12-15-namenspruefung",
       "datum": "2026-12-15",
       "bereich": "firma",

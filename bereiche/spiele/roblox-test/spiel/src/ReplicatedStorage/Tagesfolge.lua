@@ -9,13 +9,14 @@ function Tagesfolge.schluessel(offsetTage)
 	return os.date("!%Y-%m-%d", os.time() + (offsetTage or 0) * 86400)
 end
 
-function Tagesfolge.holen(schluessel)
+-- laenge: Anzahl Bloecke (Standard Config.BlockLimit); salz: macht die Folge je Runde anders (Sky Race), ohne = Tagesfolge
+function Tagesfolge.holen(schluessel, laenge, salz)
 	local j, m, t = string.match(schluessel, "^(%d+)-(%d+)-(%d+)$")
-	local seed = tonumber(j) * 10000 + tonumber(m) * 100 + tonumber(t)
+	local seed = tonumber(j) * 10000 + tonumber(m) * 100 + tonumber(t) + (salz or 0) * 7919
 	local rng = Random.new(seed)
 
 	local bloecke = {}
-	for _ = 1, Config.BlockLimit do
+	for _ = 1, (laenge or Config.BlockLimit) do
 		table.insert(bloecke, {
 			form = Config.FormenListe[rng:NextInteger(1, #Config.FormenListe)],
 			drehung = rng:NextInteger(0, 1) * 90,

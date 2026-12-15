@@ -21,4 +21,10 @@ function Kran.position(achse, versatz, hoehe, amp, speed, phase, t)
 	return Vector3.new(versatz, hoehe, s)
 end
 
+-- v1.0-a (Sky Race): Wagen pendelt entlang der Tangente des Turms. cx, cz = Turmmitte, tx, tz = Tangente (Einheitsvektor).
+function Kran.positionBogen(cx, cz, tx, tz, hoehe, amp, speed, phase, t)
+	local s = amp * math.sin(t * speed + phase)
+	return Vector3.new(cx + tx * s, hoehe, cz + tz * s), s
+end
+
 return Kran

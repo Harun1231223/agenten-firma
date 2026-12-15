@@ -89,4 +89,31 @@ speichern("niederlage", hintereinander(ton_note(392, 0.3), ton_note(262, 0.4)))
 # 11 Countdown: Beep 440 Hz; Start: 880 Hz
 speichern("countdown", ton_note(440, 0.18))
 speichern("countdown_start", ton_note(880, 0.35))
+# v1.1 (Hooks in Config.Sounds: combo_ping, gust_warnung, brace, reflect, curveball, checkpoint, swap)
+# combo_ping: kurzer heller Doppelping 150 ms
+speichern("combo_ping", hintereinander(ton_note(1175, 0.06), ton_note(1568, 0.09)))
+# gust_warnung: dumpfer Doppelton, 2 x 180 ms
+speichern("gust_warnung", hintereinander(ton_note(330, 0.18), ton_note(330, 0.18), luecke=0.08))
+# brace: kurzer tiefer Schlag + Klick 140 ms
+speichern("brace", mische(sinus(200, 110, 0.14, 0.002, 0.8), skaliere(rauschen_tief(0.14, 900, 0.001, 0.6), 0.5)))
+# reflect: aufsteigender Glissando-Ping 300 ms
+speichern("reflect", mische(sinus(600, 1800, 0.3, 0.003, 0.6), skaliere(sinus(1200, 3600, 0.3, 0.003, 0.6), 0.25)))
+# curveball: wackelnder Ton (Vibrato) 400 ms
+speichern("curveball", [math.sin(2 * math.pi * 440 * i / SR + 6 * math.sin(2 * math.pi * 12 * i / SR)) * (1 - i / n(0.4)) for i in range(n(0.4))])
+# checkpoint: Dreiklang aufwaerts 300 ms
+speichern("checkpoint", hintereinander(ton_note(523, 0.09), ton_note(659, 0.09), ton_note(784, 0.14)))
+# swap: zwei kurze Klicks 120 ms
+speichern("swap", hintereinander(sinus(700, 500, 0.04, 0.001, 0.8), sinus(500, 700, 0.05, 0.001, 0.8), luecke=0.03))
 print("fertig")
+
+# v1.2 (Hooks in Config.Sounds: emote, mega_warnung, mega, award, rematch)
+# emote: kurzes freundliches Doppel-Pling 150 ms
+speichern("emote", hintereinander(ton_note(880, 0.05), ton_note(1175, 0.09)))
+# mega_warnung: tiefes Brummen mit steigendem Ton, 1,2 s
+speichern("mega_warnung", mische(skaliere(sinus(90, 220, 1.2, 0.05, 0.4), 1.0), skaliere(rauschen_tief(1.2, 300, 0.05, 0.4), 0.5)))
+# mega: Windstoss 900 ms
+speichern("mega", mische(skaliere(rauschen_tief(0.9, 900, 0.1, 0.6), 1.0), skaliere(sinus(160, 60, 0.9, 0.05, 0.6), 0.6)))
+# award: Fanfare aufwaerts 400 ms
+speichern("award", hintereinander(ton_note(523, 0.08), ton_note(659, 0.08), ton_note(784, 0.08), ton_note(1047, 0.18)))
+# rematch: zwei Klicks aufwaerts 120 ms
+speichern("rematch", hintereinander(sinus(500, 700, 0.04, 0.001, 0.8), sinus(700, 950, 0.05, 0.001, 0.8), luecke=0.02))

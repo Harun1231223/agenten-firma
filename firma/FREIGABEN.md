@@ -8,6 +8,7 @@ Hier landet alles, was nach außen geht, Geld kostet oder eine Entscheidung von 
 
 | Nr. | Datum | Typ | Bereich | Was zu tun ist | Datei | Dringend bis |
 |---|---|---|---|---|---|---|
+| 21 | 2026-12-15 | Konto anlegen | trading | Alpaca-Paper-Konto anlegen (kostenlos, nur Spielgeld), Schlüssel selbst in `bot/.env` eintragen, nie in den Chat | `bereiche/trading/bot/ANLEITUNG-ALPACA.md` | 2026-12-22 |
 | 20 | 2026-12-14 | Entscheidung | trading | Trading-Kriterien T0–T4 und Verlustgrenzen bestätigen (5 Fragen) | `bereiche/trading/risiko/KRITERIEN.md` | 2026-12-23 |
 | 20 | 2026-12-14 | Entscheidung | trading | Trading-Kriterien T0–T4 und Verlustgrenzen bestätigen (5 Fragen) | `bereiche/trading/risiko/KRITERIEN.md` | 2026-12-23 |
 | 14 | 2026-12-14 | Entscheidung | spiele | Roblox Studio für automatische Spieltests vorbereiten: Studio aktualisieren, im Assistant „… > Manage MCP Servers > Enable Studio as MCP server“ einschalten, Claude Code neu starten und „Roblox_Studio“ bestätigen | `.mcp.json` | 2026-12-18 |

@@ -16,6 +16,8 @@ Was hat funktioniert, was nicht, und warum? Die rechte Hand liest das vor jeder 
 - 2026-12-14: Fachbegriffe (z. B. Benchmark-ETF SPUS) in Freigaben immer in einem Satz erklären: Harun hat Freigabe 17 zuerst nicht verstanden, erst die Erklärung "wird nicht gekauft, nur Messlatte" hat sie lösbar gemacht.
 - 2026-12-14: Auf dem Desktop-PC startet `python` die Store-Attrappe und hängt. Immer D:/Programme/python312/python.exe verwenden.
 - 2026-12-15: Die Auslagerungsdatei (pagefile.sys) lag systemverwaltet auf C: und belegte bei 7,9 GB RAM bis 6,5 GB. Nach Verlegung auf D: hat C: 16,2 GB frei. Bei plötzlich fehlendem C:-Speicher zuerst Pagefile und Ruhezustand prüfen.
+- 2026-12-15: Alpaca Basic (kostenlos): Historische Minutenbalken mit feed=iex erst ab ca. 2020-07; mit feed=sip volle Historie ab 2016 inkl. Gesamtmarkt-Volumen (Daten älter als 15 Min.). Backtest daher auf SIP, Live-Paper auf IEX (Volumen dort ca. 3 % des Gesamtmarkts).
+- 2026-12-15: Roblox Studio: Nach Prüf- oder Play-Läufen hängt `close_place` am Speichern-Dialog, und `save_place` ist für Agenten gesperrt. Ein neuer Build lässt sich ohne Haruns Klick öffnen, indem man die .rbxlx-Datei per Start-Process in einem eigenen Studio-Fenster startet.
 
 ## Offene Fragen
 - 2026-12-14: Konditionen von Poki, GameDistribution und Steam-Anteil sind nicht auf Primärquellen belegt; Zahlen daraus nur als Vermutung nutzen.

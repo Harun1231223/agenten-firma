@@ -385,6 +385,26 @@
       ],
       "antwort": "Bestätigen",
       "beantwortetAm": "2026-12-15"
+    },
+    {
+      "id": 21,
+      "datum": "2026-12-15",
+      "typ": "Konto anlegen",
+      "bereich": "trading",
+      "titel": "Alpaca-Paper-Konto anlegen und Schlüssel in .env eintragen (kostenlos, nur Spielgeld)",
+      "beschreibung": "Für echte Kursdaten im Backtest (T1) braucht der Bot ein kostenloses Paper-Konto bei Alpaca. Kein echtes Geld, keine Einzahlung. Schritt für Schritt in bereiche/trading/bot/ANLEITUNG-ALPACA.md: Konto anlegen, Paper-Schlüssel erzeugen, in bereiche/trading/bot/.env eintragen (nie in den Chat), optional ntfy-Topic für Handy-Meldungen. SEC-Kontakt erst einmal leer lassen. Danach nur \"Alpaca eingetragen\" melden.",
+      "text": null,
+      "datei": "bereiche/trading/bot/ANLEITUNG-ALPACA.md",
+      "prioritaet": "hoch",
+      "dringendBis": "2026-12-22",
+      "status": "erledigt",
+      "optionen": [
+        "Erledigt",
+        "Später",
+        "Frage dazu"
+      ],
+      "antwort": "Erledigt (Alpaca-Paper-Schlüssel und ntfy-Topic in .env, SEC-Kontakt noch leer)",
+      "beantwortetAm": "2026-12-15"
     }
   ]
 }

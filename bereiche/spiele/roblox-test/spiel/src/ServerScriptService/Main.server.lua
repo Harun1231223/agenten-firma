@@ -3,22 +3,17 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+local Config = require(ReplicatedStorage.Shared.Config)
 local Katalog = require(ReplicatedStorage.Shared.Katalog)
 local Tagesfolge = require(ReplicatedStorage.Shared.Tagesfolge)
 
 local Module = script.Parent:WaitForChild("Module")
-local Welt = require(Module.Welt)
-local Kraene = require(Module.Kraene)
-local Daten = require(Module.Daten)
 local Analytics = require(Module.Analytics)
-local Denkmal = require(Module.Denkmal)
-local Emotes = require(Module.Emotes)
-local Runde = require(Module.Runde)
 
 -- Remotes und Info-Ordner (Attribute = Zustand für die Clients)
 local remotes = Instance.new("Folder")
 remotes.Name = "Remotes"
-for _, name in ipairs({ "Wurf", "Emote", "Nachricht", "FarbeWaehlen" }) do
+for _, name in ipairs({ "Wurf", "Emote", "Nachricht", "FarbeWaehlen", "Aktion", "Ereignis", "Ergebnis", "Rematch" }) do
 	local r = Instance.new("RemoteEvent")
 	r.Name = name
 	r.Parent = remotes
@@ -29,6 +24,52 @@ local info = Instance.new("Folder")
 info.Name = "RundenInfo"
 info:SetAttribute("Phase", "Warten")
 info.Parent = ReplicatedStorage
+
+-- v1.0-a: Sky Race (Standard) oder Storm Tower (Koop, alter Modus). Umschalten ueber Config.Modus.
+if Config.Modus == "rennen" then
+	local Arena = require(Module.Arena)
+	local Rennen = require(Module.Rennen)
+	local rennenRefs = Arena.init()
+	Rennen.start(info, remotes, rennenRefs)
+
+	local function kollision(char)
+		for _, d in ipairs(char:GetDescendants()) do
+			if d:IsA("BasePart") then
+				d.CollisionGroup = "Spieler"
+			end
+		end
+		char.DescendantAdded:Connect(function(d)
+			if d:IsA("BasePart") then
+				d.CollisionGroup = "Spieler"
+			end
+		end)
+	end
+	local function beitrittRennen(player)
+		player.CharacterAdded:Connect(kollision)
+		if player.Character then
+			kollision(player.Character)
+		end
+		Rennen.spielerBeitritt(player)
+	end
+	Players.PlayerAdded:Connect(beitrittRennen)
+	Players.PlayerRemoving:Connect(Rennen.spielerAbgang)
+	for _, p in ipairs(Players:GetPlayers()) do
+		task.spawn(beitrittRennen, p)
+	end
+	game:BindToClose(function()
+		Rennen.alleSpeichern()
+		task.wait(2)
+	end)
+	return
+end
+
+-- Koop-Modus (Storm Tower, bisheriger Code) -----------------------------------------
+local Welt = require(Module.Welt)
+local Kraene = require(Module.Kraene)
+local Daten = require(Module.Daten)
+local Denkmal = require(Module.Denkmal)
+local Emotes = require(Module.Emotes)
+local Runde = require(Module.Runde)
 
 local refs = Welt.bauen()
 Kraene.init(refs.Kraene)

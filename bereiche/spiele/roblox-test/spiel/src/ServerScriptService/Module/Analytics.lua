@@ -58,6 +58,38 @@ function A.rundeFertig(player, hoehe, ergebnis, dauer)
 	end)
 end
 
+-- v1.1 Messung (T1): Hoehe je Turm nach 30/60/90/120 s in die Konsole. Fehlende Werte (Runde frueher
+-- beendet) werden mit der Endhoehe gefuellt und mit * markiert.
+function A.messung(runde, tuerme, punkte)
+	local liste = {}
+	for _, T in pairs(tuerme) do
+		table.insert(liste, T)
+	end
+	table.sort(liste, function(a, b)
+		return a.slot < b.slot
+	end)
+	for _, T in ipairs(liste) do
+		local teile = {}
+		for _, mp in ipairs(punkte) do
+			local h = T.messung[mp]
+			if h == nil then
+				table.insert(teile, string.format("h%d=%.1f*", mp, T.hoehe))
+			else
+				table.insert(teile, string.format("h%d=%.1f", mp, h))
+			end
+		end
+		print(string.format(
+			"[Messung] Runde %d %s: %s ziel=%s perfects=%d spitze=%.1f",
+			runde,
+			T.name,
+			table.concat(teile, " "),
+			T.zielZeit and string.format("%.1fs", T.zielZeit) or "-",
+			T.perfects,
+			T.spitze
+		))
+	end
+end
+
 function A.weg(player)
 	zust[player] = nil
 end

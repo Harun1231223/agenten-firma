@@ -1,5 +1,5 @@
 --!nonstrict
--- Client: Oberfläche, Kran-Anzeige (lokal bewegt), Eingabe für Maus und Touch, Emotes, Farbwahl.
+-- Client Koop-Modus (Storm Tower): Oberfläche, Kran-Anzeige (lokal bewegt), Eingabe für Maus und Touch, Emotes, Farbwahl.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -9,6 +9,9 @@ local Debris = game:GetService("Debris")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config"))
+if Config.Modus ~= "koop" then
+	return -- v1.0-a: dieser Client gehoert zum Koop-Modus (Storm Tower); Sky Race nutzt ClientRennen
+end
 local Katalog = require(Shared:WaitForChild("Katalog"))
 local Kran = require(Shared:WaitForChild("Kran"))
 
@@ -36,10 +39,20 @@ local function datumEnglisch(tag)
 	return string.format("%s %d, %s", MONATE[tonumber(m)] or m, tonumber(t), j)
 end
 
-local function ton(name)
+-- Sound: spielt nur, wenn in Config.Sounds eine ID steht (leer = still, kein Fehler).
+-- tempo = PlaybackSpeed (Tonhoehe), laut = Lautstaerke-Faktor 0..1.
+local soundAn = true
+local function ton(name, tempo, laut)
+	if not soundAn then
+		return
+	end
 	local id = Config.Sounds[name]
 	if id and id ~= "" then
-		local s = neu("Sound", { SoundId = id, Volume = 0.5 }, Workspace)
+		local s = neu("Sound", {
+			SoundId = id,
+			Volume = (Config.SoundLautstaerke or 0.5) * (laut or 1),
+			PlaybackSpeed = tempo or 1,
+		}, Workspace)
 		s:Play()
 		Debris:AddItem(s, 5)
 	end
@@ -53,7 +66,7 @@ local dunkel = Color3.fromRGB(25, 28, 40)
 local screen = neu("ScreenGui", { Name = "HUD", ResetOnSpawn = false }, spieler:WaitForChild("PlayerGui"))
 
 local kopf = neu("Frame", {
-	Size = UDim2.fromOffset(460, 70),
+	Size = UDim2.fromOffset(460, 92),
 	Position = UDim2.new(0.5, -230, 0, 8),
 	BackgroundColor3 = dunkel,
 	BackgroundTransparency = 0.3,
@@ -77,22 +90,32 @@ local infoLabel = neu("TextLabel", {
 	TextSize = 16,
 	Text = "",
 }, kopf)
-
+-- v0.6: "Next block" mittig unter der Hoehenanzeige (nicht mehr oben links, dort liegt der Chat)
+local naechsterLabel = neu("TextLabel", {
+	Position = UDim2.fromOffset(0, 66),
+	Size = UDim2.new(1, 0, 0, 22),
+	BackgroundTransparency = 1,
+	TextColor3 = Color3.fromRGB(255, 220, 120),
+	Font = Enum.Font.GothamBold,
+	TextSize = 16,
+	Text = "",
+}, kopf)
+-- "Daily tower <Datum>" unten mittig, klein (Nebeninfo)
 local ecke = neu("TextLabel", {
-	Position = UDim2.fromOffset(10, 8),
-	Size = UDim2.fromOffset(200, 44),
+	AnchorPoint = Vector2.new(0.5, 1),
+	Position = UDim2.new(0.5, 0, 1, -8),
+	Size = UDim2.fromOffset(240, 18),
 	BackgroundTransparency = 1,
 	TextColor3 = weiss,
 	TextStrokeTransparency = 0.5,
 	Font = Enum.Font.Gotham,
-	TextSize = 14,
-	TextXAlignment = Enum.TextXAlignment.Left,
+	TextSize = 13,
 	Text = "",
 }, screen)
 
 local windBanner = neu("TextLabel", {
 	Size = UDim2.fromOffset(460, 54),
-	Position = UDim2.new(0.5, -230, 0, 90),
+	Position = UDim2.new(0.5, -230, 0, 112),
 	BackgroundColor3 = Color3.fromRGB(200, 60, 50),
 	BackgroundTransparency = 0.2,
 	TextColor3 = weiss,
@@ -105,7 +128,7 @@ neu("UICorner", { CornerRadius = UDim.new(0, 10) }, windBanner)
 
 local toast = neu("TextLabel", {
 	Size = UDim2.fromOffset(460, 40),
-	Position = UDim2.new(0.5, -230, 0, 152),
+	Position = UDim2.new(0.5, -230, 0, 174),
 	BackgroundColor3 = dunkel,
 	BackgroundTransparency = 0.25,
 	TextColor3 = weiss,
@@ -152,6 +175,23 @@ local balken = neu("Frame", {
 	BackgroundTransparency = 0.3,
 	BorderSizePixel = 0,
 }, wurfKnopf)
+
+-- Sound an/aus (neben dem Wurfknopf)
+local soundKnopf = neu("TextButton", {
+	Size = UDim2.fromOffset(90, 36),
+	Position = UDim2.new(0.5, 130, 1, -73),
+	BackgroundColor3 = dunkel,
+	BackgroundTransparency = 0.25,
+	TextColor3 = weiss,
+	Font = Enum.Font.GothamBold,
+	TextSize = 14,
+	Text = "Sound: on",
+}, screen)
+neu("UICorner", { CornerRadius = UDim.new(0, 8) }, soundKnopf)
+soundKnopf.Activated:Connect(function()
+	soundAn = not soundAn
+	soundKnopf.Text = soundAn and "Sound: on" or "Sound: off"
+end)
 
 -- Emotes
 local emoteLeiste = neu("Frame", {
@@ -246,11 +286,6 @@ remotes.Nachricht.OnClientEvent:Connect(function(text, art)
 			toast.Visible = false
 		end
 	end)
-	if art == "gut" then
-		ton("ende_erfolg")
-	elseif art == "schlecht" then
-		ton("ende_einsturz")
-	end
 end)
 
 -- Wurf / Eingabe ----------------------------------------------------------------
@@ -266,7 +301,7 @@ local function werfen()
 	end
 	letzterWurf = os.clock()
 	remotes.Wurf:FireServer(Workspace:GetServerTimeNow())
-	ton("wurf")
+	ton("wurf", 1, 0.8)
 end
 
 wurfKnopf.Activated:Connect(werfen)
@@ -383,6 +418,72 @@ local function kraeneBewegen()
 	balken.Size = UDim2.new(anteil, 0, 0, 6)
 end
 
+-- Klang-Ereignisse (nur Client; ohne IDs still) ----------------------------------------
+
+local letzteLandung = 0
+local function blockBeobachten(block)
+	if not block:IsA("BasePart") then
+		return
+	end
+	local fertig = false
+	block.Touched:Connect(function()
+		if fertig then
+			return
+		end
+		local tempo = block.AssemblyLinearVelocity.Magnitude
+		if tempo < Config.LandungMinTempo then
+			return
+		end
+		local jetzt = os.clock()
+		if jetzt - letzteLandung < Config.LandungMinAbstand then
+			return
+		end
+		fertig = true
+		letzteLandung = jetzt
+		local ziel = math.max(1, Config.Karte.ZielHoehe)
+		local hoeheAnteil = math.clamp((info:GetAttribute("Hoehe") or 0) / ziel, 0, 1)
+		ton("landung", 0.9 + 0.4 * hoeheAnteil, math.clamp(tempo / 60, 0.3, 1))
+	end)
+end
+local bloeckeOrdner = Workspace:WaitForChild("Bloecke")
+bloeckeOrdner.ChildAdded:Connect(blockBeobachten)
+
+local wackelSound = nil
+local function wackelnPruefen(bau)
+	local id = Config.Sounds.wackeln
+	if not id or id == "" then
+		return
+	end
+	local tempo = 0
+	if bau and soundAn then
+		local hoechster, hoehe = nil, -math.huge
+		for _, b in ipairs(bloeckeOrdner:GetChildren()) do
+			if b:IsA("BasePart") and b.Position.Y > hoehe and b.Position.Y < 200 then
+				hoehe = b.Position.Y
+				hoechster = b
+			end
+		end
+		if hoechster then
+			tempo = hoechster.AssemblyLinearVelocity.Magnitude
+		end
+	end
+	if tempo > 1.5 then
+		if not wackelSound then
+			wackelSound = neu("Sound", { SoundId = id, Looped = true, Volume = 0 }, Workspace)
+			wackelSound:Play()
+		end
+		wackelSound.Volume = (Config.SoundLautstaerke or 0.5) * math.clamp(tempo / 8, 0.2, 1)
+	elseif wackelSound then
+		wackelSound:Destroy()
+		wackelSound = nil
+	end
+end
+
+local meilensteine = {}
+local letzterBoe = 0
+local letzteSekunde = nil
+local letztePhase = ""
+
 -- Textanzeige --------------------------------------------------------------------
 
 local letzteWindPhase = ""
@@ -458,14 +559,57 @@ local function hudAktualisieren()
 		windBanner.Visible = false
 	end
 	if wp ~= letzteWindPhase then
-		if wp == "wind" then
-			ton(info:GetAttribute("IstSturm") and "sturm" or "wind")
+		if wp == "warnung" then
+			ton("boe_kommt")
 		end
 		letzteWindPhase = wp
 	end
+	if phase == "Bau" and wp == "wind" and os.clock() - letzterBoe >= Config.Wind.PulsPeriode then
+		letzterBoe = os.clock()
+		ton("boe", info:GetAttribute("IstSturm") and 0.8 or 1)
+	end
+
+	-- Countdown-Pieper, Rundenende
+	if phase == "Countdown" then
+		local rest = math.max(0, math.ceil((info:GetAttribute("EndeZeit") or jetzt) - jetzt))
+		if rest ~= letzteSekunde and rest <= 3 and rest >= 1 then
+			ton("countdown")
+		end
+		letzteSekunde = rest
+	else
+		letzteSekunde = nil
+	end
+	if phase ~= letztePhase then
+		if phase == "Bau" and letztePhase == "Countdown" then
+			ton("countdown_start")
+			meilensteine = {}
+		elseif phase ~= "Bau" and phase ~= "Countdown" and letztePhase == "Bau" then
+			local erg = info:GetAttribute("Ergebnis")
+			if erg == "sturm" then
+				ton("sieg")
+			elseif erg == "einsturz" then
+				ton("einsturz")
+			else
+				ton("niederlage")
+			end
+		end
+		letztePhase = phase
+	end
+	if phase == "Bau" then
+		local ziel = math.max(1, info:GetAttribute("Ziel") or Config.Karte.ZielHoehe)
+		local h = info:GetAttribute("Hoehe") or 0
+		for _, anteil in ipairs({ 0.25, 0.5, 0.75 }) do
+			if h >= ziel * anteil and not meilensteine[anteil] then
+				meilensteine[anteil] = true
+				ton("meilenstein", 0.9 + anteil * 0.4)
+			end
+		end
+	end
+	wackelnPruefen(phase == "Bau")
 
 	local form = Config.Formen[info:GetAttribute("NaechsteForm") or ""]
-	ecke.Text = string.format("Daily tower %s\nNext block: %s", datumEnglisch(info:GetAttribute("Tag")), form and form.name or "-")
+	naechsterLabel.Text = "Next block: " .. (form and form.name or "-")
+	ecke.Text = "Daily tower " .. datumEnglisch(info:GetAttribute("Tag"))
 end
 
 local zaehler = 0
