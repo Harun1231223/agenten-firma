@@ -1,0 +1,4 @@
+{"cik": "999001", "name": "BEISPIEL SOFTWARE INC (synthetisch)", "sic": "7372", "sicDescription": "Services-Prepackaged Software",
+ "exchanges": ["Nasdaq"],
+ "filings": {"recent": {"form": ["10-Q", "8-K", "10-K"], "filingDate": ["2021-05-05", "2021-03-01", "2021-02-20"],
+  "accessionNumber": ["A-2021-Q1", "A-2021-8K", "A-2021-10K"]}}}

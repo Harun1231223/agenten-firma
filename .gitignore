@@ -53,3 +53,9 @@ bereiche/youtube/stimmtest/test-tts/
 # Trading-Bot: Python-Umgebung und Not-Aus-Datei
 bereiche/trading/bot/.venv/
 bereiche/trading/bot/STOP
+
+# Bot: Not-Stopp-Markierung und Neustart-Freigabe (von Harun)
+bereiche/trading/bot/NOTSTOPP.json
+bereiche/trading/bot/NEUSTART-FREIGABE
+bereiche/trading/bot/**/__pycache__/
+bereiche/trading/bot/.pytest_cache/

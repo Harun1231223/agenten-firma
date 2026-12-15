@@ -1,0 +1,16 @@
+{"cik": 999001, "entityName": "BEISPIEL SOFTWARE INC (synthetisch, kein echter Wert)",
+ "facts": {"us-gaap": {
+  "LongTermDebtNoncurrent": {"units": {"USD": [
+    {"end": "2020-12-31", "val": 100.0, "accn": "A-2021-10K", "form": "10-K", "filed": "2021-02-20"},
+    {"end": "2021-03-31", "val": 120.0, "accn": "A-2021-Q1", "form": "10-Q", "filed": "2021-05-05"}]}},
+  "CashAndCashEquivalentsAtCarryingValue": {"units": {"USD": [
+    {"end": "2020-12-31", "val": 50.0, "accn": "A-2021-10K", "form": "10-K", "filed": "2021-02-20"},
+    {"end": "2021-03-31", "val": 60.0, "accn": "A-2021-Q1", "form": "10-Q", "filed": "2021-05-05"}]}},
+  "Revenues": {"units": {"USD": [
+    {"start": "2020-01-01", "end": "2020-12-31", "val": 1000.0, "accn": "A-2021-10K", "form": "10-K", "filed": "2021-02-20"},
+    {"start": "2020-10-01", "end": "2020-12-31", "val": 300.0, "accn": "A-2021-10K", "form": "10-K", "filed": "2021-02-20"},
+    {"start": "2021-01-01", "end": "2021-03-31", "val": 260.0, "accn": "A-2021-Q1", "form": "10-Q", "filed": "2021-05-05"}]}},
+  "InvestmentIncomeInterest": {"units": {"USD": [
+    {"start": "2020-01-01", "end": "2020-12-31", "val": 10.0, "accn": "A-2021-10K", "form": "10-K", "filed": "2021-02-20"},
+    {"start": "2021-01-01", "end": "2021-03-31", "val": 2.0, "accn": "A-2021-Q1", "form": "10-Q", "filed": "2021-05-05"}]}}
+ }}}

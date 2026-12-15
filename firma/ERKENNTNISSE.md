@@ -15,6 +15,7 @@ Was hat funktioniert, was nicht, und warum? Die rechte Hand liest das vor jeder 
 - 2026-12-14: Agenten-Berichte nicht blind übernehmen: einmal wurden Platzhalter-Dateien gemeldet, die nicht existierten, und ein JSON-Eintrag war ungültig. Nach jedem Agenten selbst nachsehen und check-data laufen lassen.
 - 2026-12-14: Fachbegriffe (z. B. Benchmark-ETF SPUS) in Freigaben immer in einem Satz erklären: Harun hat Freigabe 17 zuerst nicht verstanden, erst die Erklärung "wird nicht gekauft, nur Messlatte" hat sie lösbar gemacht.
 - 2026-12-14: Auf dem Desktop-PC startet `python` die Store-Attrappe und hängt. Immer D:/Programme/python312/python.exe verwenden.
+- 2026-12-15: Die Auslagerungsdatei (pagefile.sys) lag systemverwaltet auf C: und belegte bei 7,9 GB RAM bis 6,5 GB. Nach Verlegung auf D: hat C: 16,2 GB frei. Bei plötzlich fehlendem C:-Speicher zuerst Pagefile und Ruhezustand prüfen.
 
 ## Offene Fragen
 - 2026-12-14: Konditionen von Poki, GameDistribution und Steam-Anteil sind nicht auf Primärquellen belegt; Zahlen daraus nur als Vermutung nutzen.

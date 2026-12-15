@@ -1,6 +1,6 @@
 # Kriterien für die Stufen T0–T4
 
-**Status: Entwurf, wartet auf Haruns Bestätigung.** Geschrieben vom `risiko-manager` am 2026-12-14, bevor Strategie-Code entsteht. Verbindlich erst mit einem Eintrag in `firma/FREIGABEN.md`. Danach werden Kriterien nur mit neuer Freigabe geändert, nie nachträglich, um ein Ergebnis zu retten. Strenger machen ist jederzeit mit Begründung erlaubt, lockerer nur mit Freigabe und nur für künftige Tests.
+**Status: bestätigt 2026-12-15 (Freigabe 20).** Frage 4: Not-Aus Swing stoppt nur neue Käufe, Stops bleiben. Frage 5: nicht abschaltbare Broker-Zinsen werden gespendet. Echtes Kapital: offen bis vor T3. Beides bis T3 änderbar. Geschrieben vom `risiko-manager` am 2026-12-14, bevor Strategie-Code entsteht. Verbindlich erst mit einem Eintrag in `firma/FREIGABEN.md`. Danach werden Kriterien nur mit neuer Freigabe geändert, nie nachträglich, um ein Ergebnis zu retten. Strenger machen ist jederzeit mit Begründung erlaubt, lockerer nur mit Freigabe und nur für künftige Tests.
 
 **Pflichtkriterium (von Harun vorgegeben):** Rendite nach allen Kosten besser als SPUS kaufen und halten. Sonst Empfehlung: Beenden.
 

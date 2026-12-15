@@ -1,0 +1,152 @@
+"""SEC EDGAR: Fundamentaldaten und SIC-Codes MIT Einreichungsdatum (kein Look-Ahead, KRITERIEN Abschnitt 4).
+
+Nutzungsbedingungen der SEC (sec.gov/os/accessing-edgar-data): Pflicht-Header User-Agent mit Kontakt, hoechstens
+10 Anfragen pro Sekunde (hier: 5), automatisierter Abruf nur von data.sec.gov / www.sec.gov. Der User-Agent
+kommt AUSSCHLIESSLICH aus `.env` (SEC_USER_AGENT), nie aus dem Code. Fehlt er oder ist er der Platzhalter,
+wirft die Quelle EdgarFehler und fragt nichts an.
+
+Die Parser (`parse_*`) arbeiten auf JSON-Dateien im SEC-Format und laufen offline (Tests mit Fixtures).
+Marktkapitalisierung steht nicht in den Geschaeftsberichten (Kurs x Aktienzahl): sie wird mit
+`mit_marktkap` aus den Kursdaten ergaenzt, bis dahin ist die Kennzahl fehlend und der Wert UNBEKANNT.
+"""
+from __future__ import annotations
+
+import json
+import time
+import urllib.request
+from dataclasses import dataclass, replace
+from datetime import date, datetime
+
+from .daten import lade_env
+from .halal import Fundamentaldaten
+
+SEC_DATEN_URL = "https://data.sec.gov"
+PLATZHALTER_AGENT = "hier_name_und_kontakt"
+MIN_ABSTAND_SEKUNDEN = 0.2          # 5 Anfragen/s, weit unter dem SEC-Limit von 10/s
+FORMULARE = ("10-K", "10-Q", "10-K/A", "10-Q/A")
+
+# XBRL-Tags (us-gaap). Zinstragende Schulden und Zinsanlagen werden je Einreichung aufsummiert.
+SCHULDEN_TAGS = ("LongTermDebtNoncurrent", "LongTermDebtCurrent", "ShortTermBorrowings", "CommercialPaper",
+                 "LongTermDebt")
+ANLAGEN_TAGS = ("CashAndCashEquivalentsAtCarryingValue", "ShortTermInvestments", "MarketableSecuritiesCurrent",
+                "AvailableForSaleSecuritiesDebtSecuritiesCurrent")
+UMSATZ_TAGS = ("Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax", "SalesRevenueNet")
+ZINSEINNAHMEN_TAGS = ("InvestmentIncomeInterest", "InterestIncomeOther", "InterestAndOtherIncome")
+
+
+class EdgarFehler(Exception):
+    pass
+
+
+def lade_user_agent(env_pfad) -> str:
+    """User-Agent nur aus .env (SEC_USER_AGENT). Platzhalter oder leer = Fehler."""
+    ua = lade_env(env_pfad).get("SEC_USER_AGENT", "").strip()
+    if not ua or ua.startswith(PLATZHALTER_AGENT) or "@" not in ua:
+        raise EdgarFehler("SEC_USER_AGENT fehlt oder ist der Platzhalter (bot/.env, Format: 'Name kontakt@adresse')")
+    return ua
+
+
+def _cik10(cik: int | str) -> str:
+    return f"{int(cik):010d}"
+
+
+class EdgarQuelle:
+    """Abruf von data.sec.gov. In Tests nie benutzt (nur Parser). Kein Konto noetig, kostenlos."""
+
+    def __init__(self, env_pfad, abruf=None):
+        self._ua = lade_user_agent(env_pfad)
+        self._abruf = abruf or self._http
+        self._letzte = 0.0
+
+    def _http(self, url: str) -> dict:
+        warte = MIN_ABSTAND_SEKUNDEN - (time.monotonic() - self._letzte)
+        if warte > 0:
+            time.sleep(warte)
+        self._letzte = time.monotonic()
+        req = urllib.request.Request(url, headers={"User-Agent": self._ua, "Accept-Encoding": "identity"})
+        try:
+            with urllib.request.urlopen(req, timeout=20) as r:
+                return json.load(r)
+        except Exception as e:
+            raise EdgarFehler(f"EDGAR nicht erreichbar: {type(e).__name__}") from None
+
+    def submissions(self, cik) -> dict:
+        return self._abruf(f"{SEC_DATEN_URL}/submissions/CIK{_cik10(cik)}.json")
+
+    def companyfacts(self, cik) -> dict:
+        return self._abruf(f"{SEC_DATEN_URL}/api/xbrl/companyfacts/CIK{_cik10(cik)}.json")
+
+    def fundamentaldaten(self, symbol: str, cik) -> list[Fundamentaldaten]:
+        return parse_companyfacts(symbol, self.companyfacts(cik), parse_submissions(self.submissions(cik)))
+
+
+@dataclass(frozen=True)
+class Stammdaten:
+    cik: str
+    name: str
+    sic: str | None
+    sic_beschreibung: str | None
+    boersen: tuple[str, ...]
+    einreichungen: tuple[tuple[str, date, str], ...]      # (Formular, Einreichungsdatum, Zugangsnummer)
+
+
+def parse_submissions(j: dict) -> Stammdaten:
+    """Aus submissions/CIK##########.json. Einreichungsdatum = `filingDate` (nicht das Ende des Berichtsquartals)."""
+    r = j.get("filings", {}).get("recent", {})
+    formen, daten, nummern = r.get("form", []), r.get("filingDate", []), r.get("accessionNumber", [])
+    einr = tuple((f, date.fromisoformat(d), a) for f, d, a in zip(formen, daten, nummern) if f in FORMULARE)
+    return Stammdaten(_cik10(j.get("cik", 0)), j.get("name", ""), (str(j["sic"]) if j.get("sic") else None),
+                      j.get("sicDescription"), tuple(j.get("exchanges") or ()), einr)
+
+
+def _fakten(j: dict, tags) -> list[dict]:
+    """Alle Datenpunkte (USD) der Tags, jeweils mit `filed` (Einreichungsdatum) und `accn`."""
+    gaap = j.get("facts", {}).get("us-gaap", {})
+    aus = []
+    for tag in tags:
+        for p in gaap.get(tag, {}).get("units", {}).get("USD", []):
+            if "filed" in p and p.get("form") in FORMULARE:
+                aus.append({**p, "tag": tag})
+    return aus
+
+
+def parse_companyfacts(symbol: str, j: dict, stamm: Stammdaten | None = None) -> list[Fundamentaldaten]:
+    """Ein Fundamentaldaten-Satz je Einreichung (10-K/10-Q), `veroeffentlicht` = Einreichungsdatum.
+    Schulden/Anlagen: Stichtagswerte (end == Berichtsende) der Einreichung. Umsatz und Zinseinnahmen: der
+    laengste Zeitraum der Einreichung (Jahr bzw. Jahr-bis-heute), Zinseinnahmen nur mit gleichem Zeitraum."""
+    schulden, anlagen = _fakten(j, SCHULDEN_TAGS), _fakten(j, ANLAGEN_TAGS)
+    umsaetze, zinsen = _fakten(j, UMSATZ_TAGS), _fakten(j, ZINSEINNAHMEN_TAGS)
+    zugaenge = sorted({p["accn"] for p in schulden + anlagen + umsaetze if "accn" in p})
+    sic = stamm.sic if stamm else None
+    beschr = stamm.sic_beschreibung if stamm else None
+    aus: list[Fundamentaldaten] = []
+    for accn in zugaenge:
+        def je_accn(liste):
+            return [p for p in liste if p.get("accn") == accn]
+        u = je_accn(umsaetze)
+        if not u:
+            continue
+        bericht_ende = max(p["end"] for p in u)
+        gleiche = [p for p in u if p["end"] == bericht_ende and "start" in p]
+        if not gleiche:
+            continue
+        lang = max(gleiche, key=lambda p: (date.fromisoformat(p["end"]) - date.fromisoformat(p["start"])).days)
+        z = [p for p in je_accn(zinsen) if p.get("start") == lang["start"] and p["end"] == lang["end"]]
+
+        def stichtag(liste):
+            werte = {}
+            for p in je_accn(liste):
+                if p["end"] == bericht_ende and "start" not in p:
+                    werte[p["tag"]] = p["val"]
+            return sum(werte.values()) if werte else None
+
+        aus.append(Fundamentaldaten(
+            symbol=symbol, branche=beschr, zinsschulden=stichtag(schulden), zinsanlagen=stichtag(anlagen),
+            marktkap=[], umsatz=lang["val"], unerlaubte_einnahmen=(sum(p["val"] for p in z) if z else None),
+            veroeffentlicht=date.fromisoformat(lang["filed"]), sic=sic))
+    return sorted(aus, key=lambda d: d.veroeffentlicht)
+
+
+def mit_marktkap(d: Fundamentaldaten, marktkap: list[float]) -> Fundamentaldaten:
+    """Ergaenzt die Marktkapitalisierung (Kurs x Aktienzahl zum Stichtag, ggf. 36-Monats-Mittel) aus den Kursdaten."""
+    return replace(d, marktkap=list(marktkap))
