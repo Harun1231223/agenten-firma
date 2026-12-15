@@ -334,7 +334,7 @@
       "datei": "bereiche/spiele/roblox-test/STARTEN.md",
       "prioritaet": "hoch",
       "dringendBis": "2026-12-18",
-      "status": "beantwortet",
+      "status": "erledigt",
       "optionen": [
         "1 – kein Spaß",
         "2",
@@ -343,7 +343,8 @@
         "5 – macht richtig Spaß"
       ],
       "antwort": "2 – An scih hat es Potenzial ich will aber alles viel schneller haben es ist bis jz ein sehr langsames spiel das Goal von 20 mit so wenigen Blöcken zu erreichen finde ich zu wenig weil man sehr robust bauen muss weil der Wind echt stark ist also alles viel schneller machen es soll mehr abgehen und mehr spass erzeugen das reich fürs erste als feedback habe noch mehr zu sagen aber kommt dann später man bracuht also wenn der win so stark bleiben soll mehr blöcke schnelleres spiel und coole soundeffekte die zum temppo des spieks passen",
-      "beantwortetAm": "2026-12-15"
+      "beantwortetAm": "2026-12-15",
+      "notiz": "v0.5 Spaß 2; danach v0.6 Spaß 3, v1.0-a Spaß 3. Harun spielt künftig nur große Versionssprünge."
     },
     {
       "id": 19,
@@ -377,7 +378,7 @@
       "datei": "bereiche/trading/risiko/KRITERIEN.md",
       "prioritaet": "hoch",
       "dringendBis": "2026-12-23",
-      "status": "beantwortet",
+      "status": "erledigt",
       "optionen": [
         "Bestätigen",
         "Bestätigen mit Änderungen",
@@ -405,6 +406,58 @@
       ],
       "antwort": "Erledigt (Alpaca-Paper-Schlüssel und ntfy-Topic in .env, SEC-Kontakt noch leer)",
       "beantwortetAm": "2026-12-15"
+    },
+    {
+      "id": 22,
+      "datum": "2026-12-15",
+      "typ": "Veröffentlichen",
+      "bereich": "spiele",
+      "titel": "Sound-Upload bei Roblox: selbst erzeugte WAV-Dateien hochladen",
+      "beschreibung": "Die WAV-Dateien aus bereiche/spiele/roblox-test/sounds/ bei Roblox hochladen (selbst erzeugt, Lizenz laut sounds/LIZENZ.md: Eigenwerk). Der Upload macht Harun. Danach die IDs in Config.Sounds eintragen.",
+      "text": null,
+      "datei": "bereiche/spiele/roblox-test/sounds/LIZENZ.md",
+      "prioritaet": "niedrig",
+      "dringendBis": "2027-01-31",
+      "status": "offen"
+    },
+    {
+      "id": 23,
+      "datum": "2026-12-15",
+      "typ": "Rechtsfrage",
+      "bereich": "spiele",
+      "titel": "Markenanmeldung „Crane Clash“ (DPMA/EUIPO): ja oder nein, und wann?",
+      "beschreibung": "Eine Markenanmeldung kostet Geld. Frühestens sinnvoll, wenn das Spiel Zahlen hat. Die Namensprüfung (Roblox-Suche, TMview) hat Harun selbst gemacht, der Name ist Crane Clash.",
+      "text": null,
+      "datei": "firma/recherche/2026-12-15-namenspruefung-2.md",
+      "prioritaet": "niedrig",
+      "dringendBis": "2027-03-31",
+      "status": "offen"
+    },
+    {
+      "id": 24,
+      "datum": "2026-12-15",
+      "typ": "Entscheidung",
+      "bereich": "trading",
+      "titel": "SEC-User-Agent (Name + Kontakt-E-Mail) in .env eintragen",
+      "beschreibung": "Name und Kontakt-E-Mail werden bei jedem EDGAR-Abruf an die SEC gesendet. Sie sind nötig für die echte Halal-Historie. Ohne sie startet der Walk-Forward nicht. Eine eigene Firmen-Adresse ist möglich. Eintragen in bereiche/trading/bot/.env, nie in den Chat.",
+      "text": null,
+      "datei": "bereiche/trading/bot/ANLEITUNG-ALPACA.md",
+      "prioritaet": "hoch",
+      "dringendBis": "2026-12-22",
+      "status": "offen"
+    },
+    {
+      "id": 25,
+      "datum": "2026-12-15",
+      "typ": "Entscheidung",
+      "bereich": "spiele",
+      "titel": "Crane Clash: offene Fragen aus dem Konzept v1.2 (Abschnitt 6.4)",
+      "beschreibung": "Noch offen: Altersfreigabe/Fragebogen, Preisniveau (Empfehlung < 250 R$), Collector-Game-Pass ja/nein, Einladen-Belohnung. Beantwortet sind schon: erst später verkaufen, private Server gratis, Name Crane Clash. Die Fragen blockieren den Bau nicht.",
+      "text": null,
+      "datei": "bereiche/spiele/roblox-test/KONZEPT-v1.2.md",
+      "prioritaet": "niedrig",
+      "dringendBis": "2027-01-31",
+      "status": "offen"
     }
   ]
 }

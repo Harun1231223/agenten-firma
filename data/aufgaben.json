@@ -21,7 +21,7 @@
       "bereich": "trading",
       "titel": "Kriterien für T0–T4 schreiben (KRITERIEN.md)",
       "agent": "risiko-manager",
-      "status": "offen",
+      "status": "erledigt",
       "bis": "2027-01-03"
     },
     {
@@ -53,7 +53,7 @@
       "bereich": "youtube",
       "titel": "Serienbibel: Welt, Figuren, Ton, Format",
       "agent": "youtube-autor",
-      "status": "offen",
+      "status": "wartet",
       "bis": "2026-12-20"
     },
     {
@@ -61,7 +61,7 @@
       "bereich": "youtube",
       "titel": "Gutachten zur Serienbibel",
       "agent": "skript-doktor",
-      "status": "offen",
+      "status": "wartet",
       "bis": "2026-12-23"
     },
     {
@@ -69,7 +69,7 @@
       "bereich": "youtube",
       "titel": "Figuren-Rigs und Werkzeugtest (Remotion oder Manim)",
       "agent": "animationsstudio",
-      "status": "offen",
+      "status": "wartet",
       "bis": "2026-12-28"
     },
     {
@@ -117,7 +117,7 @@
       "bereich": "youtube",
       "titel": "Serienbibel überarbeiten, 2–3 Pilotformate als Loglines",
       "agent": "youtube-autor",
-      "status": "offen",
+      "status": "wartet",
       "bis": "2026-12-27"
     },
     {
@@ -125,7 +125,7 @@
       "bereich": "youtube",
       "titel": "Serienbibel lesen und Feedback geben",
       "agent": "harun",
-      "status": "offen",
+      "status": "wartet",
       "bis": "2026-12-27"
     },
     {
@@ -181,7 +181,7 @@
       "bereich": "youtube",
       "titel": "Zielgruppe des Kanals entscheiden (Freigabe 15)",
       "agent": "harun",
-      "status": "offen",
+      "status": "wartet",
       "bis": "2026-12-23"
     },
     {
@@ -191,6 +191,30 @@
       "agent": "dashboard-entwickler",
       "status": "erledigt",
       "bis": "2026-12-14"
+    },
+    {
+      "id": 25,
+      "bereich": "trading",
+      "titel": "Bot-Gerüst (nur Paper) bauen: Daten, Halal-Screening, Strategie-Module, Zeitmaschine",
+      "agent": "trading-entwickler",
+      "status": "erledigt",
+      "bis": null
+    },
+    {
+      "id": 26,
+      "bereich": "trading",
+      "titel": "risiko-manager prüft die Zeitmaschine und die behobenen Mängel (Checkliste S1–S8, S14, S15)",
+      "agent": "risiko-manager",
+      "status": "offen",
+      "bis": null
+    },
+    {
+      "id": 27,
+      "bereich": "spiele",
+      "titel": "Crane Clash v1.3 (Umbenennung, Balance, pruefer-Vorschläge), erst nach Haruns Startsignal",
+      "agent": "game-designer",
+      "status": "wartet",
+      "bis": null
     }
   ]
 }

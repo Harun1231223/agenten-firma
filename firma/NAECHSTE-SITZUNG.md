@@ -7,7 +7,7 @@ Stand: 2026-12-15 abends (Sitzungsende bei ca. 71 %+ Nutzung). Die rechte Hand l
 ## Zuerst prüfen
 1. **Kursdaten-Download** (Hintergrundprozess `zeitmaschine_download.py --threads 8`, gestartet 15.12. 16:37, ca. 3–4 h, Ziel ca. 3,5 GB in `D:\Firma\trading-daten\kurse`). Stand: `cd bereiche\trading\bot` und `D:\Programme\python312\python.exe zeitmaschine_download.py --stand`. Unvollständig → mit `--threads 8` fortsetzen (wiederaufnehmbar).
 2. **Tests:** `D:\Programme\python312\python.exe bereiche\trading\bot\pytest_lauf.py -q` (gemeldet: 406 passed). Am 15.12. lief der Testlauf parallel zum Download auffällig lange – nachsehen, ob ein Test auf die echten Daten/Sperren wartet.
-3. **Commit-Stand:** Bot-Code der Zeitmaschine und der Strategie (zm_*.py, strategie_*.py, Tests) ist evtl. noch nicht committet → `git status`, wenn Tests grün: committen.
+3. **Commit-Stand:** Bot-Code (Strategie + Zeitmaschine) committet in 92f12d8 (406 Tests grün, Testlauf 3,5 min wegen parallelem Download).
 
 ## Trading (nächste Schritte zu T1)
 - Gebaut: Gerüst (2 Prüfrunden risiko-manager, alle „muss vor T1“-Mängel + N1–N3, R1–R4 behoben), Strategie (`bereiche/trading/STRATEGIE-T1.md`, Register S01–S05, D01–D03), Zeitmaschine (`bot/ZEITMASCHINE-BERICHT.md`: Walk-Forward, Monte-Carlo 10.000, Register-Schutz). **Noch KEIN Abschnitt-B- oder Tresor-Lauf, keine Kennzahlen.**

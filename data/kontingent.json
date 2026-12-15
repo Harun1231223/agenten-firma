@@ -4,22 +4,22 @@
       "woche": "2026-12-14",
       "fokus": [
         "spiele",
-        "youtube"
+        "trading"
       ],
       "verteilung": [
         {
           "bereich": "spiele",
-          "anteil": 35,
+          "anteil": 45,
           "aufgaben": "Plattform-Recherche, Konzept, Prototyp-Start"
         },
         {
           "bereich": "youtube",
-          "anteil": 35,
-          "aufgaben": "Humor-Analyse, Serienbibel"
+          "anteil": 0,
+          "aufgaben": "pausiert bis auf Weiteres (Harun 15.12.)"
         },
         {
           "bereich": "trading",
-          "anteil": 20,
+          "anteil": 45,
           "aufgaben": "T0-Recherche"
         },
         {

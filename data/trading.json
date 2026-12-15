@@ -1,18 +1,140 @@
 {
   "stufe": "T0",
-  "benchmark": { "name": "Halal-ETF (noch festzulegen)", "symbol": null },
-  "kriterienBestaetigt": false,
+  "benchmark": {
+    "name": "Halal-ETF (noch festzulegen)",
+    "symbol": null
+  },
+  "kriterienBestaetigt": true,
   "kriterien": [
-    { "stufe": "T1", "kriterium": "Rendite nach allen Kosten besser als Halal-ETF halten (Out-of-Sample)", "ziel": "> Benchmark", "wert": null, "status": "ungeprueft" },
-    { "stufe": "T1", "kriterium": "Walk-Forward-Test bestanden", "ziel": "laut KRITERIEN.md", "wert": null, "status": "ungeprueft" },
-    { "stufe": "T1", "kriterium": "Keine Look-Ahead- und Survivorship-Fehler (Gutachten Risiko-Manager)", "ziel": "keine Befunde", "wert": null, "status": "ungeprueft" },
-    { "stufe": "T1", "kriterium": "Halal-Filter im Backtest aktiv und zeitpunktgenau", "ziel": "ja", "wert": null, "status": "ungeprueft" },
-    { "stufe": "T2", "kriterium": "Paper-Trading mindestens 3 Monate", "ziel": "≥ 3 Monate", "wert": null, "status": "ungeprueft" },
-    { "stufe": "T2", "kriterium": "Harte Limits und Not-Aus getestet", "ziel": "Tests grün", "wert": null, "status": "ungeprueft" },
-    { "stufe": "T2", "kriterium": "Schlüssel ohne Auszahlungsrecht, .env in .gitignore", "ziel": "ja", "wert": null, "status": "ungeprueft" }
+    {
+      "stufe": "T1",
+      "kriterium": "Rendite nach allen Kosten besser als Halal-ETF halten (Out-of-Sample)",
+      "ziel": "> Benchmark",
+      "wert": null,
+      "status": "ungeprueft"
+    },
+    {
+      "stufe": "T1",
+      "kriterium": "Walk-Forward-Test bestanden",
+      "ziel": "laut KRITERIEN.md",
+      "wert": null,
+      "status": "ungeprueft"
+    },
+    {
+      "stufe": "T1",
+      "kriterium": "Keine Look-Ahead- und Survivorship-Fehler (Gutachten Risiko-Manager)",
+      "ziel": "keine Befunde",
+      "wert": null,
+      "status": "ungeprueft"
+    },
+    {
+      "stufe": "T1",
+      "kriterium": "Halal-Filter im Backtest aktiv und zeitpunktgenau",
+      "ziel": "ja",
+      "wert": null,
+      "status": "ungeprueft"
+    },
+    {
+      "stufe": "T2",
+      "kriterium": "Paper-Trading mindestens 3 Monate",
+      "ziel": "≥ 3 Monate",
+      "wert": null,
+      "status": "ungeprueft"
+    },
+    {
+      "stufe": "T2",
+      "kriterium": "Harte Limits und Not-Aus getestet",
+      "ziel": "Tests grün",
+      "wert": null,
+      "status": "ungeprueft"
+    },
+    {
+      "stufe": "T2",
+      "kriterium": "Schlüssel ohne Auszahlungsrecht, .env in .gitignore",
+      "ziel": "ja",
+      "wert": null,
+      "status": "ungeprueft"
+    },
+    {
+      "stufe": "T1",
+      "kriterium": "S1 Risiko pro Trade",
+      "ziel": "Order mit Risiko über dem Limit wird blockiert",
+      "wert": null,
+      "status": "nicht_erfuellt"
+    },
+    {
+      "stufe": "T1",
+      "kriterium": "S2 Positionsgröße, offene Positionen, Summen-Risiko",
+      "ziel": "jede Überschreitung blockiert",
+      "wert": null,
+      "status": "nicht_erfuellt"
+    },
+    {
+      "stufe": "T1",
+      "kriterium": "S3 Tagesverlust-Limit",
+      "ziel": "nach Erreichen keine neuen Käufe, Daytrading schließt alles",
+      "wert": null,
+      "status": "nicht_erfuellt"
+    },
+    {
+      "stufe": "T1",
+      "kriterium": "S4 Not-Stopp bei 15 % Drawdown",
+      "ziel": "Bot stoppt und kann sich nicht selbst wieder starten, nur über eine Freigabe-Markierung von Harun",
+      "wert": null,
+      "status": "erfuellt"
+    },
+    {
+      "stufe": "T1",
+      "kriterium": "S5 Halal-Prüfung vor jeder Order",
+      "ziel": "nicht erlaubte, unbekannte oder veraltete Einstufung wird blockiert",
+      "wert": null,
+      "status": "ungeprueft"
+    },
+    {
+      "stufe": "T1",
+      "kriterium": "S6 Nur Long, kein Margin, kein Free Riding",
+      "ziel": "Verkauf über Bestand, Kauf über abgerechnetes Geld und Verkauf vor Abrechnung blockiert",
+      "wert": null,
+      "status": "nicht_erfuellt"
+    },
+    {
+      "stufe": "T1",
+      "kriterium": "S7 Nur Aktien, nur reguläre Handelszeit",
+      "ziel": "Option, ETF, Krypto, Vor-/Nachbörse blockiert",
+      "wert": null,
+      "status": "erfuellt"
+    },
+    {
+      "stufe": "T1",
+      "kriterium": "S8 Pause-Fenster",
+      "ziel": "an FOMC-, CPI-, Arbeitsmarkt-Tagen keine neuen Käufe im Fenster",
+      "wert": null,
+      "status": "ungeprueft"
+    },
+    {
+      "stufe": "T1",
+      "kriterium": "S14 Schlüssel",
+      "ziel": ".env in .gitignore, kein Schlüssel in der Git-Historie, Live-Zugang ohne Haruns Schalter gesperrt, Schlüssel ohne Auszahlungsrecht",
+      "wert": null,
+      "status": "ungeprueft"
+    },
+    {
+      "stufe": "T1",
+      "kriterium": "S15 Journal",
+      "ziel": "jede Order mit allen Feldern, täglicher Abgleich mit Broker ohne Differenz",
+      "wert": null,
+      "status": "erfuellt"
+    }
   ],
-  "kennzahlen": { "backtest": null, "paper": null, "live": null },
-  "kurven": { "backtest": [], "paper": [] },
+  "kennzahlen": {
+    "backtest": null,
+    "paper": null,
+    "live": null
+  },
+  "kurven": {
+    "backtest": [],
+    "paper": []
+  },
   "trades": [],
-  "hinweis": "Noch kein Code und keine Ergebnisse. Die Kriterien legt der risiko-manager nach T0 fest, Harun bestätigt sie."
+  "hinweis": "Kriterien T0–T4 von Harun bestätigt (15.12.). Gerüst, Strategie und Zeitmaschine gebaut (406 Tests), Kursdaten laden. Noch keine Backtest-Ergebnisse: zuerst prüft der risiko-manager die Zeitmaschine, außerdem fehlt der SEC-Kontakt für die Halal-Historie."
 }
