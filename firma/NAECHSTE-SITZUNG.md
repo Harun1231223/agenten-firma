@@ -12,9 +12,7 @@ Stand: 2026-12-15 nachmittags (laufend gepflegt, falls das Nutzungslimit die Sit
 
 ## Liefen zuletzt (prüfen, ob fertig)
 1. **Spiele:** v1.0-a gespielt (Spaß 3, „Böe cool, viel mehr rausholen“). Harun: Designer bringt pro Version neue Konzepte, **pruefer testet jede Version vor Harun** (spieltester aus Kostengründen ausgelassen). `KONZEPT-v1.1.md` fertig (Brace, Curveball, Hold/Swap, Checkpoints, Cloud Line 30). **Läuft: game-entwickler baut v1.1** → `roblox-test/AENDERUNGEN-v1.1.md`, Build `D:\Firma\roblox-builds\up-together-v1.1.rbxlx`. Fehlt die Datei: Lauf abgebrochen, `git diff roblox-test/spiel` ansehen und mit „v1.1 fortsetzen“ neu starten. Danach: pruefer (Abnahme T1–T24 in Studio) → Harun spielt.
-2. **Trading:** risiko-manager-Nachprüfung fertig (`risiko/NACHPRUEFUNG-GERUEST-2026-12-15.md`): T1-Basis mit Restauflagen, neue Umgehungen N1–N3, Auflagen R1–R4. **Läuft: trading-entwickler behebt N1–N3, R1–R4** → `bot/MAENGEL-BEHOBEN-2-2026-12-15.md`. Abnahme: alle Tests grün, in `test_risiko_pruefung_2.py` nur die 4 @mangel-Zeilen entfernt (Stand vorher: 318 passed, 4 xfailed). Keine neue Opus-Nachprüfung nötig, R1–R4 prüft der risiko-manager am T1-Tor. Danach T1 vorbereiten (trading-quant).
-   Fragen 1–3 (Abschnitt 7) beantwortet: alles gesperrt lassen, strengerer Wert (ENTSCHEIDUNGEN 15.12.). Harun hat Commit freigegeben: nach Ende des trading-entwickler-Laufs alles committen.
-   Empfehlung risiko-manager: `bereiche/trading/bot/` committen, damit Teständerungen per Diff prüfbar sind.
+2. **Trading: Gerüst fertig und committet (a84e0c5)**, 347 Tests grün, N1–N3 und R1–R4 behoben (`bot/MAENGEL-BEHOBEN-2-2026-12-15.md`). Halal-Zweifelsfälle bleiben gesperrt (Harun). Nächste Schritte zu T1: (a) `rechercheur` sammelt historische Termine FOMC/CPI/Arbeitsmarkt mit Quelle je Jahr (federalreserve.gov, bls.gov) im Format aus dem Bericht; (b) `trading-quant` (Opus) schreibt die Strategie + Zeitmaschine; offen außerdem Split-Bereinigung in `marktkap.py`, M23, N5, N7–N9.
 
 ## Danach
 - **Spiele:** `spieltester` misst V1–V15 in Studio → `pruefer` → Harun spielt (Spaß 1–5). Ggf. zweiter Entwickler-Lauf für Rest von Paket A, dann Paket B.
