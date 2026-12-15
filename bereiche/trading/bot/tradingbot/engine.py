@@ -23,7 +23,7 @@ from .zeit import ist_aware, naechster_handelstag, zu_et
 
 class Bot:
     def __init__(self, konto: PaperKonto, zustand: KontoZustand, journal: Journal, melder: Melder,
-                 modus: Modus = Modus.PAPER, strikt: bool | None = None):
+                 modus: Modus = Modus.PAPER, strikt: bool | None = None, hoechststand_datei_nur_bei_aenderung: bool = False):
         if modus not in (Modus.PAPER, Modus.BACKTEST):
             raise ValueError("Nur Paper oder Backtest. Kein Echtgeld-Pfad.")
         self.konto, self.z, self.journal, self.melder, self.modus = konto, zustand, journal, melder, modus
@@ -39,6 +39,10 @@ class Bot:
         if modus is Modus.BACKTEST and not strikt:
             raise ValueError("Backtest nur mit strikten Pruefungen (R1/R3/R4)")
         zustand.aufwaermung_pflicht = zustand.halal_nur_datiert = zustand.kalender_pflicht = bool(strikt)
+        # Zeitmaschine (Geschwindigkeit): Hoechststand-Datei nur lesen/schreiben, wenn sich der Wert aendert. Im Paper-Betrieb
+        # bleibt es bei False (Datei wird bei jedem Abgleich geprueft).
+        self._hs_nur_aenderung = bool(hoechststand_datei_nur_bei_aenderung)
+        self._hs_zuletzt: tuple | None = None
         self._tag: date | None = None               # laufender Handelstag (ET)
         self._tagesverlust_gemeldet: date | None = None
         self._kurse: dict[str, float] = {}
@@ -64,6 +68,8 @@ class Bot:
 
     def _hoechststand_speichern(self) -> None:
         z = self.z
+        if self._hs_nur_aenderung and self._hs_zuletzt == (z.hoechststand, z.halbierung_aktiv):
+            return
         if z.hoechststand_datei and not z.hoechststand_defekt:
             try:
                 alt = notaus.hoechststand_lesen(z.hoechststand_datei)
@@ -72,6 +78,7 @@ class Bot:
                 return
             if alt != (z.hoechststand, z.halbierung_aktiv):
                 notaus.hoechststand_schreiben(z.hoechststand_datei, z.hoechststand, z.halbierung_aktiv)
+            self._hs_zuletzt = (z.hoechststand, z.halbierung_aktiv)
 
     def neustart_pruefen(self, jetzt: datetime) -> bool:
         """Hat Harun NEUSTART-FREIGABE abgelegt? Dann gilt das Kapital beim Neustart als neuer Hoechststand
@@ -142,6 +149,42 @@ class Bot:
     def _uhr_vor(self, zeit: datetime) -> None:
         if ist_aware(zeit) and (self.uhr is None or zeit > self.uhr):
             self.uhr = zeit
+
+    def kurse_vergessen(self, behalten: set[str]) -> None:
+        """Zeitmaschine (Geschwindigkeit): letzte Kurse von Symbolen ohne Position/Order aus dem Zwischenspeicher
+        nehmen. Die Tageswerte (ATR, Volumen) bleiben. Vor einer Order wird der Kurs per Balken neu gesetzt."""
+        for k in [s for s in self._kurse if s not in behalten]:
+            del self._kurse[k]
+        for k in [s for s in self.tracker._kurs if s not in behalten]:
+            del self.tracker._kurs[k]
+
+    # ---- Corporate Actions ----
+    def split_anwenden(self, symbol: str, faktor: float) -> float:
+        """Aktiensplit am Ex-Tag (Zeitmaschine/Paper): Stueckzahl x Faktor, Kurs, Einstieg und Stop / Faktor.
+        Bruchteile werden als Bargeld in abgerechnetes Guthaben gutgeschrieben (Barausgleich, wie beim Broker).
+        Gibt den Barausgleich zurueck. Aendert nur den Bestand, erzeugt keine Order und kein Trade-Journal."""
+        symbol = symbol.upper()
+        if not isinstance(faktor, (int, float)) or isinstance(faktor, bool) or not math.isfinite(faktor) or faktor <= 0:
+            raise ValueError("Split-Faktor muss positiv und endlich sein")
+        for kurse in (self._kurse, self.tracker._kurs):
+            if symbol in kurse:
+                kurse[symbol] = kurse[symbol] / faktor
+        pos = self.konto.positionen.get(symbol)
+        if pos is None:
+            return 0.0
+        neu_menge = pos.menge * faktor
+        ganz = int(neu_menge + 1e-9)
+        bar = (neu_menge - ganz) * (pos.letzter_kurs / faktor) if neu_menge - ganz > 1e-9 else 0.0
+        pos.einstieg /= faktor
+        pos.letzter_kurs /= faktor
+        if pos.stop is not None:
+            pos.stop /= faktor
+        if ganz <= 0:
+            del self.konto.positionen[symbol]
+        else:
+            pos.menge = ganz
+        self.konto.abgerechnet += bar
+        return bar
 
     # ---- Notfaelle ----
     def pruefe_notfaelle(self, jetzt: datetime, kurse: dict[str, float]) -> list[str]:

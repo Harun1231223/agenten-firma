@@ -65,7 +65,13 @@ class MarktdatenTracker:
 
     def daten(self, sym: str, heute: date | None = None) -> Marktdaten:
         """Werte aus abgeschlossenen Tagen. Ist `heute` gegeben, zaehlen nur Tage davor."""
-        tage = [t for t in self._tage.get(sym, []) if heute is None or t.tag < heute]
+        alle = self._tage.get(sym, [])
+        ende = len(alle)
+        if heute is not None:                       # aufsteigend sortiert: von hinten bis zum ersten Tag vor `heute`
+            while ende > 0 and alle[ende - 1].tag >= heute:
+                ende -= 1
+        # Es zaehlen nur die letzten Tage (ATR braucht 15, Volumen 20): kein Durchlauf ueber die ganze Historie
+        tage = alle[max(0, ende - (VOLUMEN_TAGE + ATR_TAGE)):ende]
         o = self._offen.get(sym)
         if o is not None and heute is not None and o.tag < heute:
             tage = tage + [o]

@@ -6,28 +6,36 @@ Alle Zeitstempel im Bot sind timezone-aware (UTC) oder werden hier so behandelt.
 """
 from __future__ import annotations
 
+import functools
 from datetime import date, datetime, time, timedelta, timezone
 
 from .konstanten import BOERSE_OEFFNUNG_ET, BOERSE_SCHLUSS_ET, DAYTRADING_SCHLUSS_ET
 
 
+@functools.lru_cache(maxsize=None)
 def _nth_weekday(jahr: int, monat: int, wochentag: int, n: int) -> date:
     d = date(jahr, monat, 1)
     d += timedelta(days=(wochentag - d.weekday()) % 7)
     return d + timedelta(weeks=n - 1)
 
 
+@functools.lru_cache(maxsize=None)
 def _last_weekday(jahr: int, monat: int, wochentag: int) -> date:
     d = date(jahr + (monat == 12), monat % 12 + 1, 1) - timedelta(days=1)
     return d - timedelta(days=(d.weekday() - wochentag) % 7)
 
 
+@functools.lru_cache(maxsize=None)
+def _dst_grenzen(j: int) -> tuple[datetime, datetime]:
+    beginn = datetime.combine(_nth_weekday(j, 3, 6, 2), time(7), tzinfo=timezone.utc)   # 2:00 EST = 7:00 UTC
+    ende = datetime.combine(_nth_weekday(j, 11, 6, 1), time(6), tzinfo=timezone.utc)    # 2:00 EDT = 6:00 UTC
+    return beginn, ende
+
+
 def et_offset_stunden(utc: datetime) -> int:
     """-4 (EDT) oder -5 (EST) fuer einen UTC-Zeitpunkt."""
     utc = utc.astimezone(timezone.utc)
-    j = utc.year
-    beginn = datetime.combine(_nth_weekday(j, 3, 6, 2), time(7), tzinfo=timezone.utc)   # 2:00 EST = 7:00 UTC
-    ende = datetime.combine(_nth_weekday(j, 11, 6, 1), time(6), tzinfo=timezone.utc)    # 2:00 EDT = 6:00 UTC
+    beginn, ende = _dst_grenzen(utc.year)
     return -4 if beginn <= utc < ende else -5
 
 
@@ -74,7 +82,8 @@ def _beobachtet(d: date) -> date:
     return d
 
 
-def boersenfeiertage(jahr: int) -> set[date]:
+@functools.lru_cache(maxsize=None)
+def boersenfeiertage(jahr: int) -> frozenset[date]:
     f = {
         *([_beobachtet(date(jahr, 1, 1))] if date(jahr, 1, 1).weekday() != 5 else []),  # Sa: Boerse offen
         _nth_weekday(jahr, 1, 0, 3),                  # MLK
@@ -88,7 +97,7 @@ def boersenfeiertage(jahr: int) -> set[date]:
     }
     if jahr >= 2022:
         f.add(_beobachtet(date(jahr, 6, 19)))
-    return f
+    return frozenset(f)
 
 
 # Sonderschliessungen (keine Feiertage nach Regel): Staatstrauer, Anschlaege, Sturm. Quelle: NYSE-Mitteilungen,
@@ -103,7 +112,8 @@ SONDERSCHLIESSUNGEN = frozenset({
 })
 
 
-def halbtage(jahr: int) -> set[date]:
+@functools.lru_cache(maxsize=None)
+def halbtage(jahr: int) -> frozenset[date]:
     """Handelstage mit Schluss 13:00 ET: Tag nach Thanksgiving, 24.12. und 3.7., jeweils nur an Handelstagen
     (3.7. nur, wenn der 4.7. ein Wochentag ist, 24.12. nur, wenn der 25.12. ein Wochentag ist)."""
     h = {_nth_weekday(jahr, 11, 3, 4) + timedelta(days=1)}
@@ -113,7 +123,7 @@ def halbtage(jahr: int) -> set[date]:
     d24, d25 = date(jahr, 12, 24), date(jahr, 12, 25)
     if d24.weekday() < 5 and d25.weekday() < 5:
         h.add(d24)
-    return {d for d in h if d.weekday() < 5 and d not in boersenfeiertage(jahr)}
+    return frozenset(d for d in h if d.weekday() < 5 and d not in boersenfeiertage(jahr))
 
 
 def ist_handelstag(d: date) -> bool:

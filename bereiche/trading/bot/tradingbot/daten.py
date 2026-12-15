@@ -9,10 +9,13 @@ from __future__ import annotations
 import json
 import os
 import random
+import threading
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from typing import Protocol
 
 from .konstanten import ALPACA_DATEN_URL
@@ -121,29 +124,77 @@ class AlpacaQuelle:
         self._key = key_id or env.get("ALPACA_KEY_ID") or os.environ.get("ALPACA_KEY_ID")
         self._secret = secret or env.get("ALPACA_SECRET_KEY") or os.environ.get("ALPACA_SECRET_KEY")
 
-    def balken(self, symbol, von, bis, dauer_min=1):
+    # Ratenbegrenzung (Basic: 200 Anfragen/Minute). Wir bleiben mit 150 deutlich darunter.
+    MIN_ABSTAND_S = 60.0 / 150.0
+    _letzter_abruf = 0.0
+    _sperre = threading.Lock()      # gemeinsame Ratenbegrenzung fuer alle Threads
+
+    def _get(self, pfad: str, query: dict, versuche: int = 6) -> dict:
+        """Ein lesender GET gegen die Marktdaten-API (data.alpaca.markets). Schluessel gehen nur in den Header,
+        nie in Fehlertexte. 429/5xx: Wartezeit und Wiederholung. Kein Trading-Endpunkt, keine Orders."""
         if not self._key or not self._secret:
             raise DatenFehler("Alpaca-Schluessel fehlen (bot/.env). Konto legt Harun an.")
-        tf = "1Min" if dauer_min == 1 else ("1Day" if dauer_min == 1440 else f"{dauer_min}Min")
-        aus: list[Balken] = []
-        token = None
-        while True:
-            q = {"timeframe": tf, "start": von.astimezone(timezone.utc).isoformat(),
-                 "end": bis.astimezone(timezone.utc).isoformat(), "feed": self.feed,
-                 "adjustment": "raw", "limit": "10000"}   # unbereinigt (KRITERIEN Abschnitt 4)
-            if token:
-                q["page_token"] = token
-            url = f"{ALPACA_DATEN_URL}/v2/stocks/{urllib.parse.quote(symbol)}/bars?{urllib.parse.urlencode(q)}"
+        url = f"{ALPACA_DATEN_URL}{pfad}?{urllib.parse.urlencode(query)}"
+        letzter = "unbekannt"
+        for v in range(versuche):
+            with AlpacaQuelle._sperre:
+                warte = self.MIN_ABSTAND_S - (time.monotonic() - AlpacaQuelle._letzter_abruf)
+                if warte > 0:
+                    time.sleep(warte)
+                AlpacaQuelle._letzter_abruf = time.monotonic()
             req = urllib.request.Request(url, headers={"APCA-API-KEY-ID": self._key,
                                                        "APCA-API-SECRET-KEY": self._secret})
             try:
-                with urllib.request.urlopen(req, timeout=15) as r:
-                    antwort = json.load(r)
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    return json.load(r)
+            except urllib.error.HTTPError as e:
+                letzter = f"HTTP {e.code}"
+                if e.code in (429, 500, 502, 503, 504):
+                    time.sleep(min(60.0, 2.0 * (v + 1) ** 2))
+                    continue
+                raise DatenFehler(f"Alpaca-Antwort {e.code}") from None
             except Exception as e:  # Verbindungsabbruch -> Waechter
-                raise DatenFehler(f"Alpaca nicht erreichbar: {type(e).__name__}") from None
-            for b in antwort.get("bars") or []:
-                aus.append(Balken(symbol, datetime.fromisoformat(b["t"].replace("Z", "+00:00")),
-                                  b["o"], b["h"], b["l"], b["c"], b["v"], dauer_min, self.feed))
+                letzter = type(e).__name__
+                time.sleep(min(60.0, 2.0 * (v + 1) ** 2))
+        raise DatenFehler(f"Alpaca nicht erreichbar: {letzter}")
+
+    def balken_seite(self, symbol: str, von: datetime, bis: datetime, dauer_min: int = 1, adjustment: str = "raw",
+                     token: str | None = None) -> tuple[list[Balken], str | None]:
+        """EINE Seite (hoechstens 10000 Balken) und das Token fuer die naechste. Fuer wiederaufnehmbare Downloads."""
+        tf = "1Min" if dauer_min == 1 else ("1Day" if dauer_min == 1440 else f"{dauer_min}Min")
+        q = {"timeframe": tf, "start": von.astimezone(timezone.utc).isoformat(),
+             "end": bis.astimezone(timezone.utc).isoformat(), "feed": self.feed,
+             "adjustment": adjustment, "limit": "10000"}
+        if token:
+            q["page_token"] = token
+        antwort = self._get(f"/v2/stocks/{urllib.parse.quote(symbol)}/bars", q)
+        aus = [Balken(symbol, datetime.fromisoformat(b["t"].replace("Z", "+00:00")),
+                      b["o"], b["h"], b["l"], b["c"], b["v"], dauer_min, self.feed)
+               for b in antwort.get("bars") or []]
+        return aus, antwort.get("next_page_token")
+
+    def balken(self, symbol, von, bis, dauer_min=1, adjustment: str = "raw"):
+        aus: list[Balken] = []
+        token = None
+        while True:
+            seite, token = self.balken_seite(symbol, von, bis, dauer_min, adjustment, token)
+            aus.extend(seite)
+            if not token:
+                return aus
+
+    def korporative_aktionen(self, symbole: list[str], von: date, bis: date) -> list[dict]:
+        """Splits aus `/v1/corporate-actions` (Marktdaten-Host, nur lesend)."""
+        aus: list[dict] = []
+        token = None
+        while True:
+            q = {"symbols": ",".join(symbole), "types": "forward_split,reverse_split,unit_split",
+                 "start": von.isoformat(), "end": bis.isoformat(), "limit": "1000"}
+            if token:
+                q["page_token"] = token
+            antwort = self._get("/v1/corporate-actions", q)
+            for art, zeilen in (antwort.get("corporate_actions") or {}).items():
+                for z in zeilen:
+                    aus.append({"art": art, **z})
             token = antwort.get("next_page_token")
             if not token:
                 return aus

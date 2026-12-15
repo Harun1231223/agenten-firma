@@ -51,3 +51,11 @@ Pakete neu installieren (nur wenn noetig): `python.exe -m pip install --no-cache
 Neue Module: `markt.py` (ATR/Volumen aus den Balken), `branchen.py` (Weissliste SIC/GICS, englisch), `edgar.py` (Parser und Abruf mit User-Agent aus `.env`, Tests nur offline), `universum.py` (Aktienliste inkl. Delistings). Zweites Tor bei der Fuellung: `Bot._fuell_pruefer`. Hoechststand in `daten/HOECHSTSTAND.json` (ignoriert). Pfade fuer STOP, NOTSTOPP und Hoechststand sind Pflicht, sonst keine Kaeufe. Details: `MAENGEL-BEHOBEN-2026-12-15.md`.
 
 Regel fuer Strategie-Code (Test M26): Dateien `tradingbot/strategie*.py` duerfen `konstanten`, `risiko`, `simulator`, `engine`, `notaus`, `journal`, `melder`, `halal` nicht importieren und kein `open`, `exec`, `eval`, `setattr`, `os.` benutzen.
+
+## Zeitmaschine (T1, Stand 2026-12-15)
+
+Neue Module `tradingbot/zm_*.py` (Speicher, Download, Daten, Lauf, Walk-Forward, Auswertung, Register, Halal, Qualitaet) und die
+Aufrufer `zeitmaschine_download.py` (Kurshistorie von Alpaca, nur lesend, wiederaufnehmbar) und `zeitmaschine_lauf.py`
+(Funktionstest, Walk-Forward, Tresor, Qualitaetsbericht). Daten liegen unter `D:\Firma\trading-daten\kurse\` (nicht im Repo).
+Aufbau, Festlegungen und offene Punkte: `ZEITMASCHINE-BERICHT.md`. Abschnitt B und Tresor laufen nur mit Freigabe des
+Registers (`varianten-register.json`) und nach Pruefung durch den risiko-manager.
