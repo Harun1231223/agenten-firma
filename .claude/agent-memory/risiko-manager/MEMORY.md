@@ -1,0 +1,1 @@
+- [Gerüst-Prüfung 2026-12-15](pruefung-geruest-2026-12-15.md) — Prüfung + Nachprüfung: M behoben, neue N1–N3 xfail, R1–R4 vor T1

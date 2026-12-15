@@ -1,0 +1,15 @@
+---
+name: projekt-t1-strategie
+description: Stand der T1-Strategie (Varianten S01-S05, D01-D03), Register mit Fingerabdruck, Datenlage SIP, offene Engine-Lücken für Swing
+metadata:
+  type: project
+---
+
+T1-Strategie am 2026-12-15 gebaut, noch keine Backtest-Ergebnisse (es gab keine echten Kurse). Register `bereiche/trading/varianten-register.json`: Ein Fingerabdruck pro Variante aus `strategie_varianten.py`, ein Test erzwingt den Abgleich. Jede Code-Änderung an Regeln oder Raster = neue Variante (zählt gegen 20).
+
+**Why:** KRITERIEN Abschnitt 4 verlangt eine Registrierung vor der Auswertung. Strategie-Dateien müssen `strategie*.py` heißen, und Test M26 verbietet Importe der Schutzmodule sowie die Zeichenfolgen "os." und "open(" (auch in Variablennamen wie `pos.`!).
+
+**How to apply:**
+- Historie gibt es per Alpaca Basic nur mit `feed=sip` ab 2016. IEX erst ab 2020-07, im Paper nur IEX-Echtzeit.
+- Offene Engine-Lücke: Swing auf Tagesbalken wird erst D+2 bzw. gar nicht gefüllt (Balkenbeginn 00:00 ET). Den trading-entwickler danach fragen, bevor Swing-Ergebnisse gedeutet werden.
+- Ergebnisse erst nach B-Lauf in `ergebnis_b` eintragen.
