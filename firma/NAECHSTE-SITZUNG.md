@@ -4,6 +4,13 @@ Stand: 2026-12-15 abends (Sitzungsende bei ca. 71 %+ Nutzung). Die rechte Hand l
 
 **Fokus (Harun, 15.12.): Spiele + Trading-Bot. YouTube pausiert. Spiele aktuell ebenfalls PAUSIERT bis Haruns Startsignal.**
 
+## Als Allererstes: Harun trägt den SEC-Kontakt ein (Freigabe 24)
+Harun hat am 15.12. zugesagt, das zu Beginn der nächsten Sitzung zu tun. Die rechte Hand erinnert ihn **als Erstes** daran, noch vor allem anderen:
+1. `D:\Firma\agenten-firma\bereiche\trading\bot\.env` mit dem Editor öffnen.
+2. Zeile setzen: `SEC_USER_AGENT=Vorname Nachname adresse@beispiel.de` (Empfehlung: eigene Firmen-Adresse, nicht privat; wird bei jedem EDGAR-Abruf an die SEC gesendet, kein Konto, keine Kosten).
+3. Speichern, nur „SEC eingetragen“ melden (Adresse nicht in den Chat).
+Danach prüfen (ohne den Wert auszugeben), dass das Feld gesetzt ist, und Freigabe 24 auf erledigt setzen. Ohne diesen Eintrag startet der Walk-Forward nicht (keine echte Halal-Historie).
+
 ## Zuerst prüfen
 1. **Kursdaten-Download** (Hintergrundprozess `zeitmaschine_download.py --threads 8`, gestartet 15.12. 16:37, ca. 3–4 h, Ziel ca. 3,5 GB in `D:\Firma\trading-daten\kurse`). Stand: `cd bereiche\trading\bot` und `D:\Programme\python312\python.exe zeitmaschine_download.py --stand`. Unvollständig → mit `--threads 8` fortsetzen (wiederaufnehmbar).
 2. **Tests:** `D:\Programme\python312\python.exe bereiche\trading\bot\pytest_lauf.py -q` (gemeldet: 406 passed). Am 15.12. lief der Testlauf parallel zum Download auffällig lange – nachsehen, ob ein Test auf die echten Daten/Sperren wartet.
