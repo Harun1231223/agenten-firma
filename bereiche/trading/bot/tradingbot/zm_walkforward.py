@@ -18,7 +18,8 @@ from typing import Callable
 
 from .konstanten import Variante as Haltedauer
 from .strategie_bewertung import ChancenTabelle
-from .strategie_varianten import MIN_TRADES_EINSTELLFENSTER, VARIANTEN, waehle_einstellung
+from .strategie_varianten import MIN_ANTEIL_EINSTELLFENSTER, VARIANTEN, min_trades_einstellen, waehle_einstellung
+from .zeit import ist_handelstag
 from .zm_auswertung import (abgezinste_sharpe, benchmark_renditen, kennzahlen, monte_carlo, renditen, sharpe,
                             max_drawdown, wachstum)
 from .zm_lauf import Lauf, LaufErgebnis
@@ -96,16 +97,38 @@ def fenster_b() -> list[Fenster]:
 
 
 # ------------------------------------------------------------------ Einstellen
-def bewerte_einstellung(erg: LaufErgebnis, haltedauer: str) -> float | None:
-    """Zielmass: Sharpe der taeglichen Renditen nach Kosten. Ungueltig bei Drawdown > 15 % oder zu wenigen Trades."""
+def anteil_einstellfenster(halal, symbole, von: date, bis: date, universum=None) -> dict:
+    """Z8: Anteil der Handelstage im Einstellfenster mit mindestens einer handelbaren Aktie (Halal erlaubt UND im
+    Universum). Nur Halal-Pruefung zum jeweiligen Tag (kein Look-Ahead) und, falls vorhanden, Notierung am Tag."""
+    tage = [von + timedelta(days=i) for i in range((bis - von).days + 1)]
+    tage = [d for d in tage if ist_handelstag(d)]
+    mit = 0
+    for d in tage:
+        aktiv = {p.symbol for p in universum.am(d)} if universum is not None else None
+        if any((aktiv is None or s in aktiv) and halal.pruefe(s, d).status == "erlaubt" for s in symbole):
+            mit += 1
+    gesamt = len(tage)
+    return {"tage_mit_handelbarer_aktie": mit, "tage_gesamt": gesamt, "anteil": (mit / gesamt) if gesamt else 0.0}
+
+
+def bewerte_einstellung(erg: LaufErgebnis, haltedauer: str, min_trades: int) -> float | None:
+    """Zielmass: Sharpe der taeglichen Renditen nach Kosten. Ungueltig bei Drawdown > 15 % oder zu wenigen Trades
+    (`min_trades` je Fenster nach Z8, siehe `min_trades_einstellen`)."""
     _, r = renditen(erg.equity, erg.startkapital)
-    if len(erg.handel) < MIN_TRADES_EINSTELLFENSTER[haltedauer] or max_drawdown(r) > MAX_DD_EINSTELLEN \
-            or erg.notstopp_tag is not None:
+    if len(erg.handel) < min_trades or max_drawdown(r) > MAX_DD_EINSTELLEN or erg.notstopp_tag is not None:
         return None
     return sharpe(r)
 
 
-def einstellen(variante, von: date, bis: date, kapital: float, freigabe: Freigabe | None, executor=None) -> dict:
+def einstellen(variante, von: date, bis: date, kapital: float, freigabe: Freigabe | None, executor=None,
+               anteil: dict | None = None) -> dict:
+    if anteil is None:
+        anteil = anteil_einstellfenster(_CTX["halal"], _CTX["daten"].symbole, von, bis, _CTX.get("universum"))
+    min_t = min_trades_einstellen(variante.haltedauer, anteil["anteil"])
+    meta = {"anteil": anteil["anteil"], "tage_mit_handelbarer_aktie": anteil["tage_mit_handelbarer_aktie"],
+            "tage_gesamt": anteil["tage_gesamt"], "min_trades": min_t, "min_anteil": MIN_ANTEIL_EINSTELLFENSTER}
+    if min_t is None:           # Z8: zu wenig Daten im Einstellfenster = keine Einstellung, Fenster = Bargeld (Z4)
+        return {"gewaehlt": None, "punkte": [], "chancen_trades": None, **meta}
     punkte = variante.rasterpunkte() or [{}]
     specs = [dict(variante_id=variante.id, einstellung=p, von=von, bis=bis, kapital=kapital, freigabe=freigabe)
              for p in punkte]
@@ -113,7 +136,7 @@ def einstellen(variante, von: date, bis: date, kapital: float, freigabe: Freigab
     namen = list(variante.raster)
     bewertung, tabelle = {}, []
     for p, e in zip(punkte, ergs):
-        s = bewerte_einstellung(e, variante.haltedauer)
+        s = bewerte_einstellung(e, variante.haltedauer, min_t)
         bewertung[tuple(p[n] for n in namen)] = s
         tabelle.append({"einstellung": p, "ziel": s, "trades": len(e.handel)})
     try:
@@ -121,12 +144,12 @@ def einstellen(variante, von: date, bis: date, kapital: float, freigabe: Freigab
         if not namen and bewertung[()] is None:
             raise ValueError("Variante ohne Raster ungueltig")
     except ValueError:
-        return {"gewaehlt": None, "punkte": tabelle, "chancen_trades": None}
+        return {"gewaehlt": None, "punkte": tabelle, "chancen_trades": None, **meta}
     chancen = None
     if variante.chancen_tabelle:
         e = ergs[punkte.index(gewaehlt)] if gewaehlt in punkte else None
         chancen = [(h.setup, h.phase, h.r) for h in e.handel] if e else []
-    return {"gewaehlt": gewaehlt, "punkte": tabelle, "chancen_trades": chancen}
+    return {"gewaehlt": gewaehlt, "punkte": tabelle, "chancen_trades": chancen, **meta}
 
 
 # ------------------------------------------------------------------ Walk-Forward
@@ -144,7 +167,9 @@ def walk_forward(variante, kapital: float, freigabe: Freigabe, executor=None, fe
                      for s in (1.0, 2.0)]
             test, stress = _alle(specs, executor)
         aus.append({"fenster": fw, "einstellung": e["gewaehlt"], "punkte": e["punkte"], "test": test, "stress": stress,
-                    "chancen_trades": e["chancen_trades"]})
+                    "chancen_trades": e["chancen_trades"],
+                    "einstell_meta": {k: e[k] for k in ("anteil", "tage_mit_handelbarer_aktie", "tage_gesamt",
+                                                        "min_trades", "min_anteil")}})
     return aus
 
 
@@ -194,13 +219,14 @@ def auswerten(wf: list[dict], daten, kapital: float, n_versuche: int, trial_shar
     je_fenster = []
     for w in wf:
         e = w["test"]
+        meta = w.get("einstell_meta") or {}
         if e is None:
             ft = fenster_tage[len(je_fenster)]
             bx, _ = benchmark_renditen(ft, serie, _vorher(serie, ft[0]) if ft else None)
             bg = wachstum(bx) - 1
             je_fenster.append({"nr": w["fenster"].nr, "einstellung": None, "trades": 0, "gesamt": 0.0,
                                "benchmark_gesamt": bg, "vorsprung_gesamt_pp": (0.0 - bg) * 100, "bargeld": True,
-                               "tage": len(ft)})
+                               "tage": len(ft), "einstell": meta})
             continue
         t, x = renditen(e.equity, e.startkapital)
         bx, _ = benchmark_renditen(t, serie, _vorher(serie, t[0]))
@@ -208,7 +234,7 @@ def auswerten(wf: list[dict], daten, kapital: float, n_versuche: int, trial_shar
         je_fenster.append({"nr": w["fenster"].nr, "einstellung": w["einstellung"], "trades": len(e.handel),
                            "gesamt": k["gesamt"], "benchmark_gesamt": k["benchmark"]["gesamt"],
                            "vorsprung_gesamt_pp": (k["gesamt"] - k["benchmark"]["gesamt"]) * 100,
-                           "notstopp": str(e.notstopp_tag) if e.notstopp_tag else None})
+                           "notstopp": str(e.notstopp_tag) if e.notstopp_tag else None, "einstell": meta})
     diff = [a - b for a, b in zip(r, b_r)]
     dsr = abgezinste_sharpe(diff, n_versuche, trial_sharpes)
     mc = monte_carlo(r, b_r, slip, mc_laeufe) if len(r) >= 40 else None
