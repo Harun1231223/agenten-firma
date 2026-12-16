@@ -215,6 +215,46 @@
       "agent": "game-designer",
       "status": "wartet",
       "bis": null
+    },
+    {
+      "id": 28,
+      "bereich": "trading",
+      "titel": "Halal-Historie aus EDGAR",
+      "agent": "trading-entwickler",
+      "status": "erledigt",
+      "bis": null
+    },
+    {
+      "id": 29,
+      "bereich": "trading",
+      "titel": "Mängel Z1–Z6 behoben",
+      "agent": "trading-entwickler",
+      "status": "erledigt",
+      "bis": null
+    },
+    {
+      "id": 30,
+      "bereich": "trading",
+      "titel": "Z7 Kursdaten-Download fertig",
+      "agent": "trading-entwickler",
+      "status": "offen",
+      "bis": null
+    },
+    {
+      "id": 31,
+      "bereich": "trading",
+      "titel": "Z8 Mindest-Trades F1–F3 (trading-quant)",
+      "agent": "trading-quant",
+      "status": "offen",
+      "bis": null
+    },
+    {
+      "id": 32,
+      "bereich": "trading",
+      "titel": "Nachprüfung Z1–Z6 (risiko-manager)",
+      "agent": "risiko-manager",
+      "status": "offen",
+      "bis": null
     }
   ]
 }

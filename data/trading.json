@@ -25,14 +25,14 @@
       "kriterium": "Keine Look-Ahead- und Survivorship-Fehler (Gutachten Risiko-Manager)",
       "ziel": "keine Befunde",
       "wert": null,
-      "status": "ungeprueft"
+      "status": "nicht_erfuellt"
     },
     {
       "stufe": "T1",
       "kriterium": "Halal-Filter im Backtest aktiv und zeitpunktgenau",
       "ziel": "ja",
       "wert": null,
-      "status": "ungeprueft"
+      "status": "nicht_erfuellt"
     },
     {
       "stufe": "T2",
@@ -60,21 +60,21 @@
       "kriterium": "S1 Risiko pro Trade",
       "ziel": "Order mit Risiko über dem Limit wird blockiert",
       "wert": null,
-      "status": "nicht_erfuellt"
+      "status": "erfuellt"
     },
     {
       "stufe": "T1",
       "kriterium": "S2 Positionsgröße, offene Positionen, Summen-Risiko",
       "ziel": "jede Überschreitung blockiert",
       "wert": null,
-      "status": "nicht_erfuellt"
+      "status": "erfuellt"
     },
     {
       "stufe": "T1",
       "kriterium": "S3 Tagesverlust-Limit",
       "ziel": "nach Erreichen keine neuen Käufe, Daytrading schließt alles",
       "wert": null,
-      "status": "nicht_erfuellt"
+      "status": "erfuellt"
     },
     {
       "stufe": "T1",
@@ -95,7 +95,7 @@
       "kriterium": "S6 Nur Long, kein Margin, kein Free Riding",
       "ziel": "Verkauf über Bestand, Kauf über abgerechnetes Geld und Verkauf vor Abrechnung blockiert",
       "wert": null,
-      "status": "nicht_erfuellt"
+      "status": "erfuellt"
     },
     {
       "stufe": "T1",
@@ -109,7 +109,7 @@
       "kriterium": "S8 Pause-Fenster",
       "ziel": "an FOMC-, CPI-, Arbeitsmarkt-Tagen keine neuen Käufe im Fenster",
       "wert": null,
-      "status": "ungeprueft"
+      "status": "nicht_erfuellt"
     },
     {
       "stufe": "T1",
@@ -136,5 +136,5 @@
     "paper": []
   },
   "trades": [],
-  "hinweis": "Kriterien T0–T4 von Harun bestätigt (15.12.). Gerüst, Strategie und Zeitmaschine gebaut (406 Tests), Kursdaten laden. Noch keine Backtest-Ergebnisse: zuerst prüft der risiko-manager die Zeitmaschine, außerdem fehlt der SEC-Kontakt für die Halal-Historie."
+  "hinweis": "Stand 16.12.: Zeitmaschine technisch geprüft (Look-Ahead Kurse erfüllt), Walk-Forward nicht freigegeben. Offen: Z1–Z8 (Mindest-Trades, Z7 Download), Frage H1 (Freigabe 26), Nachprüfung risiko-manager. Keine Backtest-Ergebnisse, keine Kontodaten."
 }

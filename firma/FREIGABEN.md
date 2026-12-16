@@ -8,8 +8,8 @@ Hier landet alles, was nach außen geht, Geld kostet oder eine Entscheidung von 
 
 | Nr. | Datum | Typ | Bereich | Was zu tun ist | Datei | Dringend bis |
 |---|---|---|---|---|---|---|
+| 26 | 2026-12-16 | Entscheidung | trading | Halal H1 (Abschnitt 4): Darf ein fehlender Zinsertrag aus dem letzten Quartalsbericht weiterverwendet werden? Streng bleiben oder Weiterverwenden (Rückprüfung: 2× zu locker) | `bereiche/trading/risiko/PRUEFUNG-ZEITMASCHINE-2026-12-16.md` | 2026-12-22 |
 | 25 | 2026-12-15 | Entscheidung | spiele | Crane Clash: offene Fragen aus Konzept v1.2, Abschnitt 6.4 (Altersfreigabe, Preisniveau, Collector-Game-Pass, Einladen-Belohnung) | `bereiche/spiele/roblox-test/KONZEPT-v1.2.md` | 2027-01-31 |
-| 24 | 2026-12-15 | Entscheidung | trading | SEC-User-Agent (Name + Kontakt-E-Mail) in `bot/.env` eintragen, nötig für die EDGAR-Historie, ohne sie startet der Walk-Forward nicht | `bereiche/trading/bot/ANLEITUNG-ALPACA.md` | 2026-12-22 |
 | 23 | 2026-12-15 | Rechtsfrage | spiele | Markenanmeldung „Crane Clash“ (DPMA/EUIPO, kostet Geld): ja/nein und wann | `firma/recherche/2026-12-15-namenspruefung-2.md` | 2027-03-31 |
 | 22 | 2026-12-15 | Veröffentlichen | spiele | Sound-Upload der selbst erzeugten WAV-Dateien bei Roblox durch Harun, danach IDs in Config.Sounds | `bereiche/spiele/roblox-test/sounds/LIZENZ.md` | 2027-01-31 |
 | 14 | 2026-12-14 | Entscheidung | spiele | Roblox Studio für automatische Spieltests vorbereiten: Studio aktualisieren, im Assistant „… > Manage MCP Servers > Enable Studio as MCP server“ einschalten, Claude Code neu starten und „Roblox_Studio“ bestätigen | `.mcp.json` | 2026-12-18 |
@@ -25,6 +25,7 @@ Hier landet alles, was nach außen geht, Geld kostet oder eine Entscheidung von 
 
 | Nr. | Datum | Ergebnis |
 |---|---|---|
+| 24 | 2026-12-15 | SEC-Kontakt in `bot/.env` eingetragen (geprüft, gültig) |
 | 21 | 2026-12-15 | Alpaca-Paper-Konto angelegt, Schlüssel und ntfy-Topic in `.env` (SEC-Kontakt offen, siehe Nr. 24) |
 | 20 | 2026-12-15 | Trading-Kriterien T0–T4 und Verlustgrenzen bestätigt |
 | 18 | 2026-12-15 | „Up Together“ v0.5: Spaß 2. Danach v0.6 Spaß 3, v1.0-a Spaß 3. Künftig nur große Versionssprünge |

@@ -40,7 +40,7 @@
           "status": "offen"
         }
       ],
-      "naechsterSchritt": "risiko-manager prüft die Zeitmaschine; Harun trägt den SEC-User-Agent in .env ein (Freigabe 24)",
+      "naechsterSchritt": "Download fertig (Z7), quant legt Mindest-Trades F1–F3 fest (Z8, ab 21.12.), Harun H1 (Freigabe 26), dann Nachprüfung risiko-manager und Walk-Forward je Variante",
       "bewertung": "weiter",
       "notiz": "T1 in Vorbereitung: Gerüst, Strategie und Zeitmaschine gebaut (406 Tests), Kursdaten werden geladen. Kriterien T0–T4 bestätigt (Freigabe 20). Halal-Zweifelsfälle bleiben gesperrt. Kein Lauf mit Abschnitt B oder Tresor vor risiko-manager-Prüfung. Grundsatzfrage Nr. 2 erst vor T3 nötig."
     },

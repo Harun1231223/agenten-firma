@@ -37,6 +37,7 @@ Maximaler Einsatz pro Trade, Tagesverlust-Limit, maximale offene Positionen, Not
 Offen (Frage an Harun): eigener PC zu den Handelszeiten oder Server (nur nach Kostenfreigabe).
 
 ## Log
+- 2026-12-16: SEC-Kontakt gesetzt (Freigabe 24 erledigt). trading-entwickler: echte Halal-Historie aus EDGAR (190/191 Symbole, 11.017 Einreichungen), Split-Fix `marktkap.py`. risiko-manager (`risiko/PRUEFUNG-ZEITMASCHINE-2026-12-16.md`): Zeitmaschine sauber (Zeitvergleich 10/10), Walk-Forward **nicht freigegeben** wegen Z1–Z8 (u. a. fehlende Schulden als 0 → ABBV u. a. fälschlich erlaubt). trading-entwickler: Z1–Z6 behoben, 450 Tests grün. Halal streng 2020–2024: 21,8 % erlaubt, 70 % unbekannt (gesperrt), 38–44 Aktien je Halbjahr. Offen: Z7 (Download 153/193), Z8 (H1 Harun, Mindest-Trades quant), Nachprüfung risiko-manager
 - 2026-12-14: risiko-manager: KRITERIEN.md als Entwurf (Verlustgrenzen, Walk-Forward 2020–2024, Endtest 2025–2026, Monte-Carlo, Paper-Kapital 5.000 $). Wartet auf Haruns Bestätigung (Freigabe 20)
 - 2026-12-14: Harun: Benchmark ist SPUS, rein rechnerisch (Freigabe 17). Nächster Schritt: Kriterien T0–T4 durch den risiko-manager
 - 2026-12-14: Harun: Bot-Auftrag erweitert (AUFTRAG-BOT.md). Nur halal-konforme Anlagen, Daytrading und Swing werden verglichen, Meldungen per ntfy, ab 21.12. Fokusbereich. Nächster Schritt: Kriterien (risiko-manager), dann Bot-Gerüst

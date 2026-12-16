@@ -57,3 +57,6 @@ Neueste oben. Format: Datum · Entscheidung · Begründung · Wer (Harun / recht
 - 2026-12-15 · Spielname: **Crane Clash** (ersetzt „Up Together“/„Sky Race“). Harun hat Roblox-Suche und TMview selbst geprüft: frei. Einbau in v1.3 (v1.2 lief schon), Markenanmeldung bleibt Rechtsfrage für Harun · Harun
 - 2026-12-15 · Spiele-Ablauf: Harun spielt nur noch große Versionssprünge. Dazwischen übernimmt der pruefer die Spielerrolle, mit kritischem Spaß-Gutachten (Note, langweilige Momente, Vorschläge) als Grundlage für den game-designer. Kette pro Version: game-designer → game-entwickler → pruefer · Harun
 - 2026-12-15 · Spiele: nach dem pruefer-Bericht zu v1.2 Pause, keine weitere Entwicklung bis Haruns Startsignal · Harun
+- 2026-12-16 · SEC-User-Agent: kein neues Mail-Konto, Harun nutzt eine eigene Adresse (Gmail-Unteradresse möglich), eingetragen nur in `bot/.env` · Harun
+- 2026-12-16 · risiko-manager-Prüfung der Zeitmaschine trotz überschrittenem Opus-Budget der Woche (5. Opus-Lauf Trading) · Harun
+- 2026-12-16 · Speicher C: keine Aufräumaktion durch Agenten · Harun

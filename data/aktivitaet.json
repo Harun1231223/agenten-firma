@@ -456,6 +456,11 @@
     {"zeit": "2026-12-15T00:00:00", "agent": "game-designer", "bereich": "spiele", "text": "Konzept v1.2 (KONZEPT-v1.2.md)"},
     {"zeit": "2026-12-15T00:00:00", "agent": "game-entwickler", "bereich": "spiele", "text": "v1.2 gebaut (nur kompiliert)"},
     {"zeit": "2026-12-15T00:00:00", "agent": "pruefer", "bereich": "spiele", "text": "v1.2 geprüft: Technik ok, Balance nicht bestanden, Spaß 3/5 (PRUEFBERICHT-v1.2.md)"},
-    {"zeit": "2026-12-15T00:00:00", "agent": "rechercheur", "bereich": "spiele", "text": "Namensprüfung 2: Sky Race rot, Crane Clash grün mit Vorbehalt (firma/recherche/2026-12-15-namenspruefung-2.md)"}
+    {"zeit": "2026-12-15T00:00:00", "agent": "rechercheur", "bereich": "spiele", "text": "Namensprüfung 2: Sky Race rot, Crane Clash grün mit Vorbehalt (firma/recherche/2026-12-15-namenspruefung-2.md)"},
+    {"zeit": "2026-12-16T00:00:00", "agent": "harun", "bereich": "trading", "text": "SEC-Kontakt in bot/.env eingetragen (Freigabe 24)"},
+    {"zeit": "2026-12-16T00:00:00", "agent": "trading-entwickler", "bereich": "trading", "text": "echte Halal-Historie aus SEC EDGAR gebaut (190/191 Symbole, 11.017 Einreichungen), Split-Verfälschung in marktkap.py behoben, 21 neue Tests (427 grün)"},
+    {"zeit": "2026-12-16T00:00:00", "agent": "risiko-manager", "bereich": "trading", "text": "Zeitmaschine und Halal-Historie geprüft (Zeitvergleich 10/10 identisch, Schulden-Fehler gefunden: ABBV u. a. fälschlich erlaubt), Walk-Forward nicht freigegeben (Z1–Z8), Frage H1 an Harun"},
+    {"zeit": "2026-12-16T00:00:00", "agent": "trading-entwickler", "bereich": "trading", "text": "Mängel Z1–Z6 behoben, Halal-Historie neu gebaut (streng 21,8 % erlaubt), 450 Tests grün"},
+    {"zeit": "2026-12-16T00:00:00", "agent": "rechte-hand", "bereich": "firma", "text": "Kursdaten-Download fortgesetzt (153/193 Symbole Minutendaten), C:-Speicher analysiert (Updates/Caches, nicht die Firma)"}
   ]
 }

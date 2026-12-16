@@ -444,7 +444,9 @@
       "datei": "bereiche/trading/bot/ANLEITUNG-ALPACA.md",
       "prioritaet": "hoch",
       "dringendBis": "2026-12-22",
-      "status": "offen"
+      "status": "erledigt",
+      "erledigtAm": "2026-12-16",
+      "notiz": "Ergebnis: SEC-Kontakt in bot/.env eingetragen (geprüft, gültig)"
     },
     {
       "id": 25,
@@ -458,6 +460,24 @@
       "prioritaet": "niedrig",
       "dringendBis": "2027-01-31",
       "status": "offen"
+    },
+    {
+      "id": 26,
+      "datum": "2026-12-16",
+      "typ": "Entscheidung",
+      "bereich": "trading",
+      "titel": "Halal H1 (Abschnitt 4): Darf ein fehlender Zinsertrag aus dem letzten Quartalsbericht weiterverwendet werden?",
+      "beschreibung": "Streng: 38–44 erlaubte Aktien je Halbjahr (21,8 % der Tage 2020–2024). Mit Weiterverwenden: ca. 42 % der Tage, 73–86 Aktien je Halbjahr. Rückprüfung 1.189 Berichte: 2× zu locker (BKNG, ATVI Q1 2023). Gilt dann auch für Paper/Live. Empfehlung risiko-manager: streng bleiben, Mindest-Trades anteilig senken.",
+      "text": "Halal: Darf ein fehlender Zinsertrag geschätzt werden? Antwort: ja / nein / ja, aber nur aus Jahresberichten (10-K).",
+      "datei": "bereiche/trading/risiko/PRUEFUNG-ZEITMASCHINE-2026-12-16.md",
+      "prioritaet": "hoch",
+      "dringendBis": "2026-12-22",
+      "status": "offen",
+      "optionen": [
+        "ja",
+        "nein",
+        "ja, aber nur aus Jahresberichten (10-K)"
+      ]
     }
   ]
 }
