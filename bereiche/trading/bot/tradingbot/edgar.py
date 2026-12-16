@@ -11,8 +11,10 @@ Marktkapitalisierung steht nicht in den Geschaeftsberichten (Kurs x Aktienzahl):
 """
 from __future__ import annotations
 
+import gzip
 import json
 import time
+import urllib.error
 import urllib.request
 from dataclasses import dataclass, replace
 from datetime import date, datetime
@@ -30,12 +32,21 @@ SCHULDEN_TAGS = ("LongTermDebtNoncurrent", "LongTermDebtCurrent", "ShortTermBorr
                  "LongTermDebt")
 ANLAGEN_TAGS = ("CashAndCashEquivalentsAtCarryingValue", "ShortTermInvestments", "MarketableSecuritiesCurrent",
                 "AvailableForSaleSecuritiesDebtSecuritiesCurrent")
-UMSATZ_TAGS = ("Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax", "SalesRevenueNet")
-ZINSEINNAHMEN_TAGS = ("InvestmentIncomeInterest", "InterestIncomeOther", "InterestAndOtherIncome")
+UMSATZ_TAGS = ("Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax", "SalesRevenueNet",
+               "RevenueFromContractWithCustomerIncludingAssessedTax")       # letzter ab 2026-12-16 (VLO, CRWD)
+# ab 2026-12-16 um weitere BRUTTO-Zinsertrags-Tags erweitert (mehr Firmen mit Wert statt "fehlt"); Netto-Tags
+# (InterestIncomeExpenseNet) und Tags mit Kursgewinnen (InvestmentIncomeNonoperating) bleiben bewusst draussen.
+ZINSEINNAHMEN_TAGS = ("InvestmentIncomeInterest", "InterestIncomeOther", "InterestAndOtherIncome",
+                      "InvestmentIncomeInterestAndDividend", "InterestIncomeOperating",
+                      "InterestIncomeDepositsWithFinancialInstitutions", "InterestAndDividendIncomeOperating")
 
 
 class EdgarFehler(Exception):
-    pass
+    """Abruffehler. `code` = HTTP-Statuscode, falls es einen gab (404 = keine Daten, 429 = zu schnell)."""
+
+    def __init__(self, text: str = "", code: int | None = None):
+        super().__init__(text)
+        self.code = code
 
 
 def lade_user_agent(env_pfad) -> str:
@@ -63,10 +74,17 @@ class EdgarQuelle:
         if warte > 0:
             time.sleep(warte)
         self._letzte = time.monotonic()
-        req = urllib.request.Request(url, headers={"User-Agent": self._ua, "Accept-Encoding": "identity"})
+        if not url.startswith((SEC_DATEN_URL + "/", "https://www.sec.gov/")):
+            raise EdgarFehler("nur sec.gov / data.sec.gov erlaubt")
+        req = urllib.request.Request(url, headers={"User-Agent": self._ua, "Accept-Encoding": "gzip"})
         try:
-            with urllib.request.urlopen(req, timeout=20) as r:
-                return json.load(r)
+            with urllib.request.urlopen(req, timeout=60) as r:
+                roh = r.read()
+                if r.headers.get("Content-Encoding", "").lower() == "gzip":
+                    roh = gzip.decompress(roh)
+                return json.loads(roh)
+        except urllib.error.HTTPError as e:
+            raise EdgarFehler(f"EDGAR HTTP {e.code}", e.code) from None
         except Exception as e:
             raise EdgarFehler(f"EDGAR nicht erreichbar: {type(e).__name__}") from None
 
@@ -75,6 +93,10 @@ class EdgarQuelle:
 
     def companyfacts(self, cik) -> dict:
         return self._abruf(f"{SEC_DATEN_URL}/api/xbrl/companyfacts/CIK{_cik10(cik)}.json")
+
+    def ticker_liste(self) -> dict:
+        """Aktuelle Zuordnung Kuerzel -> CIK (www.sec.gov/files/company_tickers.json). Enthaelt keine delisteten Firmen."""
+        return self._abruf("https://www.sec.gov/files/company_tickers.json")
 
     def fundamentaldaten(self, symbol: str, cik) -> list[Fundamentaldaten]:
         return parse_companyfacts(symbol, self.companyfacts(cik), parse_submissions(self.submissions(cik)))
