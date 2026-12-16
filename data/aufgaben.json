@@ -205,7 +205,7 @@
       "bereich": "trading",
       "titel": "risiko-manager prüft die Zeitmaschine und die behobenen Mängel (Checkliste S1–S8, S14, S15)",
       "agent": "risiko-manager",
-      "status": "offen",
+      "status": "erledigt",
       "bis": null
     },
     {
@@ -237,7 +237,7 @@
       "bereich": "trading",
       "titel": "Z7 Kursdaten-Download fertig",
       "agent": "trading-entwickler",
-      "status": "offen",
+      "status": "erledigt",
       "bis": null
     },
     {
@@ -245,7 +245,7 @@
       "bereich": "trading",
       "titel": "Z8 Mindest-Trades F1–F3 (trading-quant)",
       "agent": "trading-quant",
-      "status": "offen",
+      "status": "erledigt",
       "bis": null
     },
     {
@@ -253,6 +253,30 @@
       "bereich": "trading",
       "titel": "Nachprüfung Z1–Z6 (risiko-manager)",
       "agent": "risiko-manager",
+      "status": "erledigt",
+      "bis": null
+    },
+    {
+      "id": 33,
+      "bereich": "trading",
+      "titel": "B-Läufe auswerten (8 Varianten, Abschnitt B) und Bewertung durch risiko-manager",
+      "agent": "risiko-manager",
+      "status": "erledigt",
+      "bis": null
+    },
+    {
+      "id": 34,
+      "bereich": "trading",
+      "titel": "Zeitmaschine: 1.11 Parameter-Stabilität, 1.14 Kapitalstufen, Rasterpunkt-Tabelle einbauen",
+      "agent": "trading-entwickler",
+      "status": "offen",
+      "bis": null
+    },
+    {
+      "id": 35,
+      "bereich": "trading",
+      "titel": "Neue Swing-Varianten aus B-Erkenntnissen, ab 21.12.",
+      "agent": "trading-quant",
       "status": "offen",
       "bis": null
     }

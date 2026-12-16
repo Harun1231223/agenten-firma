@@ -23,6 +23,10 @@ Was hat funktioniert, was nicht, und warum? Die rechte Hand liest das vor jeder 
 - 2026-12-16: Das 36-Monats-Mittel der Marktkapitalisierung braucht Kurse ab 30 Monaten vorher: mit Kursen ab 2016 gibt es erst ab Mitte 2018 ein Halal-Urteil.
 - 2026-12-16: C: wuchs 15.–16.12. um ca. 3 GB durch Updates und Caches (Office-Update-Download 1,1 GB, Edge-Cache, Claude-Code- und VS-Code-Versionen), nicht durch die Firma.
 
+- 2026-12-16: Abschnitt B (Walk-Forward 2020–2024, 8 Varianten): keine schlägt SPUS (+17,5 %/Jahr), beste S05 ca. +7 %/Jahr. Daytrading scheitert mit 5.000 $ an den Kosten (D01/D02 nur 20–31 statt 146 Trades, D03 Not-Stopp nach 2–3 Monaten). Vier Varianten (S02, D01–D03) haben nie gehandelt: Einstiegsregeln zu streng für ca. 40 erlaubte Aktien. S05 gut pro Trade (Profit-Faktor 2,31), aber zu wenige Trades. Halal: 0 Verstöße in 1.139 Trades.
+- 2026-12-16: Laufzeit-Schätzungen aus Probeläufen mit allen 191 Aktien sind mit der strengen Halal-Liste ca. 6-mal zu hoch (B: 2 h 15 min statt 13 h).
+- 2026-12-16: Subagenten schreiben ihr Gedächtnis relativ zum Arbeitsordner: Wurde die Sitzung in einem Unterordner gestartet, landet es dort (`bereiche/trading/.claude/`). Vor dem Start eines Agenten im Hauptordner sein.
+
 ## Offene Fragen
 - 2026-12-14: Konditionen von Poki, GameDistribution und Steam-Anteil sind nicht auf Primärquellen belegt; Zahlen daraus nur als Vermutung nutzen.
 - 2026-12-14: Solange die Serienbibel leer ist, haben Spielideen nur Platzhalter-Figuren. Y0 bremst den Universum-Bezug aller Bereiche.

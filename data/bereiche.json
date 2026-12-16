@@ -5,7 +5,7 @@
       "id": "trading",
       "name": "Trading",
       "untertitel": "Halal-Trading-Bot (Paper zuerst), Daytrading und Swing im Vergleich",
-      "ampel": "laeuft",
+      "ampel": "stockt",
       "fokus": "haupt",
       "stufeAktuell": "T1",
       "stufen": [
@@ -40,7 +40,7 @@
           "status": "offen"
         }
       ],
-      "naechsterSchritt": "Walk-Forward Abschnitt B für 8 Varianten läuft ab 16.12. 16:00 (ca. 13 h), danach Bewertung durch den risiko-manager",
+      "naechsterSchritt": "17.12.: Plan mit Harun festlegen – Zeitmaschine um 1.11/1.14 ergänzen, ab 21.12. neue Swing-Varianten (5/20 verbraucht)",
       "bewertung": "weiter",
       "notiz": "T1: Zeitmaschine und strenge Halal-Historie geprüft, B für alle 8 Varianten freigegeben (risiko-manager 16.12., nach Z1–Z9). 484 Tests grün. Halal streng (H1): 38–44 erlaubte Aktien je Halbjahr. Noch keine Ergebnisse."
     },

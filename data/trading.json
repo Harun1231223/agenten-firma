@@ -10,15 +10,15 @@
       "stufe": "T1",
       "kriterium": "Rendite nach allen Kosten besser als Halal-ETF halten (Out-of-Sample)",
       "ziel": "> Benchmark",
-      "wert": null,
-      "status": "ungeprueft"
+      "wert": "Abschnitt B, 8 Varianten: alle nein; bester Vorsprung S05 −10,06 Pp/Jahr (Pflicht +2), übrige −16 bis −23 Pp",
+      "status": "nicht_erfuellt"
     },
     {
       "stufe": "T1",
       "kriterium": "Walk-Forward-Test bestanden",
       "ziel": "laut KRITERIEN.md",
-      "wert": null,
-      "status": "ungeprueft"
+      "wert": "Abschnitt B (2020–2024) nicht bestanden: Pflicht 1.1 bei allen 8 Varianten verfehlt",
+      "status": "nicht_erfuellt"
     },
     {
       "stufe": "T1",
@@ -124,6 +124,97 @@
       "ziel": "jede Order mit allen Feldern, täglicher Abgleich mit Broker ohne Differenz",
       "wert": null,
       "status": "erfuellt"
+    },
+    {
+      "stufe": "T1",
+      "kriterium": "1.2 Pflicht: Tresor-Test",
+      "ziel": "laut KRITERIEN.md Abschnitt 4",
+      "wert": "ungeprüft (Tresor bleibt zu, kein Tresor-Lauf)",
+      "status": "ungeprueft"
+    },
+    {
+      "stufe": "T1",
+      "kriterium": "1.3 Sharpe ≥ 0,874 und Drawdown ≤ 31,97 % (B-Teil)",
+      "ziel": "Sharpe ≥ 0,874, Drawdown ≤ 31,97 %",
+      "wert": "nur S05 ja (0,90 / 8,9 %, Tresor offen); S01 nein, S03 nein, S04 nein; S02, D01–D03 nicht prüfbar",
+      "status": "nicht_erfuellt"
+    },
+    {
+      "stufe": "T1",
+      "kriterium": "1.4 Trades ≥ 200 (Swing) / 500 (Day), je Fenster ≥ 15 / 40",
+      "ziel": "≥ 200 Swing / ≥ 500 Day",
+      "wert": "nur S04 ja (413 Trades); S01 nein (492, Fenster-Minimum 0), S03 nein (132), S05 nein (102), S02 und D01–D03 nein (0)",
+      "status": "nicht_erfuellt"
+    },
+    {
+      "stufe": "T1",
+      "kriterium": "1.5 Trades im Tresor",
+      "ziel": "laut KRITERIEN.md Abschnitt 4",
+      "wert": "ungeprüft (Tresor zu)",
+      "status": "ungeprueft"
+    },
+    {
+      "stufe": "T1",
+      "kriterium": "1.6 größter Drawdown ≤ 15 % (B)",
+      "ziel": "≤ 15 %",
+      "wert": "S03 ja (10,6 %), S05 ja (8,9 %); S01 nein (21,3 %), S04 nein (18,0 %); S02, D01–D03 formal ja (Bargeld)",
+      "status": "nicht_erfuellt"
+    },
+    {
+      "stufe": "T1",
+      "kriterium": "1.7 Profit-Faktor ≥ 1,25",
+      "ziel": "≥ 1,25",
+      "wert": "nur S05 ja (2,31); S01 nein (0,79), S03 nein (1,20), S04 nein (0,82); S02, D01–D03 nicht prüfbar",
+      "status": "nicht_erfuellt"
+    },
+    {
+      "stufe": "T1",
+      "kriterium": "1.8 doppelte Slippage: Vorsprung > 0",
+      "ziel": "> 0 Pp",
+      "wert": "alle 8 nein (−10,2 bis −22,2 Pp)",
+      "status": "nicht_erfuellt"
+    },
+    {
+      "stufe": "T1",
+      "kriterium": "1.9 mindestens 5 von 10 Fenstern vor SPUS, keines mehr als 10 Pp dahinter",
+      "ziel": "≥ 5 von 10 Fenstern",
+      "wert": "alle 8 nein (höchstens 3 von 10 Fenstern vor SPUS, bei S05)",
+      "status": "nicht_erfuellt"
+    },
+    {
+      "stufe": "T1",
+      "kriterium": "1.10 ohne beste 1 % Gewinn > 0; keine Aktie > 20 %",
+      "ziel": "ohne beste 1 % > 0; keine Aktie > 20 %",
+      "wert": "nur S05 ja (+1.428 $, 16,4 %); S01 nein (−1.199 $), S03 nein (eine Aktie 136 %), S04 nein (−923 $); S02, D01–D03 nicht prüfbar",
+      "status": "nicht_erfuellt"
+    },
+    {
+      "stufe": "T1",
+      "kriterium": "1.11 Parameter ± 1 Rasterschritt",
+      "ziel": "laut KRITERIEN.md Abschnitt 4",
+      "wert": "ungeprüft (nicht gerechnet); S02, D01–D03 nicht prüfbar",
+      "status": "ungeprueft"
+    },
+    {
+      "stufe": "T1",
+      "kriterium": "1.12 DSR ≥ 90 % (N = 5 Swing, 3 Day)",
+      "ziel": "≥ 90 %",
+      "wert": "alle 8 nein (0,01 bis 0,82 %)",
+      "status": "nicht_erfuellt"
+    },
+    {
+      "stufe": "T1",
+      "kriterium": "1.13 Monte-Carlo, alle 5 Schwellen",
+      "ziel": "alle 5 Schwellen",
+      "wert": "alle 8 nein",
+      "status": "nicht_erfuellt"
+    },
+    {
+      "stufe": "T1",
+      "kriterium": "1.14 Mindestkapital 2 / 5 / 10 / 25 Tsd. $",
+      "ziel": "Mindestkapital über Haruns Betrag",
+      "wert": "ungeprüft (nur 5.000 $ gerechnet)",
+      "status": "ungeprueft"
     }
   ],
   "kennzahlen": {
@@ -136,5 +227,5 @@
     "paper": []
   },
   "trades": [],
-  "hinweis": "Stand 16.12.: Zeitmaschine technisch geprüft (Look-Ahead Kurse erfüllt), Walk-Forward nicht freigegeben. Offen: Z1–Z8 (Mindest-Trades, Z7 Download), Frage H1 (Freigabe 26), Nachprüfung risiko-manager. Keine Backtest-Ergebnisse, keine Kontodaten."
+  "hinweis": "Stand 16.12. abends: Walk-Forward Abschnitt B für 8 Varianten gelaufen und vom risiko-manager bewertet: T1 von keiner Variante erreicht (alle unter SPUS). Harun: Trading wird fortgesetzt, neue Swing-Varianten ab 21.12. Keine Kontodaten."
 }

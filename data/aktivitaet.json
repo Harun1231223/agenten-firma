@@ -635,6 +635,18 @@
       "agent": "rechte-hand",
       "bereich": "trading",
       "text": "B-Läufe (8 Varianten, ca. 13 h) per Windows-Aufgabe für 16:00 geplant"
+    },
+    {
+      "zeit": "2026-12-16T00:00:00",
+      "agent": "risiko-manager",
+      "bereich": "trading",
+      "text": "hat Abschnitt B für 8 Varianten nach T1 1.1–1.14 bewertet (keine Variante erfüllt, Empfehlung: Beenden), Kennzahlen nachgerechnet, F1-Diagnose auf Abschnitt A, Gutachten BEWERTUNG-B-2026-12-16.md"
+    },
+    {
+      "zeit": "2026-12-16T00:00:00",
+      "agent": "rechte-hand",
+      "bereich": "trading",
+      "text": "B-Läufe 8/8 fertig geprüft, Register committet; Harun entscheidet: Trading wird fortgesetzt"
     }
   ]
 }
