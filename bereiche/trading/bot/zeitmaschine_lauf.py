@@ -67,9 +67,9 @@ def qualitaet(a) -> int:
     return 0
 
 
-def walkforward(a) -> int:
+def walkforward(a, register_pfad=None) -> int:
     from concurrent.futures import ProcessPoolExecutor
-    from tradingbot.zm_register import Register
+    from tradingbot.zm_register import Register, lauf_einstellungen
     if not a.bestaetigt_durch_risiko_manager:
         print("Abbruch: Abschnitt B verbraucht Varianten-Kontingent. Erst nach Pruefung durch den risiko-manager "
               "(--bestaetigt-durch-risiko-manager).")
@@ -79,9 +79,10 @@ def walkforward(a) -> int:
         return 2
     sp = Speicher(a.basis)
     v = VARIANTEN[a.variante]
-    reg = Register()
-    freigabe = reg.freigabe_b(v)
+    reg = Register(register_pfad) if register_pfad else Register()
+    freigabe = reg.freigabe_b(v)          # Wiederholung ohne Register-Eintrag bricht HIER ab, vor dem Rechnen (Z6)
     syms = universum(sp)
+    lauf = lauf_einstellungen(a.halal_datei, syms, KALENDER)
     cfg = {"basis": a.basis, "symbole": syms, "halal": {"art": "datei", "pfad": a.halal_datei}, "kalender": KALENDER}
     wf.kontext_aus_konfig(cfg)
     daten = wf._CTX["daten"]
@@ -92,11 +93,15 @@ def walkforward(a) -> int:
     aus["kriterien_rechnerisch"] = wf.kriterien(aus, v.haltedauer)
     os.makedirs(ERGEBNISSE, exist_ok=True)
     pfad = os.path.join(ERGEBNISSE, f"B-{v.id}-{date.today()}.json")
+    n = 1
+    while os.path.exists(pfad):            # nie eine fruehere Ergebnisdatei ueberschreiben
+        n += 1
+        pfad = os.path.join(ERGEBNISSE, f"B-{v.id}-{date.today()}-lauf{n}.json")
     with open(pfad, "w", encoding="utf-8") as f:
         json.dump(aus, f, indent=1, ensure_ascii=False, default=str)
     reg.b_eintragen(v, str(date.today()), {"datei": pfad, "vorsprung_pp": aus["gesamt"].get("vorsprung_pp"),
                                            "trades": aus["gesamt"].get("trades"),
-                                           "max_drawdown": aus["gesamt"].get("max_drawdown")})
+                                           "max_drawdown": aus["gesamt"].get("max_drawdown")}, lauf)
     print("fertig:", pfad)
     return 0
 

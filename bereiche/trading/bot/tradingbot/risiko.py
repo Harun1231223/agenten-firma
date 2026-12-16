@@ -82,9 +82,28 @@ class Kalender:
     termine: dict[date, set[str]] = field(default_factory=dict)
     abdeckung: tuple[date, date] | None = None
     quelle: str = ""
+    # Z3: Bekanntgabe je Termin und Art, nur fuer UNANGEKUENDIGTE Termine (Fed-Notfall- und Sonderaktionen):
+    # {Termintag: {Art: (Bekanntgabe-Tag, Uhrzeit ET oder None)}}. Ohne Eintrag = lange vorher angekuendigt (wirkt ab Vortag
+    # und ganztaegig, wie bisher). Uhrzeit None = Zeit nicht belegt: gilt ab 00:00 des Bekanntgabetags, nie am Vortag.
+    bekanntgabe: dict[date, dict[str, tuple[date, time | None]]] = field(default_factory=dict)
 
-    def arten(self, tag: date) -> set[str]:
-        return self.termine.get(tag, set())
+    def _bekannt(self, tag: date, art: str, stichtag: date, uhr: time) -> bool:
+        """War der Termin `art` am `tag` zum Zeitpunkt (stichtag, uhr ET) schon bekannt?"""
+        b = self.bekanntgabe.get(tag, {}).get(art)
+        if b is None:
+            return True
+        b_tag, b_uhr = b
+        return (b_tag, b_uhr or time(0, 0)) <= (stichtag, uhr)
+
+    def arten(self, tag: date, ab: time | None = None) -> set[str]:
+        """Termine am `tag`, die zum Zeitpunkt (`tag`, `ab` ET) schon bekannt waren. `ab=None`: Tagesbeginn 00:00."""
+        return {a for a in self.termine.get(tag, set()) if self._bekannt(tag, a, tag, ab or time(0, 0))}
+
+    def arten_vortag(self, tag: date) -> set[str]:
+        """Termine am NAECHSTEN Handelstag, die schon am Ende von `tag` bekannt waren (Vortag-Regeln). Unangekuendigte
+        Termine zaehlen nie (Bekanntgabe fruehestens am Termintag selbst)."""
+        n = naechster_handelstag(tag)
+        return {a for a in self.termine.get(n, set()) if self._bekannt(n, a, tag, time(23, 59))}
 
     def deckt(self, tag: date) -> bool:
         return self.abdeckung is not None and self.abdeckung[0] <= tag <= self.abdeckung[1]
@@ -112,7 +131,18 @@ class Kalender:
             quelle = str(j.get("quelle", ""))
             if not quelle:
                 raise ValueError("quelle fehlt")
-            return cls(termine, (von, bis), quelle)
+            bek: dict[date, dict[str, tuple[date, time | None]]] = {}
+            for k, je_art in (j.get("bekanntgabe") or {}).items():
+                tag = date.fromisoformat(k)
+                for art, wert in je_art.items():
+                    if art not in termine.get(tag, set()):
+                        raise ValueError(f"Bekanntgabe {k}/{art} ohne passenden Termin")
+                    b_tag = date.fromisoformat(str(wert)[:10])
+                    b_uhr = time.fromisoformat(str(wert)[11:]) if len(str(wert)) > 10 else None
+                    if b_tag > tag:
+                        raise ValueError(f"Bekanntgabe {k}/{art} nach dem Termin")
+                    bek.setdefault(tag, {})[art] = (b_tag, b_uhr)
+            return cls(termine, (von, bis), quelle, bek)
         except Exception as e:
             raise KalenderFehler(f"Terminkalender unbrauchbar: {type(e).__name__}: {e}") from None
 
@@ -203,7 +233,7 @@ class Ergebnis:
 
 
 def _vortag_termin(k: Kalender, tag: date) -> bool:
-    return bool(k.arten(naechster_handelstag(tag)))
+    return bool(k.arten_vortag(tag))
 
 
 def effektives_risiko(z: KontoZustand, tag: date) -> float:
@@ -333,7 +363,7 @@ def pruefe_order(order: Order, z: KontoZustand) -> Ergebnis:
         if z.kalender_pflicht:
             add("R4_kalender_deckt_tag", z.kalender.deckt(et.date()),
                 "Terminkalender deckt diesen Tag nicht ab (kein stilles 'kein Termin')")
-        arten = z.kalender.arten(et.date())
+        arten = z.kalender.arten(et.date(), et.time())           # nur was zu dieser Uhrzeit schon bekannt war (Z3)
         t = et.time()
         pause = ""
         if "FOMC" in arten:

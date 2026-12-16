@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime
 
 from .branchen import ERLAUBT_BRANCHE, VERBOTEN_BRANCHE, klassifiziere
+from .zeit import naechster_handelstag
 from .konstanten import (HALAL_LISTE_MAX_ALTER_TAGE, HALAL_MAX_SCHULDEN,
                          HALAL_MAX_UNERLAUBTE_EINNAHMEN, HALAL_MAX_ZINSANLAGEN)
 
@@ -124,17 +125,20 @@ class HalalListe:
 
 class HalalHistorie:
     """Halal-Status je Stichtag aus EINZELNEN Einreichungen (EDGAR 10-K/10-Q mit Einreichungsdatum).
-    Fuer Tag D zaehlt je Symbol die juengste Einreichung mit Einreichungsdatum <= D und hoechstens
-    120 Tage alt. Keine passende Einreichung = UNBEKANNT = nicht erlaubt. Das ist der Weg fuer die Zeitmaschine."""
+    Fuer Tag D zaehlt je Symbol die juengste Einreichung, die an D schon GILT (frueheestens ab dem naechsten
+    Handelstag nach dem Einreichungsdatum, Z2: die meisten 10-Q/10-K kommen nach Boersenschluss, am Einreichungstag
+    war der Status im Handel noch nicht bekannt), und hoechstens 120 Tage alt (gemessen ab Einreichungsdatum).
+    Keine passende Einreichung = UNBEKANNT = nicht erlaubt. Das ist der Weg fuer die Zeitmaschine."""
     datiert = True
 
     def __init__(self, daten: list[Fundamentaldaten]):
-        self._h: dict[str, list[tuple[date, str, str]]] = {}
+        self._h: dict[str, list[tuple[date, str, str, date]]] = {}
         for d in daten:
             if d.veroeffentlicht is None:
                 continue                      # ohne Einreichungsdatum nie verwendbar
             status, grund = bewerte(d)
-            self._h.setdefault(d.symbol.upper(), []).append((d.veroeffentlicht, status, grund))
+            self._h.setdefault(d.symbol.upper(), []).append(
+                (d.veroeffentlicht, status, grund, naechster_handelstag(d.veroeffentlicht)))
         for v in self._h.values():
             v.sort(key=lambda x: x[0])
 
@@ -144,10 +148,10 @@ class HalalHistorie:
 
     def pruefe(self, symbol: str, jetzt: datetime | date) -> HalalPruefung:
         heute = jetzt.date() if isinstance(jetzt, datetime) else jetzt
-        kand = [x for x in self._h.get(symbol.upper(), []) if x[0] <= heute]
+        kand = [x for x in self._h.get(symbol.upper(), []) if x[3] <= heute]      # gilt ab dem naechsten Handelstag (Z2)
         if not kand:
             return HalalPruefung(symbol, UNBEKANNT, "keine Einreichung bis zu diesem Tag", None)
-        veroeff, status, grund = kand[-1]
+        veroeff, status, grund, _ = kand[-1]
         if (heute - veroeff).days > HALAL_LISTE_MAX_ALTER_TAGE:
             return HalalPruefung(symbol, UNBEKANNT, "juengste Einreichung veraltet", veroeff)
         if status != ERLAUBT:

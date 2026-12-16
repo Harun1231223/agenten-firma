@@ -113,7 +113,8 @@ def test_baue_symbol_zeitpunktgerecht_und_ohne_kurs_des_einreichungstages():
     from tradingbot.halal import HalalHistorie
     h = HalalHistorie(daten)
     assert h.pruefe("BSP", date(2019, 4, 30)).status == UNBEKANNT           # vor der Einreichung
-    assert h.pruefe("BSP", date(2019, 5, 1)).status == ERLAUBT
+    assert h.pruefe("BSP", date(2019, 5, 1)).status == UNBEKANNT            # am Einreichungstag noch nicht (Z2)
+    assert h.pruefe("BSP", date(2019, 5, 2)).status == ERLAUBT              # ab dem naechsten Handelstag
     assert h.pruefe("BSP", date(2019, 5, 1) + timedelta(days=121)).status == UNBEKANNT   # zu alt
 
 
@@ -121,7 +122,7 @@ def test_baue_symbol_zu_hohe_schulden_nicht_erlaubt_und_zu_wenig_kurshistorie_un
     filed = date(2019, 5, 1)
     kurse = _kurse(date(2016, 1, 4), date(2020, 12, 31), lambda t: 10.0)
     daten, _ = B.baue_symbol("BSP", SUB, _facts(filed.isoformat(), 400.0), kurse, [])
-    assert B.HalalHistorie(daten).pruefe("BSP", filed).status == "nicht_erlaubt"
+    assert B.HalalHistorie(daten).pruefe("BSP", filed + timedelta(days=1)).status == "nicht_erlaubt"
     kurz = _kurse(date(2018, 6, 1), date(2020, 12, 31), lambda t: 10.0)     # 36-Monats-Mittel nicht berechenbar
     daten, info = B.baue_symbol("BSP", SUB, _facts(filed.isoformat(), 100.0), kurz, [])
     assert info["marktkap_leer"] == 1
@@ -237,8 +238,8 @@ def test_historie_schreiben_und_wieder_laden(tmp_path):
 
 
 def test_statistik_zaehlt_wertpapier_tage():
-    gut = Fundamentaldaten("A", "Services", 1.0, 0.0, [100.0], 100.0, 0.0, date(2020, 1, 2), "7372")
-    schlecht = Fundamentaldaten("B", "Services", 90.0, 0.0, [100.0], 100.0, 0.0, date(2020, 1, 2), "7372")
+    gut = Fundamentaldaten("A", "Services", 1.0, 0.0, [100.0], 100.0, 0.0, date(2019, 12, 31), "7372")
+    schlecht = Fundamentaldaten("B", "Services", 90.0, 0.0, [100.0], 100.0, 0.0, date(2019, 12, 31), "7372")
     tage = [date(2020, 1, 1), date(2020, 1, 2), date(2020, 1, 3)]
     st = B.tageweise_statistik([gut, schlecht], ["A", "B", "C"], tage, [date(2020, 1, 3)])
     assert st["wertpapier_tage"] == {"erlaubt": 2, "nicht_erlaubt": 2, "unbekannt": 5}

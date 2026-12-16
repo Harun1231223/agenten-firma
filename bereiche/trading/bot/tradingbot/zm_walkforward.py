@@ -20,7 +20,7 @@ from .konstanten import Variante as Haltedauer
 from .strategie_bewertung import ChancenTabelle
 from .strategie_varianten import MIN_TRADES_EINSTELLFENSTER, VARIANTEN, waehle_einstellung
 from .zm_auswertung import (abgezinste_sharpe, benchmark_renditen, kennzahlen, monte_carlo, renditen, sharpe,
-                            max_drawdown)
+                            max_drawdown, wachstum)
 from .zm_lauf import Lauf, LaufErgebnis
 from .zm_register import B_ENDE, B_VON, Freigabe
 
@@ -148,11 +148,18 @@ def walk_forward(variante, kapital: float, freigabe: Freigabe, executor=None, fe
     return aus
 
 
-def verketten(laeufe: list[LaufErgebnis | None]):
-    """Tagesrenditen aller Fenster hintereinander (Fenster ohne Handel = keine Tage, siehe `auswerten`)."""
+def verketten(laeufe: list[LaufErgebnis | None], bargeld_tage: list[list[date]] | None = None):
+    """Tagesrenditen aller Fenster hintereinander. Ein Fenster ohne gueltige Einstellung (Lauf None) ist BARGELD
+    (Z4): Rendite 0, keine Trades, Slippage 0 an den Tagen `bargeld_tage[i]` (dieselben Tage wie SPUS). Ohne diese
+    Angabe wird es ausgelassen (nur fuer Kennzahlen ohne Vergleich)."""
     tage, r, handel, slip = [], [], [], []
-    for e in laeufe:
+    for i, e in enumerate(laeufe):
         if e is None:
+            if bargeld_tage is not None:
+                t = list(bargeld_tage[i])
+                tage += t
+                r += [0.0] * len(t)
+                slip += [0.0] * len(t)
             continue
         t, x = renditen(e.equity, e.startkapital)
         tage += t
@@ -175,19 +182,25 @@ def auswerten(wf: list[dict], daten, kapital: float, n_versuche: int, trial_shar
               mc_laeufe: int = 10_000) -> dict:
     """Kennzahlen B gesamt, je Fenster, Stresstest, Monte-Carlo, abgezinste Sharpe, rechnerische Kriterien-Tabelle."""
     tests = [w["test"] for w in wf]
-    tage, r, handel, slip = verketten(tests)
     serie = daten.benchmark_serie(date(2019, 1, 1), date(2026, 12, 31))
+    # Z4: Fenster ohne Einstellung = Bargeld gegen SPUS an denselben Tagen (Tage = SPUS-Handelstage im Testfenster)
+    fenster_tage = [sorted(d for d in serie if w["fenster"].test_von <= d <= w["fenster"].test_bis) for w in wf]
+    tage, r, handel, slip = verketten(tests, fenster_tage)
     b_r, fehlt = benchmark_renditen(tage, serie, _vorher(serie, tage[0]) if tage else None)
     gesamt = kennzahlen(tage, r, handel, b_r)
-    st_tage, st_r, st_handel, _ = verketten([w["stress"] for w in wf])
+    st_tage, st_r, st_handel, _ = verketten([w["stress"] for w in wf], fenster_tage)
     sb_r, _ = benchmark_renditen(st_tage, serie, _vorher(serie, st_tage[0]) if st_tage else None)
     stress = kennzahlen(st_tage, st_r, st_handel, sb_r)
     je_fenster = []
     for w in wf:
         e = w["test"]
         if e is None:
+            ft = fenster_tage[len(je_fenster)]
+            bx, _ = benchmark_renditen(ft, serie, _vorher(serie, ft[0]) if ft else None)
+            bg = wachstum(bx) - 1
             je_fenster.append({"nr": w["fenster"].nr, "einstellung": None, "trades": 0, "gesamt": 0.0,
-                               "benchmark_gesamt": None, "vorsprung_gesamt_pp": None})
+                               "benchmark_gesamt": bg, "vorsprung_gesamt_pp": (0.0 - bg) * 100, "bargeld": True,
+                               "tage": len(ft)})
             continue
         t, x = renditen(e.equity, e.startkapital)
         bx, _ = benchmark_renditen(t, serie, _vorher(serie, t[0]))
@@ -205,7 +218,26 @@ def auswerten(wf: list[dict], daten, kapital: float, n_versuche: int, trial_shar
             zaehler[k_] = zaehler.get(k_, 0) + v_
     return {"gesamt": gesamt, "stress": stress, "fenster": je_fenster, "dsr": dsr,
             "monte_carlo": (mc.__dict__ | {"schwellen": mc.schwellen()}) if mc else None,
-            "benchmark_tage_ohne_kurs": fehlt, "zaehler": zaehler, "n_versuche": n_versuche}
+            "benchmark_tage_ohne_kurs": fehlt, "zaehler": zaehler, "n_versuche": n_versuche,
+            "rohreihen": rohreihen(wf, fenster_tage, tage, r, b_r, slip, st_tage, st_r, sb_r)}
+
+
+def rohreihen(wf, fenster_tage, tage, r, b_r, slip, st_tage, st_r, sb_r) -> dict:
+    """Z5: Tagesrenditen (Bot normal, Bot mit doppelter Slippage, SPUS, Slippage-Anteil je Tag, Fenster-Nr.) und die
+    Trade-Liste, damit DSR mit endgueltigem N, Survivorship-Rechnung und die Halal-Stichprobe ohne Neulauf moeglich sind."""
+    nr = []
+    for w, ft in zip(wf, fenster_tage):
+        nr += [w["fenster"].nr] * len(ft)
+    trades = []
+    for w in wf:
+        for h in (w["test"].handel if w["test"] else []):
+            trades.append({"fenster": w["fenster"].nr, "symbol": h.symbol, "setup": h.setup, "phase": h.phase,
+                           "einstieg_zeit": h.einstieg_zeit.isoformat(), "ausstieg_zeit": h.ausstieg_zeit.isoformat(),
+                           "menge": h.menge, "einstieg_preis": h.einstieg_preis, "ausstieg_preis": h.ausstieg_preis,
+                           "ergebnis_usd": h.ergebnis, "risiko_usd": h.risiko_usd, "grund": h.grund,
+                           "signal_tag": h.signal_tag})
+    return {"tage": [str(t) for t in tage], "fenster_nr": nr, "bot": r, "spus": b_r, "slippage_anteil": slip,
+            "stress_tage": [str(t) for t in st_tage], "stress_bot": st_r, "stress_spus": sb_r, "trades": trades}
 
 
 def kriterien(a: dict, haltedauer: str) -> dict[str, dict]:

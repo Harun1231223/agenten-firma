@@ -28,10 +28,17 @@ MIN_ABSTAND_SEKUNDEN = 0.2          # 5 Anfragen/s, weit unter dem SEC-Limit von
 FORMULARE = ("10-K", "10-Q", "10-K/A", "10-Q/A")
 
 # XBRL-Tags (us-gaap). Zinstragende Schulden und Zinsanlagen werden je Einreichung aufsummiert.
-SCHULDEN_TAGS = ("LongTermDebtNoncurrent", "LongTermDebtCurrent", "ShortTermBorrowings", "CommercialPaper",
-                 "LongTermDebt")
-ANLAGEN_TAGS = ("CashAndCashEquivalentsAtCarryingValue", "ShortTermInvestments", "MarketableSecuritiesCurrent",
-                "AvailableForSaleSecuritiesDebtSecuritiesCurrent")
+# Z1 (2026-12-16): KEINE Summe aller Tags (Teilsummen und Doppelzaehlung), sondern Rangfolge, siehe `_schulden_wert`.
+SCHULDEN_GESAMT_TAGS = ("LongTermDebt", "LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities")
+SCHULDEN_LANG_TAGS = ("LongTermDebtNoncurrent", "LongTermDebtAndCapitalLeaseObligations")
+SCHULDEN_LANG_FAELLIG_TAGS = ("LongTermDebtCurrent", "LongTermDebtAndCapitalLeaseObligationsCurrent")
+SCHULDEN_KURZ_TAGS = ("ShortTermBorrowings", "CommercialPaper", "DebtCurrent")
+SCHULDEN_TAGS = SCHULDEN_GESAMT_TAGS + SCHULDEN_LANG_TAGS + SCHULDEN_LANG_FAELLIG_TAGS + SCHULDEN_KURZ_TAGS
+ANLAGEN_GESAMT_TAGS = ("CashCashEquivalentsAndShortTermInvestments",)
+ANLAGEN_KASSE_TAGS = ("CashAndCashEquivalentsAtCarryingValue",)
+ANLAGEN_PAPIER_TAGS = ("ShortTermInvestments", "MarketableSecuritiesCurrent",
+                       "AvailableForSaleSecuritiesDebtSecuritiesCurrent")
+ANLAGEN_TAGS = ANLAGEN_GESAMT_TAGS + ANLAGEN_KASSE_TAGS + ANLAGEN_PAPIER_TAGS
 UMSATZ_TAGS = ("Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax", "SalesRevenueNet",
                "RevenueFromContractWithCustomerIncludingAssessedTax")       # letzter ab 2026-12-16 (VLO, CRWD)
 # ab 2026-12-16 um weitere BRUTTO-Zinsertrags-Tags erweitert (mehr Firmen mit Wert statt "fehlt"); Netto-Tags
@@ -132,6 +139,38 @@ def _fakten(j: dict, tags) -> list[dict]:
     return aus
 
 
+def _schulden_wert(w: dict) -> tuple[float | None, bool]:
+    """Zinsschulden einer Einreichung aus den Stichtagswerten `w` (Tag -> Wert). Rangfolge statt Summe (Z1):
+    langfristig = max(Gesamt-Tag, Teile langfristig + faellige Teile); kurzfristig (ohne die faellige Langfrist-Schuld) =
+    max(ShortTermBorrowings, CommercialPaper, DebtCurrent - faellige Langfrist-Schuld); Summe langfristig + kurzfristig.
+    Rueckgabe (Wert, langfrist_vorhanden). Ohne jede Langfrist-Angabe: nur kurzfristiger Teil (oder None)."""
+    gesamt = [w[t] for t in SCHULDEN_GESAMT_TAGS if t in w]
+    lang = [w[t] for t in SCHULDEN_LANG_TAGS if t in w]
+    faellig = max((w[t] for t in SCHULDEN_LANG_FAELLIG_TAGS if t in w), default=0.0)
+    kurz = [w[t] for t in ("ShortTermBorrowings", "CommercialPaper") if t in w]
+    if "DebtCurrent" in w:
+        kurz.append(w["DebtCurrent"] - faellig)
+    kurz_wert = max(kurz + [0.0])
+    teile = (max(lang) + faellig) if lang else None
+    kandidaten = gesamt + ([teile] if teile is not None else [])
+    if kandidaten:
+        return max(kandidaten) + kurz_wert, True
+    if kurz or any(t in w for t in SCHULDEN_LANG_FAELLIG_TAGS):
+        return kurz_wert + faellig, False
+    return None, False
+
+
+def _anlagen_wert(w: dict) -> tuple[float | None, bool]:
+    """Zinsanlagen: max(Gesamt-Tag, Kasse + max(Wertpapier-Tags)) (keine Summe ueberlappender Tags). Rueckgabe
+    (Wert, kasse_vorhanden). Ohne Kasse: nur Papiere/Gesamt-Tag (oder None)."""
+    kasse = [w[t] for t in ANLAGEN_KASSE_TAGS if t in w]
+    papier = max((w[t] for t in ANLAGEN_PAPIER_TAGS if t in w), default=0.0)
+    gesamt = [w[t] for t in ANLAGEN_GESAMT_TAGS if t in w]
+    teile = (max(kasse) + papier) if kasse else (papier if any(t in w for t in ANLAGEN_PAPIER_TAGS) else None)
+    kand = gesamt + ([teile] if teile is not None else [])
+    return (max(kand) if kand else None), bool(kasse)
+
+
 def parse_companyfacts(symbol: str, j: dict, stamm: Stammdaten | None = None) -> list[Fundamentaldaten]:
     """Ein Fundamentaldaten-Satz je Einreichung (10-K/10-Q), `veroeffentlicht` = Einreichungsdatum.
     Schulden/Anlagen: Stichtagswerte (end == Berichtsende) der Einreichung. Umsatz und Zinseinnahmen: der
@@ -142,6 +181,7 @@ def parse_companyfacts(symbol: str, j: dict, stamm: Stammdaten | None = None) ->
     sic = stamm.sic if stamm else None
     beschr = stamm.sic_beschreibung if stamm else None
     aus: list[Fundamentaldaten] = []
+    zeilen: list = []
     for accn in zugaenge:
         def je_accn(liste):
             return [p for p in liste if p.get("accn") == accn]
@@ -160,12 +200,23 @@ def parse_companyfacts(symbol: str, j: dict, stamm: Stammdaten | None = None) ->
             for p in je_accn(liste):
                 if p["end"] == bericht_ende and "start" not in p:
                     werte[p["tag"]] = p["val"]
-            return sum(werte.values()) if werte else None
+            return werte
 
-        aus.append(Fundamentaldaten(
-            symbol=symbol, branche=beschr, zinsschulden=stichtag(schulden), zinsanlagen=stichtag(anlagen),
+        schuld, lang_da = _schulden_wert(stichtag(schulden))
+        anl, kasse_da = _anlagen_wert(stichtag(anlagen))
+        zeilen.append((date.fromisoformat(lang["filed"]), accn, Fundamentaldaten(
+            symbol=symbol, branche=beschr, zinsschulden=schuld, zinsanlagen=anl,
             marktkap=[], umsatz=lang["val"], unerlaubte_einnahmen=(sum(p["val"] for p in z) if z else None),
-            veroeffentlicht=date.fromisoformat(lang["filed"]), sic=sic))
+            veroeffentlicht=date.fromisoformat(lang["filed"]), sic=sic), lang_da, kasse_da))
+    # Fehlt die Langfrist-Angabe (bzw. die Kasse), obwohl eine fruehere Einreichung sie hatte: UNBEKANNT, nie 0 (Z1).
+    hatte_lang = hatte_kasse = False
+    for _, _, d, lang_da, kasse_da in sorted(zeilen, key=lambda x: (x[0], x[1])):
+        if hatte_lang and not lang_da:
+            d = replace(d, zinsschulden=None)
+        if hatte_kasse and not kasse_da:
+            d = replace(d, zinsanlagen=None)
+        hatte_lang, hatte_kasse = hatte_lang or lang_da, hatte_kasse or kasse_da
+        aus.append(d)
     return sorted(aus, key=lambda d: d.veroeffentlicht)
 
 

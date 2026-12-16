@@ -293,6 +293,10 @@ def test_daytrading_vorfilter_aendert_keine_entscheidung(daten, kal):
 
 
 # ---------------------------------------------------------------- Register und Abschnitte
+LAUF = {"halal_sha256": "a" * 64, "symbole": ["AAA"], "symbole_sha256": "b" * 64, "kalender_sha256": "c" * 64,
+        "commit": "0" * 40, "arbeitsstand_sauber": True}
+
+
 def _register(tmp_path):
     ziel = tmp_path / "register.json"
     shutil.copy(Path(__file__).resolve().parents[2] / "varianten-register.json", ziel)
@@ -334,20 +338,21 @@ def test_register_fingerabdruck_und_hoechstzahl(tmp_path):
 
 def test_b_eintrag_nur_einmal(tmp_path):
     reg = _register(tmp_path)
-    reg.b_eintragen(VARIANTEN["S01"], "2026-12-20", {"vorsprung_pp": 1.0})
+    reg.b_eintragen(VARIANTEN["S01"], "2026-12-20", {"vorsprung_pp": 1.0}, LAUF)
     again = Register(reg.pfad)
     assert again.eintrag("S01")["ausgewertet_b"] == "2026-12-20"
     with pytest.raises(RegisterFehler):
-        again.b_eintragen(VARIANTEN["S01"], "2026-12-21", {})
-    assert again.freigabe_b(VARIANTEN["S01"]).abschnitt == "B"        # Wiederholung desselben Codes bleibt erlaubt
+        again.b_eintragen(VARIANTEN["S01"], "2026-12-21", {}, LAUF)
+    with pytest.raises(RegisterFehler):                               # Wiederholung ohne Register-Eintrag: gesperrt (Z6)
+        again.freigabe_b(VARIANTEN["S01"])
 
 
 def test_tresor_genau_einmal(tmp_path):
     reg = _register(tmp_path)
     with pytest.raises(RegisterFehler):
         reg.freigabe_tresor(VARIANTEN["S01"], TRESOR_BESTAETIGUNG, "2026-12-20")      # B noch nicht ausgewertet
-    reg.b_eintragen(VARIANTEN["S01"], "2026-12-20", {})
-    reg.b_eintragen(VARIANTEN["S02"], "2026-12-20", {})
+    reg.b_eintragen(VARIANTEN["S01"], "2026-12-20", {}, LAUF)
+    reg.b_eintragen(VARIANTEN["S02"], "2026-12-20", {}, LAUF)
     with pytest.raises(RegisterFehler):
         reg.freigabe_tresor(VARIANTEN["S01"], "ja bitte", "2026-12-21")              # ohne Bestaetigung
     f = reg.freigabe_tresor(VARIANTEN["S01"], TRESOR_BESTAETIGUNG, "2026-12-21")

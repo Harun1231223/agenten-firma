@@ -236,9 +236,11 @@ def fd(sym="X", veroeff=date(2021, 2, 20), sic="7372", **kw):
 def test_M4_historie_status_je_stichtag_ohne_look_ahead():
     h = H.HalalHistorie([fd(veroeff=date(2021, 2, 20)), fd(veroeff=date(2021, 5, 5), zinsschulden=900.0)])
     assert h.pruefe("X", date(2021, 2, 19)).status == H.UNBEKANNT         # vor der Einreichung
-    assert h.pruefe("X", date(2021, 2, 20)).status == H.ERLAUBT
+    assert h.pruefe("X", date(2021, 2, 20)).status == H.UNBEKANNT         # Einreichungstag selbst: noch nicht (Z2)
+    assert h.pruefe("X", date(2021, 2, 22)).status == H.ERLAUBT           # 20.2. war ein Samstag: Montag 22.2.
     assert h.pruefe("X", date(2021, 5, 4)).status == H.ERLAUBT            # neue Zahlen noch nicht eingereicht
-    assert h.pruefe("X", date(2021, 5, 5)).status == H.NICHT_ERLAUBT
+    assert h.pruefe("X", date(2021, 5, 5)).status == H.ERLAUBT            # Einreichungstag: noch der alte Stand (Z2)
+    assert h.pruefe("X", date(2021, 5, 6)).status == H.NICHT_ERLAUBT
     assert h.pruefe("X", date(2021, 5, 5) + timedelta(days=121)).status == H.UNBEKANNT   # veraltet
     assert h.pruefe("Y", date(2021, 5, 5)).status == H.UNBEKANNT
 
