@@ -1,1 +1,1 @@
-- [Trading-Prüfungen 15./16.12.](pruefung-geruest-2026-12-15.md) — Gerüst ok (N1–N3 behoben); Zeitmaschine 16.12.: Walk-Forward nicht frei, Z1–Z8 muss vor B
+- [Trading-Prüfungen 15./16.12.](pruefung-geruest-2026-12-15.md) — Z1–Z8 behoben; B bedingt frei (8 Varianten, je 1 Lauf) nach Z9 (ORCL-Schulden); nächstes: B-Gutachten

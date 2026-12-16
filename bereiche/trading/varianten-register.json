@@ -153,5 +153,30 @@
    "ergebnis_b": null,
    "tresor": null
   }
+ ],
+ "freigaben_risiko_manager": [
+  {
+   "datum": "2026-12-16",
+   "wer": "risiko-manager",
+   "abschnitt": "B",
+   "varianten": [
+    "S03",
+    "S01",
+    "S02",
+    "S04",
+    "S05",
+    "D01",
+    "D02",
+    "D03"
+   ],
+   "laeufe_je_variante": 1,
+   "bedingung": "wirksam erst nach Z9 (ORCL-Schulden-Tags, nur strenger; Nachweis: ORCL 2019/2020/2021/2022-06 nicht erlaubt, 0 Einreichungen lockerer als halal_sha256 d213c275..., Suite gruen, committet)",
+   "halal_datei": "D:/Firma/trading-daten/edgar/halal-historie.json (streng, Stand nach Z9; nie zins-vortragen)",
+   "kalender_sha256": "cb72df3988821313de04ed483646df54b2b378fd32cdf8b9c37be4f7faf51893",
+   "symbole_sha256": "ffed310e4540fc9c5315e10a489d54cdd78af526eea8301b272e79b9f4ca4ea5",
+   "halal_sha256": "neu nach Z9, in allen 8 Laeufen gleich",
+   "arbeitsstand_sauber": "Pflicht true",
+   "begruendung": "bereiche/trading/risiko/NACHPRUEFUNG-ZEITMASCHINE-2026-12-16.md"
+  }
  ]
 }
