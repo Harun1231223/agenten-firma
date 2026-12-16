@@ -40,9 +40,9 @@
           "status": "offen"
         }
       ],
-      "naechsterSchritt": "Ab 21.12.: trading-quant legt Mindest-Trades F1–F3 fest (Z8), dann Nachprüfung risiko-manager und erster Walk-Forward je Variante",
+      "naechsterSchritt": "Walk-Forward Abschnitt B für 8 Varianten läuft ab 16.12. 16:00 (ca. 13 h), danach Bewertung durch den risiko-manager",
       "bewertung": "weiter",
-      "notiz": "T1 in Vorbereitung: Gerüst, Strategie, Zeitmaschine und echte Halal-Historie gebaut (450 Tests grün), Kursdaten komplett (192 Symbole Minutendaten). risiko-manager 16.12.: Zeitmaschine sauber, Walk-Forward noch nicht freigegeben (Z1–Z6 behoben, Z8 offen). Halal streng (H1): 38–44 erlaubte Aktien je Halbjahr. Noch keine Ergebnisse."
+      "notiz": "T1: Zeitmaschine und strenge Halal-Historie geprüft, B für alle 8 Varianten freigegeben (risiko-manager 16.12., nach Z1–Z9). 484 Tests grün. Halal streng (H1): 38–44 erlaubte Aktien je Halbjahr. Noch keine Ergebnisse."
     },
     {
       "id": "spiele",

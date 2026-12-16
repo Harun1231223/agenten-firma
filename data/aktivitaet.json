@@ -605,6 +605,36 @@
       "agent": "rechte-hand",
       "bereich": "firma",
       "text": "Wochenbericht 14.–16.12. geschrieben, Idee Ambient-Kanal bewertet (25 Punkte, Kandidat)"
+    },
+    {
+      "zeit": "2026-12-16T00:00:00",
+      "agent": "trading-quant",
+      "bereich": "trading",
+      "text": "Festlegungen vor B: Einstell-Mindestzahl anteilig (Z8), keine Zusatz-Stops (K8), Swing-Look-Ahead bei Fed-Terminen behoben, 457 Tests grün"
+    },
+    {
+      "zeit": "2026-12-16T00:00:00",
+      "agent": "trading-entwickler",
+      "bereich": "trading",
+      "text": "Z8 in die Zeitmaschine eingebaut, Trockenlauf stimmt mit Quant-Erwartung, Laufzeit-Hochrechnung ca. 13 h, 463 Tests grün"
+    },
+    {
+      "zeit": "2026-12-16T00:00:00",
+      "agent": "risiko-manager",
+      "bereich": "trading",
+      "text": "Nachprüfung vor B: Z1–Z8 erfüllt, Gegenprobe aller 1.515 erlaubten Einreichungen, Oracle-Fehler (Z9) gefunden, B für 8 Varianten freigegeben"
+    },
+    {
+      "zeit": "2026-12-16T00:00:00",
+      "agent": "trading-entwickler",
+      "bereich": "trading",
+      "text": "Z9 behoben (nur strenger, 0 von 11.017 Einreichungen lockerer), Start-Skript b_laeufe.py, 484 Tests grün"
+    },
+    {
+      "zeit": "2026-12-16T00:00:00",
+      "agent": "rechte-hand",
+      "bereich": "trading",
+      "text": "B-Läufe (8 Varianten, ca. 13 h) per Windows-Aufgabe für 16:00 geplant"
     }
   ]
 }
