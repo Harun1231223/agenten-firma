@@ -33,7 +33,16 @@ SCHULDEN_GESAMT_TAGS = ("LongTermDebt", "LongTermDebtAndCapitalLeaseObligationsI
 SCHULDEN_LANG_TAGS = ("LongTermDebtNoncurrent", "LongTermDebtAndCapitalLeaseObligations")
 SCHULDEN_LANG_FAELLIG_TAGS = ("LongTermDebtCurrent", "LongTermDebtAndCapitalLeaseObligationsCurrent")
 SCHULDEN_KURZ_TAGS = ("ShortTermBorrowings", "CommercialPaper", "DebtCurrent")
-SCHULDEN_TAGS = SCHULDEN_GESAMT_TAGS + SCHULDEN_LANG_TAGS + SCHULDEN_LANG_FAELLIG_TAGS + SCHULDEN_KURZ_TAGS
+# Z9 (2026-12-16): weitere Schulden-Angaben (Oracle meldet unter LongTermNotesPayable/NotesPayableCurrent bzw. dem Gesamt-Tag,
+# ADI unter UnsecuredLongTermDebt). Sie gehen NUR als Maximum ein (nie addiert mit dem Rest), Gesamt- und Langfrist-Tags zaehlen als Langfrist-Angabe (die Kurzfrist-Tags NotesPayableCurrent/UnsecuredDebtCurrent nicht).
+SCHULDEN_Z9_EINZEL_TAGS = ("DebtLongtermAndShorttermCombinedAmount", "DebtAndCapitalLeaseObligations",
+                           "DebtInstrumentCarryingAmount")
+SCHULDEN_Z9_LANG_TAGS = ("LongTermNotesPayable", "UnsecuredLongTermDebt")       # gehen in die Langfrist-Rangfolge (Maximum)
+SCHULDEN_Z9_KURZ_TAGS = ("NotesPayableCurrent", "UnsecuredDebtCurrent")          # gehen in die Kurzfrist-Rangfolge (Maximum)
+SCHULDEN_Z9_PAARE = tuple(zip(SCHULDEN_Z9_LANG_TAGS, SCHULDEN_Z9_KURZ_TAGS))
+SCHULDEN_Z9_TAGS = SCHULDEN_Z9_EINZEL_TAGS + tuple(t for paar in SCHULDEN_Z9_PAARE for t in paar)
+SCHULDEN_TAGS = (SCHULDEN_GESAMT_TAGS + SCHULDEN_LANG_TAGS + SCHULDEN_LANG_FAELLIG_TAGS + SCHULDEN_KURZ_TAGS
+                 + SCHULDEN_Z9_TAGS)
 ANLAGEN_GESAMT_TAGS = ("CashCashEquivalentsAndShortTermInvestments",)
 ANLAGEN_KASSE_TAGS = ("CashAndCashEquivalentsAtCarryingValue",)
 ANLAGEN_PAPIER_TAGS = ("ShortTermInvestments", "MarketableSecuritiesCurrent",
@@ -143,21 +152,52 @@ def _schulden_wert(w: dict) -> tuple[float | None, bool]:
     """Zinsschulden einer Einreichung aus den Stichtagswerten `w` (Tag -> Wert). Rangfolge statt Summe (Z1):
     langfristig = max(Gesamt-Tag, Teile langfristig + faellige Teile); kurzfristig (ohne die faellige Langfrist-Schuld) =
     max(ShortTermBorrowings, CommercialPaper, DebtCurrent - faellige Langfrist-Schuld); Summe langfristig + kurzfristig.
-    Rueckgabe (Wert, langfrist_vorhanden). Ohne jede Langfrist-Angabe: nur kurzfristiger Teil (oder None)."""
-    gesamt = [w[t] for t in SCHULDEN_GESAMT_TAGS if t in w]
-    lang = [w[t] for t in SCHULDEN_LANG_TAGS if t in w]
-    faellig = max((w[t] for t in SCHULDEN_LANG_FAELLIG_TAGS if t in w), default=0.0)
-    kurz = [w[t] for t in ("ShortTermBorrowings", "CommercialPaper") if t in w]
-    if "DebtCurrent" in w:
-        kurz.append(w["DebtCurrent"] - faellig)
-    kurz_wert = max(kurz + [0.0])
-    teile = (max(lang) + faellig) if lang else None
-    kandidaten = gesamt + ([teile] if teile is not None else [])
-    if kandidaten:
-        return max(kandidaten) + kurz_wert, True
-    if kurz or any(t in w for t in SCHULDEN_LANG_FAELLIG_TAGS):
-        return kurz_wert + faellig, False
-    return None, False
+    Z9: weitere Angaben (siehe SCHULDEN_Z9_*) gehen nur als Maximum ein, der Wert ist nie kleiner als vor Z9.
+    Hat die Einreichung nach den Z1-Tags gar keine Angabe, bleibt der Wert None (Z9 macht nie etwas lockerer).
+    Rueckgabe (Wert, langfrist_vorhanden). `langfrist_vorhanden` bleibt bewusst nach der ALTEN Tag-Liste definiert (nur Z1-Tags):
+    So wird nie eine Einreichung 'bekannt', die vor Z9 'unbekannt' war (Regel 'frueher vorhanden, jetzt fehlt'). Die neuen Tags
+    zaehlen fuer die Vorgeschichte (`hat_langfrist_angabe`), nicht fuer die aktuelle Einreichung.
+    Ohne jede Langfrist-Angabe: nur kurzfristiger Teil (oder None)."""
+    def rang(lang_tags, kurz_tags):
+        gesamt = [w[t] for t in SCHULDEN_GESAMT_TAGS if t in w]
+        lang = [w[t] for t in lang_tags if t in w]
+        faellig = max((w[t] for t in SCHULDEN_LANG_FAELLIG_TAGS if t in w), default=0.0)
+        kurz = [w[t] for t in kurz_tags if t in w]
+        if "DebtCurrent" in w:
+            kurz.append(w["DebtCurrent"] - faellig)
+        kurz_wert = max(kurz + [0.0])
+        kandidaten = gesamt + ([max(lang) + faellig] if lang else [])
+        if kandidaten:
+            return max(kandidaten) + kurz_wert
+        if kurz or any(t in w for t in SCHULDEN_LANG_FAELLIG_TAGS):
+            return kurz_wert + faellig
+        return None
+
+    alt = rang(SCHULDEN_LANG_TAGS, ("ShortTermBorrowings", "CommercialPaper"))
+    lang_da = any(t in w for t in SCHULDEN_GESAMT_TAGS + SCHULDEN_LANG_TAGS)
+    if alt is None:
+        return None, lang_da        # ohne Angabe nach den Z1-Tags bleibt es unbekannt (Z9 macht nie etwas lockerer)
+    wert = max(alt, rang(SCHULDEN_LANG_TAGS + SCHULDEN_Z9_LANG_TAGS,
+                         ("ShortTermBorrowings", "CommercialPaper") + SCHULDEN_Z9_KURZ_TAGS))
+    # Z9: Gesamt-Angaben und die Summe aus Langfrist- plus Kurzfrist-Tag, nur als Kandidat fuer das Maximum (nie addiert).
+    z9 = [w[t] for t in SCHULDEN_Z9_EINZEL_TAGS if t in w]
+    z9 += [sum(w.get(t, 0.0) for t in paar) for paar in SCHULDEN_Z9_PAARE if any(t in w for t in paar)]
+    if z9:
+        wert = max(wert, max(z9))
+    return wert, lang_da
+
+
+def hat_langfrist_angabe(w: dict) -> bool:
+    """Fuer die Vorgeschichte ('frueher vorhanden, jetzt fehlt = unbekannt'): jede Gesamt- und Langfrist-Angabe, auch die
+    Z9-Tags (nicht die reinen Kurzfrist-Tags)."""
+    return any(t in w for t in SCHULDEN_GESAMT_TAGS + SCHULDEN_LANG_TAGS + SCHULDEN_Z9_EINZEL_TAGS + SCHULDEN_Z9_LANG_TAGS)
+
+
+def hat_belastbare_langfrist_angabe(w: dict) -> bool:
+    """Ob die Einreichung selbst eine belastbare Langfrist-/Gesamt-Angabe hat (Z1-Tags plus Z9-Gesamt-/Langfrist-Tags). NICHT
+    `DebtInstrumentCarryingAmount`: das kann ein einzelnes Papier sein (ORCL 2022-12: 7 Mrd. von ~90 Mrd.) und geht nur ins Maximum."""
+    return any(t in w for t in SCHULDEN_GESAMT_TAGS + SCHULDEN_LANG_TAGS + SCHULDEN_Z9_LANG_TAGS
+               + ("DebtLongtermAndShorttermCombinedAmount", "DebtAndCapitalLeaseObligations"))
 
 
 def _anlagen_wert(w: dict) -> tuple[float | None, bool]:
@@ -202,20 +242,26 @@ def parse_companyfacts(symbol: str, j: dict, stamm: Stammdaten | None = None) ->
                     werte[p["tag"]] = p["val"]
             return werte
 
-        schuld, lang_da = _schulden_wert(stichtag(schulden))
+        sw = stichtag(schulden)
+        schuld, lang_da = _schulden_wert(sw)
         anl, kasse_da = _anlagen_wert(stichtag(anlagen))
         zeilen.append((date.fromisoformat(lang["filed"]), accn, Fundamentaldaten(
             symbol=symbol, branche=beschr, zinsschulden=schuld, zinsanlagen=anl,
             marktkap=[], umsatz=lang["val"], unerlaubte_einnahmen=(sum(p["val"] for p in z) if z else None),
-            veroeffentlicht=date.fromisoformat(lang["filed"]), sic=sic), lang_da, kasse_da))
+            veroeffentlicht=date.fromisoformat(lang["filed"]), sic=sic), lang_da, kasse_da, hat_langfrist_angabe(sw),
+                       hat_belastbare_langfrist_angabe(sw)))
     # Fehlt die Langfrist-Angabe (bzw. die Kasse), obwohl eine fruehere Einreichung sie hatte: UNBEKANNT, nie 0 (Z1).
-    hatte_lang = hatte_kasse = False
-    for _, _, d, lang_da, kasse_da in sorted(zeilen, key=lambda x: (x[0], x[1])):
-        if hatte_lang and not lang_da:
+    # Z9: (1) wie vor Z9 (nur die alten Tags) -> nie lockerer als vorher; (2) zusaetzlich strenger: hatte eine fruehere Einreichung
+    # irgendeine Langfrist-Angabe (auch Z9-Tags) und die aktuelle hat keine belastbare, ist sie unbekannt.
+    hatte_alt = hatte_irgendwas = hatte_kasse = False
+    for _, _, d, lang_da, kasse_da, lang_hist, lang_neu in sorted(zeilen, key=lambda x: (x[0], x[1])):
+        if (hatte_alt and not lang_da) or (hatte_irgendwas and not (lang_da or lang_neu)):
             d = replace(d, zinsschulden=None)
         if hatte_kasse and not kasse_da:
             d = replace(d, zinsanlagen=None)
-        hatte_lang, hatte_kasse = hatte_lang or lang_da, hatte_kasse or kasse_da
+        hatte_alt = hatte_alt or lang_da
+        hatte_irgendwas = hatte_irgendwas or lang_da or lang_hist
+        hatte_kasse = hatte_kasse or kasse_da
         aus.append(d)
     return sorted(aus, key=lambda d: d.veroeffentlicht)
 

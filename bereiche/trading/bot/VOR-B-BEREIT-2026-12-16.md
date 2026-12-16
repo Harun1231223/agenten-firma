@@ -49,3 +49,6 @@ Alle 8 Varianten zusammen: grob 13 Stunden mit 3 Prozessen. Das ist eine obere S
 - `anteil` zählt Halal ∩ Symbolliste. Ob ein Symbol an dem Tag schon Kursdaten hatte (IPO nach Halal-Eintrag), prüft die Zählung nicht; im Lauf selbst setzt `_handelbar` das durch. Der Anteil könnte dadurch einzelne Tage zu hoch liegen; im Trockenlauf ist das nicht aufgefallen (Werte decken sich mit der Erwartung).
 - `_CTX["universum"]` ist im B-Aufruf `None` (keine Aktienliste), der Filter „notiert am Tag“ ist also ungenutzt (Z7-Lücke, wie bisher).
 - Speicherbedarf bei 3 parallelen Prozessen auf 8 GB wurde nicht gemessen, vor dem echten Lauf beobachten.
+
+## Nachtrag Z9 (2026-12-16)
+Halal-Datei nach Z9 neu gebaut: `halal_sha256` = `4ee0fa4d10599a3af8e1b2af1a71397bcd219a358e459525e25b1c331291826a` (ersetzt `d213c275...`). Kalender und Symbolliste unverändert. Z8-Anteile je Fenster unverändert (Trockenlauf `vor_b_trockenlauf.py`: F1 0,4841, F2 0,6499, F3 0,8175, F4 0,9828, F5 bis F10 1,0). Details: `Z9-UND-B-START-2026-12-16.md`, `HALAL-HISTORIE-BERICHT.md`.
