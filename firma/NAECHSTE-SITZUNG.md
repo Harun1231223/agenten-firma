@@ -5,7 +5,7 @@ Stand: 2026-12-16. Die rechte Hand liest diese Datei zuerst, arbeitet sie ab und
 **Fokus: Trading-Bot (Spiele pausiert bis Haruns Startsignal, YouTube pausiert).** Opus-Budget der Woche 14.12. ist mit 5 Trading-Opus-Läufen überschritten (von Harun genehmigt). Weitere Opus-Läufe erst ab 21.12.
 
 ## Zuerst prüfen
-1. **Kursdaten-Download (Z7):** lief am 16.12. im Hintergrund (153 von 193 Symbolen mit Minutendaten, 2,6 GB). Stand: `cd bereiche\trading\bot` und `D:\Programme\python312\python.exe zeitmaschine_download.py --stand`. Unvollständig → `--threads 8` (wiederaufnehmbar). Ziel: alle 193 fertig, erst dann B.
+1. **Kursdaten-Download (Z7): fertig** (16.12.: 192 von 193 Symbolen mit Minutendaten, SPUS absichtlich nur Tagesdaten als Vergleich, 2,7 GB, keine Fehler). Bei der Nachprüfung die Symbolliste für Z6 festhalten.
 2. **Freigabe 26 / H1 (Harun):** Fehlenden Zinsertrag aus dem letzten Bericht weiterverwenden? Antwort abwarten, nicht drängen vor 22.12.
 3. Tests: `D:\Programme\python312\python.exe bereiche\trading\bot\pytest_lauf.py -q` → 450 passed (ca. 3,5 min, reine Rechenzeit).
 
