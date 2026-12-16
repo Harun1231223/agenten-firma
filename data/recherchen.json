@@ -1,6 +1,35 @@
 {
   "recherchen": [
     {
+      "id": "2026-12-16-ambient-schlaf-youtube",
+      "datum": "2026-12-16",
+      "bereich": "youtube",
+      "titel": "Ambient- und Schlaf-Kanal mit echten Orten auf YouTube",
+      "frage": "Kann ein Kanal mit langen Ambient-Videos zu echten Orten (ohne Musik) bei YouTube monetarisiert werden, und lohnt es sich?",
+      "kurzfassung": "Die YouTube-Regeln verbieten vorlagenhafte, sich wiederholende Videos und verlangen Abwechslung zwischen den Videos. Ambient oder Schlafvideos werden darin nicht namentlich erwähnt, bei Schlaf-Kanälen mit Standbild und Lizenzton gibt es aber (nur anekdotisch) Ablehnungen. Das Konzept mit verschiedenen Orten und eigener Ton-Mischung ist besser aufgestellt als ein reiner Regen-Loop. Die Einnahmen sind mager (Median 2,28 Dollar je 1.000 Aufrufe in der Kategorie Musik), und ein Ortsname im Titel ohne Aufnahme vor Ort ist ein Irreführungs-Risiko.",
+      "empfehlung": "Nur als kleinen Test angehen (3 Probe-Videos, davon eines mit eigener Aufnahme), nicht als Einnahmequelle einplanen. Vorher klären: Impressum und Ortsangabe im Titel (Rechtsfragen).",
+      "beleg": "teilweise",
+      "belegHinweis": "Regeln, Technik, Werbekategorien und Lizenzen stammen aus Primärquellen (YouTube-Hilfe, Freesound, Sonniss). Zu Ablehnungsfällen, Neukanal-Erfolgen, Mid-Roll-Wirkung und Premium-Anteil gibt es nur Marketing-Blogs oder gar nichts. Einschätzung zum Konzept ist Vermutung.",
+      "status": "aktuell",
+      "ersetztDurch": null,
+      "entscheidung": null,
+      "zahlen": [
+        { "wert": "2,28 $", "bedeutung": "Median-RPM Kategorie Musik (25.-75. Perzentil 1,35-4,16 $), 300 Kanäle, Mai 2025 bis Mai 2026", "quelle": "https://air.io/en/air-data-findings/how-much-does-youtube-really-pay-in-2026-real-rpm-data-from-300-channels" },
+        { "wert": "1.000 Abos / 4.000 Std", "bedeutung": "Schwellen für das Partnerprogramm; ab 1.2.2027 neue Bedingungen", "quelle": "https://support.google.com/youtube/answer/72851" },
+        { "wert": "12 Std / 256 GB", "bedeutung": "Maximale Länge bzw. Größe eines YouTube-Uploads (kleinerer Wert gilt)", "quelle": "https://support.google.com/youtube/answer/71673" }
+      ],
+      "optionen": [],
+      "offeneFragen": [
+        "Wird ein Kanal dieser Machart ins Partnerprogramm aufgenommen? Dauert Monate, ein 2-Wochen-Test zeigt nur Vorstufen.",
+        "Rechtsfrage für Harun: Impressum im Kanal, Gewerbe, Ortsname im Titel ohne Aufnahme vor Ort.",
+        "Müssen realistisch gerenderte Orte als KI-verändert gekennzeichnet werden? Im Zweifel ja.",
+        "Content-ID-Fehlansprüche bei Regen und Rauschen mit Bibliotheks-Ton.",
+        "Mid-Roll-Wirkung, Premium-Anteil, passende Titel und Längen."
+      ],
+      "freigaben": [],
+      "datei": "firma/recherche/2026-12-16-ambient-schlaf-youtube.md"
+    },
+    {
       "id": "2026-12-15-terminkalender",
       "datum": "2026-12-15",
       "bereich": "trading",

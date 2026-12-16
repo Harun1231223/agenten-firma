@@ -15,7 +15,10 @@
 Ab 21 Punkten: Kandidat. Ab 26 Punkten: Kandidat für den Start. Projekte mit 1–2 Punkten bei „Unabhängig von Kontakt“ brauchen mindestens 28 Punkte.
 
 ## Kandidaten
-(zurzeit keine, Neuausrichtung auf vier Bereiche am 2026-12-14)
+
+| Idee | Punkte | Datum | Bewertung |
+|---|---|---|---|
+| **YouTube-Ambient-Kanal „echte Orte“** (lange Videos mit Geräuschkulissen echter Orte zum Schlafen, Lernen, Konzentrieren, ohne Musik, Haruns Idee) | 25 (Nachfrage 4, Zeit bis Geld 2, Aufwand Harun 5, automatisierbar 4, ohne Kontakt 5, Fähigkeiten 3, Risiko 2) | 2026-12-16 | Kandidat, kein Startkandidat. Größtes Risiko: Ablehnung im Partnerprogramm wegen „inauthentic content“, Chance nicht belegbar, nur per Test. RPM Kategorie Musik Median 2,28 $ (Sekundärquelle). Max. 12 h pro Video. Kleinster Test: 3 Probe-Videos à 2 h (eines mit Haruns eigener Aufnahme), Content-ID-Check, Titel mit/ohne Ortsnamen. Offene Rechtsfrage: Ortsname im Titel ohne Aufnahme vor Ort. Beleg: `firma/recherche/2026-12-16-ambient-schlaf-youtube.md` |
 
 ## Aktiv
 (noch keine)

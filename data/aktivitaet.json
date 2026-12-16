@@ -587,6 +587,24 @@
       "agent": "harun",
       "bereich": "trading",
       "text": "Halal H1 entschieden: streng bleiben (Freigabe 26)"
+    },
+    {
+      "zeit": "2026-12-16T10:18:04",
+      "agent": "harun",
+      "bereich": "trading",
+      "text": "Freigabe #26 „Halal H1 (Abschnitt 4): Darf ein fehlender Zinsertrag aus dem letzten Quartalsbericht weiterverwendet werden?“ beantwortet: nein (im Dashboard)"
+    },
+    {
+      "zeit": "2026-12-16T00:00:00",
+      "agent": "rechercheur",
+      "bereich": "youtube",
+      "text": "Ambient-/Schlaf-Kanal „echte Orte“ recherchiert (Monetarisierungsregeln, RPM, Lizenzen, Recht)"
+    },
+    {
+      "zeit": "2026-12-16T00:00:00",
+      "agent": "rechte-hand",
+      "bereich": "firma",
+      "text": "Wochenbericht 14.–16.12. geschrieben, Idee Ambient-Kanal bewertet (25 Punkte, Kandidat)"
     }
   ]
 }

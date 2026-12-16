@@ -3,13 +3,13 @@
     {
       "id": "roblox-test",
       "bereich": "spiele",
-      "name": "Gemeinsam hoch (Arbeitstitel)",
+      "name": "Crane Clash",
       "plattform": "Roblox",
-      "status": "Prototyp v0.1 gebaut, Studio-Test offen",
-      "beschreibung": "Bis zu 8 Spieler stapeln per Kran Blöcke auf einen gemeinsamen Turm, der alle 60 s einen Windstoß überstehen muss. Täglich neuer Tagesturm als Rückkehr-Grund. Test: ≥ 100 echte Besucher, ≥ 15 % Rückkehr Tag 1.",
+      "status": "v1.2 gebaut (pruefer: Technik ok, Balance nicht bestanden, Spaß 3/5); pausiert bis Haruns Startsignal",
+      "beschreibung": "Wettrennen mit Freunden: Spieler stapeln per Kran Blöcke gegen Wind und Böen bis zur Ziellinie. Test S2: ≥ 100 echte Besucher, ≥ 15 % Rückkehr Tag 1.",
       "prototyp": {
-        "version": "0.1",
-        "datum": "2026-12-14",
+        "version": "1.2",
+        "datum": "2026-12-15",
         "starten": "bereiche/spiele/roblox-test/STARTEN.md"
       },
       "tests": [],

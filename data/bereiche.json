@@ -40,9 +40,9 @@
           "status": "offen"
         }
       ],
-      "naechsterSchritt": "Download fertig (Z7), quant legt Mindest-Trades F1–F3 fest (Z8, ab 21.12.), Harun H1 (Freigabe 26), dann Nachprüfung risiko-manager und Walk-Forward je Variante",
+      "naechsterSchritt": "Ab 21.12.: trading-quant legt Mindest-Trades F1–F3 fest (Z8), dann Nachprüfung risiko-manager und erster Walk-Forward je Variante",
       "bewertung": "weiter",
-      "notiz": "T1 in Vorbereitung: Gerüst, Strategie und Zeitmaschine gebaut (406 Tests), Kursdaten werden geladen. Kriterien T0–T4 bestätigt (Freigabe 20). Halal-Zweifelsfälle bleiben gesperrt. Kein Lauf mit Abschnitt B oder Tresor vor risiko-manager-Prüfung. Grundsatzfrage Nr. 2 erst vor T3 nötig."
+      "notiz": "T1 in Vorbereitung: Gerüst, Strategie, Zeitmaschine und echte Halal-Historie gebaut (450 Tests grün), Kursdaten komplett (192 Symbole Minutendaten). risiko-manager 16.12.: Zeitmaschine sauber, Walk-Forward noch nicht freigegeben (Z1–Z6 behoben, Z8 offen). Halal streng (H1): 38–44 erlaubte Aktien je Halbjahr. Noch keine Ergebnisse."
     },
     {
       "id": "spiele",
