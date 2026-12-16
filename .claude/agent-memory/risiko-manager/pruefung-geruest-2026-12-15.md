@@ -1,12 +1,14 @@
 ---
 name: pruefung-geruest-2026-12-15
-description: Stand der Gerüst-Prüfung Trading-Bot (Prüfung + Nachprüfung 2026-12-15): M1-M26 behoben außer M23, neue Mängel N1-N3 als xfail, Restauflagen R1-R4 vor T1
+description: Stand der Trading-Prüfungen: Gerüst 15.12. (N1-N3 inzwischen behoben), Zeitmaschine + Halal-Historie 16.12. (Walk-Forward nicht freigegeben, Mängel Z1-Z.. muss vor B)
 metadata:
   type: project
 ---
 
-Gerüst-Prüfung 2026-12-15 und Nachprüfung am selben Tag. Gutachten `bereiche/trading/risiko/PRUEFUNG-GERUEST-2026-12-15.md` und `NACHPRUEFUNG-GERUEST-2026-12-15.md`. Urteil Nachprüfung: Basis für T1 „mit Restauflagen“. Meine Tests: `bot/tests/test_risiko_pruefung.py` (alle grün) und `bot/tests/test_risiko_pruefung_2.py` (N1–N3 als `xfail(strict=True)`, Gegenprobe `--runxfail`). Stand: 318 passed, 4 xfailed.
+Gerüst-Prüfung 2026-12-15 + Nachprüfung: `bereiche/trading/risiko/PRUEFUNG-GERUEST-2026-12-15.md`, `NACHPRUEFUNG-GERUEST-2026-12-15.md`. N1–N3 wurden bis 16.12. behoben (Marker `@mangel` entfernt, 427 passed, 0 xfail). Meine Testdateien: `bot/tests/test_risiko_pruefung.py`, `test_risiko_pruefung_2.py`.
 
-**Why:** Offen vor T1: N1 (Orderzeit in der Zukunft löst Tageswechsel aus: Tagesverlust und T+1 umgangen), N2 (`kurse`-Parameter bläst Kapital/Höchststand auf, S2-Umgehung 76 %), N3 (Aufstocken: Risiko mit neuem Stop, Position behält alten). Restauflagen R1 Aufwärmzeit-Sperre, R2 Marktkap, R3 nur HalalHistorie in T1, R4 historischer Terminkalender. Vor T2: M23, N5 (5-%-Test zählt nur Zinseinnahmen, gemischte Umsätze ungemessen), N9.
+Prüfung Zeitmaschine + echte Halal-Historie 2026-12-16: `bereiche/trading/risiko/PRUEFUNG-ZEITMASCHINE-2026-12-16.md`. Urteil: Walk-Forward NICHT freigegeben. Schwerster Befund: `edgar.parse_companyfacts` summiert nur vorhandene Schulden-Tags; fehlt das Haupt-Tag (z. B. `LongTermDebtAndCapitalLeaseObligations`), gilt eine Teilsumme als vollständig -> ABBV 2020-22 mit 17 Mio. statt 82 Mrd. Schulden "erlaubt" (INTC, QCOM, UBER, CVS u. a.). Umgekehrt Doppelzählung LongTermDebt + Noncurrent + Current (NVDA, CELG). Weitere Muss-Punkte: Fenster ohne Einstellung fallen still aus der B-Reihe (1.9 zählt sie als 0), Tagesrenditen nicht gespeichert, B-Wiederholung nicht gesperrt/protokolliert, Halal gilt schon am Einreichungstag selbst (Intraday-Look-Ahead, 138 Übergänge).
 
-**How to apply:** Nächste Prüfung: nur die 4 `@mangel`-Zeilen dürfen fehlen. `bot/` ist nicht in Git, daher kein Diff möglich; auf Commit der Testdateien drängen. Bewährte Fehlerklassen: Zustand zählt offene Orders nicht; Eingaben vom Aufrufer (Kurs, ATR, Zeit, kurse-Dict) ungeprüft; Alterstest nur in eine Richtung; zwei Quellen derselben Größe (Order-Stop vs. Positions-Stop) laufen auseinander.
+**Why:** Nächste Prüfung ist die Nachprüfung dieser Mängel vor dem ersten B-Lauf; Harun-Frage zu "Zins vortragen" ist offen.
+
+**How to apply:** Bei Nachprüfung meine Skripte-Logik wiederholen (Vortrag-Heuristik der Schulden gegen Vorwerte, Rückprüfung Zins-Vortrag 2/1189 zu locker, Zeitreise auf echten A-Daten mit gestutztem Speicher). Bewährte Fehlerklassen: Teilsumme als Gesamtwert; zwei Quellen derselben Größe; Ausfälle werden still ausgelassen statt als Ergebnis gezählt; Eingaben vom Aufrufer ungeprüft.
