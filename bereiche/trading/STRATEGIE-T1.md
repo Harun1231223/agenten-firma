@@ -125,7 +125,7 @@ Damit sind 5 von 20 (Swing) und 3 von 20 (Daytrading) verplant. Der Rest ist Res
 
 **Einstell-Methode (vor dem Walk-Forward festgelegt, für alle gleich):**
 1. Im 36-Monats-Einstellfenster jeden Rasterpunkt mit allen Kosten und Limits rechnen.
-2. Zielmaß: Sharpe-Quote der täglichen Renditen nach Kosten. Ein Punkt ist ungültig bei Drawdown > 15 % oder zu wenigen Trades (Daytrading < 300, Swing < 120, anteilig aus 500/200 in 60 Monaten).
+2. Zielmaß: Sharpe-Quote der täglichen Renditen nach Kosten. Ein Punkt ist ungültig bei Drawdown > 15 % oder zu wenigen Trades (Daytrading < 300, Swing < 120, anteilig aus 500/200 in 60 Monaten). Bei Lücken im Halal-Universum gilt die Mindestzahl anteilig (Abschnitt 8, Z8).
 3. Auswahl (Maximin): Es gewinnt der Punkt, dessen schwächster Wert in seiner Nachbarschaft (er selbst und die direkten Nachbarn im Raster) am besten ist. Das ergibt ein Plateau statt einer Nadelspitze. Bei Gleichstand gilt: näher an der Rastermitte, dann höheres Mittel (`waehle_einstellung`).
 4. S03: Mit dem gewählten Punkt die Trades des Einstellfensters sammeln, daraus `ChancenTabelle.aus_trades` bauen und diese im Testfenster eingefroren nutzen.
 
@@ -161,3 +161,19 @@ Abschnitt A (2016–2019) darf ich frei anschauen. Jede Ansicht trage ich unter 
 - Kopien der KRITERIEN-Werte in der Strategie (Kosten, 5 $, 10 Mio. $) sind per Test an `konstanten.py` gebunden.
 - `risiko_faktor` kann nur senken (Prüfung in `Signal`). Die Strategie umgeht kein Limit, die Order wird weiter vom Risiko-Modul geprüft (Test `test_signal_passt_durch_risiko_pruefung`).
 - Varianten-Zählung und Fingerabdruck-Test. Die Einstell-Methode steht vor jedem B-Lauf fest.
+
+## 8. Festlegungen vor B, 2026-12-16
+
+Festgelegt ohne Blick auf Ergebnisse (Abschnitt B ist ungesehen). Grundlage: Prüfung `risiko/PRUEFUNG-ZEITMASCHINE-2026-12-16.md` (Z8, K8), Haruns Entscheidung H1 (streng, `halal-historie.json`). Begründung im Detail: `FESTLEGUNGEN-VOR-B-2026-12-16.md`. Im Register unter `festlegungen_vor_b`. Fingerabdrücke unverändert.
+
+**Z8, Einstell-Mindestzahl anteilig (Option A):**
+- `anteil` = Handelstage im Einstellfenster mit mindestens einer handelbaren Aktie (Halal erlaubt **und** im Universum) ÷ alle Handelstage des Einstellfensters. Die Zeitmaschine rechnet ihn beim Lauf aus denselben Dateien, deren Prüfsummen im B-Eintrag stehen (Z6).
+- Mindestzahl = aufgerundet(Basis × `anteil`), Basis Daytrading 300, Swing 120 (unverändert). Gleich für alle Varianten einer Haltedauer und für alle 10 Fenster.
+- `anteil` < 0,25 (weniger als 9 von 36 Monaten): keine gültige Einstellung, das Fenster ist Bargeld (Z4).
+- Erwartet mit der Halal-Datei vom 2026-12-16: F1 365/754 → Daytrading 146, Swing 59; F2 490/754 → 195 / 78; F3 618/756 → 246 / 99; F4 742/755 → 295 / 118; F5–F10 → 300 / 120.
+- Unverändert: Kriterium 1.4 für die Testfenster (≥ 500/200 gesamt, ≥ 40/15 je Fenster), Drawdown-Grenze 15 %, Zielmaß, Auswahl.
+- Code: `strategie_varianten.min_trades_einstellen(haltedauer, anteil)`. Einbau in `zm_walkforward` macht der `trading-entwickler`.
+
+**K8:** Keine Zusatzpunkte Stop 2,4/3,6. 1.11 wird mit der Raster-Näherung geprüft (Begründung in der Festlegungs-Datei).
+
+**Terminkalender in der Strategie:** Die Strategie fragt nur, was zum Entscheidungszeitpunkt bekannt war. Daytrading: `arten(tag, Uhrzeit des Aufrufs)`, Swing (Entscheidung nach Schluss von D): `arten_vortag(D)`. Vorher fragte Daytrading zum Tagesbeginn (zu wenig Wissen, kein Look-Ahead) und Swing den Folgetag zu dessen Beginn (sah unangekündigte Fed-Aktionen ohne Uhrzeit schon am Vorabend, ein Look-Ahead, den das Risiko-Modul am Ausführungstag verdeckte).

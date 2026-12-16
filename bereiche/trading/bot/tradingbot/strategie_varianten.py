@@ -20,6 +20,7 @@ from __future__ import annotations
 import hashlib
 import itertools
 import json
+import math
 from dataclasses import dataclass, field, fields, is_dataclass, replace
 from typing import Mapping
 
@@ -31,6 +32,24 @@ MIN_TRADES_EINSTELLFENSTER = {"daytrading": 300, "swing": 120}   # 500 bzw. 200 
 HOECHSTZAHL_VARIANTEN = 20
 ZIELMASS = "sharpe_taeglich_nach_kosten; ungueltig bei max_dd > 0.15 oder trades < MIN_TRADES_EINSTELLFENSTER"
 AUSWAHL = "maximin_nachbarschaft; gleichstand: naeher an rastermitte, dann mittel der nachbarschaft, dann erster"
+
+# Z8 (Festlegung vor B, 2026-12-16, STRATEGIE-T1.md Abschnitt 8): Einstellfenster mit Luecken im Halal-Universum
+# (F1-F3, erste erlaubte Aktie 2018-07-19) verlangen die Mindestzahl ANTEILIG, also dieselbe Trade-Rate je Handelstag
+# mit Daten wie ein volles Fenster. anteil = Handelstage im Einstellfenster mit mindestens einer handelbaren Aktie
+# (Halal erlaubt UND im Universum) / alle Handelstage des Einstellfensters. Unter MIN_ANTEIL_EINSTELLFENSTER gibt es
+# keine gueltige Einstellung (Fenster = Bargeld). Gilt fuer alle Fenster und Varianten gleich. Die Basiswerte oben
+# (und damit die Fingerabdruecke) bleiben unveraendert.
+MIN_ANTEIL_EINSTELLFENSTER = 0.25            # entspricht 9 von 36 Monaten
+
+
+def min_trades_einstellen(haltedauer: str, anteil: float) -> int | None:
+    """Mindestzahl Trades fuer ein Einstellfenster, in dem nur der Anteil `anteil` der Handelstage Daten hat.
+    Aufgerundet (nie lockerer als die exakte Rate). None = Fenster hat zu wenig Daten fuer jede Einstellung."""
+    if not 0.0 <= anteil <= 1.0 or math.isnan(anteil):
+        raise ValueError("anteil muss zwischen 0 und 1 liegen")
+    if anteil < MIN_ANTEIL_EINSTELLFENSTER:
+        return None
+    return math.ceil(MIN_TRADES_EINSTELLFENSTER[haltedauer] * anteil - 1e-9)
 
 
 @dataclass(frozen=True)

@@ -99,7 +99,7 @@ class SwingStrategie:
         else:
             phase = Marktphase(UNBEKANNT, begruendung=f"Referenz {p.referenz} ohne Schlusskurs vom {tag}")
         nachr = lage_swing(ref if (ref and ref[-1].tag == tag) else [], self.termine, naechster_handelstag(tag),
-                           p.nachrichten)
+                           p.nachrichten, signal_tag=tag)
         if p.marktphase_filter:
             erlaubt, faktor = REGELN_SWING[phase.phase]
             erlaubt = erlaubt & frozenset(p.setups)

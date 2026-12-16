@@ -68,8 +68,11 @@ class Termine:
     def __init__(self, m):
         self.m = m
 
-    def arten(self, tag):
+    def arten(self, tag, ab=None):
         return self.m.get(tag, set())
+
+    def arten_vortag(self, tag):
+        return self.m.get(naechster_handelstag(tag), set())
 
 
 TAGE = handelstage(date(2025, 1, 2), 262)

@@ -13,3 +13,5 @@ T1-Strategie am 2026-12-15 gebaut, noch keine Backtest-Ergebnisse (es gab keine 
 - Historie gibt es per Alpaca Basic nur mit `feed=sip` ab 2016. IEX erst ab 2020-07, im Paper nur IEX-Echtzeit.
 - Offene Engine-Lücke: Swing auf Tagesbalken wird erst D+2 bzw. gar nicht gefüllt (Balkenbeginn 00:00 ET). Den trading-entwickler danach fragen, bevor Swing-Ergebnisse gedeutet werden.
 - Ergebnisse erst nach B-Lauf in `ergebnis_b` eintragen.
+- 2026-12-16: Harun H1 = Halal streng (erste erlaubte Aktie 2018-07-19). Z8 festgelegt: Einstell-Mindestzahl anteilig (`min_trades_einstellen`, min. Anteil 0,25), Register-Feld `festlegungen_vor_b` (vom Test geprüft). Code-Änderungen vor B ohne Fingerabdruck-Wirkung dort vermerken statt neue Variante. K8 (Stop 2,4/3,6) abgelehnt.
+- Kalender in der Strategie nur mit Wissen zum Entscheidungszeitpunkt: Daytrading `arten(tag, uhr)`, Swing `arten_vortag(D)`.

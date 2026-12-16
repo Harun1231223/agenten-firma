@@ -145,7 +145,8 @@ class DaytradingStrategie:
         heute = zu_et(jetzt).date()
         self._neuer_tag(heute, jetzt, historie)
         ref = historie.get(p.referenz.upper(), historie.get(p.referenz, []))
-        nachr = lage_daytrading(self._ref_vortage, heute_minuten_ref(ref, jetzt), self.termine, heute, p.nachrichten)
+        nachr = lage_daytrading(self._ref_vortage, heute_minuten_ref(ref, jetzt), self.termine, heute, p.nachrichten,
+                                uhr=zu_et(jetzt).time())
         if p.marktphase_filter:
             setups, faktor = REGELN_DAYTRADING[self._phase.phase]
             erlaubt = "orb" in setups

@@ -15,6 +15,63 @@
    "was": "Technischer Lauf auf Abschnitt A mit Test-Halal (alle erlaubt) und Grundeinstellung: S01 2017-03..2017-06 (3 Symbole, 6 Trades), D01 2017-03..2017-04 (0 Signale wegen Kostenhuerde), D03 2017-03..2017-04 (Mechanik, 4-6 Symbole). Nur Zaehler und Mechanik ausgewertet, keine Rendite, keine Kennzahl, keine Parameter geaendert."
   }
  ],
+ "festlegungen_vor_b": [
+  {
+   "nr": "Z8",
+   "datum": "2026-12-16",
+   "wer": "trading-quant",
+   "was": "Einstell-Mindestzahl Trades anteilig: ceil(basis[haltedauer] * anteil); anteil = Handelstage im Einstellfenster mit mindestens einer handelbaren Aktie (Halal erlaubt und im Universum) / alle Handelstage des Einstellfensters; anteil < min_anteil = keine gueltige Einstellung (Bargeld). Fuer alle Fenster und Varianten gleich. Kriterium 1.4 (Testfenster) unveraendert.",
+   "basis": {
+    "daytrading": 300,
+    "swing": 120
+   },
+   "min_anteil": 0.25,
+   "erwartet_mit_halal_datei_2026_12_16": {
+    "F1": {
+     "anteil": "365/754",
+     "daytrading": 146,
+     "swing": 59
+    },
+    "F2": {
+     "anteil": "490/754",
+     "daytrading": 195,
+     "swing": 78
+    },
+    "F3": {
+     "anteil": "618/756",
+     "daytrading": 246,
+     "swing": 99
+    },
+    "F4": {
+     "anteil": "742/755",
+     "daytrading": 295,
+     "swing": 118
+    },
+    "F5-F10": {
+     "anteil": "1",
+     "daytrading": 300,
+     "swing": 120
+    }
+   },
+   "code": "tradingbot/strategie_varianten.py min_trades_einstellen (Einbau in zm_walkforward durch trading-entwickler offen)",
+   "fingerabdruecke": "unveraendert",
+   "begruendung": "bereiche/trading/FESTLEGUNGEN-VOR-B-2026-12-16.md"
+  },
+  {
+   "nr": "K8",
+   "datum": "2026-12-16",
+   "wer": "trading-quant",
+   "was": "Keine Zusatzpunkte Stop 2,4/3,6. Kriterium 1.11 wird mit der Raster-Naeherung (+/- ein Rasterschritt) geprueft.",
+   "begruendung": "bereiche/trading/FESTLEGUNGEN-VOR-B-2026-12-16.md"
+  },
+  {
+   "nr": "Termine",
+   "datum": "2026-12-16",
+   "wer": "trading-quant",
+   "was": "Strategie fragt den Terminkalender nur mit Wissen zum Entscheidungszeitpunkt: Daytrading arten(tag, Uhrzeit des Aufrufs), Swing arten_vortag(Signaltag). Regel-Absicht unveraendert, Fingerabdruecke unveraendert, keine Variante ausgewertet.",
+   "begruendung": "bereiche/trading/FESTLEGUNGEN-VOR-B-2026-12-16.md"
+  }
+ ],
  "varianten": [
   {
    "id": "S01",

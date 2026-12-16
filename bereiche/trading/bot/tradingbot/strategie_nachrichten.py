@@ -1,8 +1,10 @@
 """Bot-Agent Nachrichten (Stufe T1): Risiko-Signal normal / vorsichtig / pause.
 
 Quellen in T1:
-1. Terminkalender (FOMC, CPI, Arbeitsmarkt), nur VORHER angekuendigte Termine. Objekt mit Methode arten(tag),
-   z. B. der Kalender aus D:/Firma/trading-daten/terminkalender.json, den die Zeitmaschine laedt und uebergibt.
+1. Terminkalender (FOMC, CPI, Arbeitsmarkt), nur Termine, die zum Entscheidungszeitpunkt BEKANNT waren. Objekt mit
+   den Methoden arten(tag, ab) und arten_vortag(tag) wie risiko.Kalender (Datei D:/Firma/trading-daten/terminkalender.json,
+   die Zeitmaschine laedt und uebergibt sie). Unangekuendigte Fed-Aktionen wirken so erst ab ihrer Bekanntgabe (Z3):
+   Daytrading fragt mit der Uhrzeit des Aufrufs, Swing (Entscheidung nach Schluss von D) mit arten_vortag(D).
 2. Kursschock des Referenz-Index als Ersatz fuer unangekuendigte Nachrichten (kein Nachrichten-Feed in T1).
    Ein Schock wird nur aus abgeschlossenen Balken erkannt, also erst NACH der Bewegung (kein Look-Ahead).
 
@@ -12,7 +14,7 @@ Status "pause" soll die Zeitmaschine als KontoZustand.nachrichten_pause = True w
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, time
 
 from .daten import Balken
 from .strategie_indikatoren import Tag
@@ -41,22 +43,35 @@ class NachrichtenLage:
                 "nachrichten_gruende": list(self.gruende)}
 
 
-def _arten(termine, tag: date) -> set[str]:
+def _arten(termine, tag: date, uhr: time | None = None) -> set[str]:
+    """Termine am `tag`, die um `uhr` (ET) am `tag` schon bekannt waren. `uhr=None`: Tagesbeginn."""
     if termine is None:
         return set()
-    return set(termine.arten(tag))
+    return set(termine.arten(tag, uhr))
+
+
+def _arten_vortag(termine, signal_tag: date) -> set[str]:
+    """Termine am Handelstag nach `signal_tag`, die am Ende von `signal_tag` schon bekannt waren."""
+    if termine is None:
+        return set()
+    return set(termine.arten_vortag(signal_tag))
 
 
 def lage_swing(ref_tage: list[Tag], termine, ausfuehrungstag: date,
-               p: NachrichtenParameter = NachrichtenParameter()) -> NachrichtenLage:
+               p: NachrichtenParameter = NachrichtenParameter(), signal_tag: date | None = None) -> NachrichtenLage:
     """Nach Schluss von Tag D fuer Kaeufe zur Eroeffnung am `ausfuehrungstag` (naechster Handelstag).
+    Mit `signal_tag` (= D, so ruft es die Strategie) zaehlen nur Termine, die am Ende von D schon bekannt waren
+    (kein Wissen ueber unangekuendigte Termine von D+1). Ohne `signal_tag`: alle Termine am Ausfuehrungstag, die zu
+    dessen Beginn bekannt waren (nur fuer direkte Aufrufe).
     Termin am Ausfuehrungstag: Pause, weil das Risiko-Modul Kaeufe zur Eroeffnung an diesem Tag ohnehin sperrt
     (FOMC vor 15:00, CPI/Arbeitsmarkt vor 10:00). Termin am Tag danach: halbiert bereits das Risiko-Modul."""
     gruende: list[str] = []
     status, faktor = NORMAL, 1.0
     if termine is None:
         gruende.append("kein Terminkalender uebergeben")
-    arten = _arten(termine, ausfuehrungstag)
+    if signal_tag is not None and naechster_handelstag(signal_tag) != ausfuehrungstag:
+        raise ValueError("ausfuehrungstag muss der Handelstag nach signal_tag sein")
+    arten = _arten_vortag(termine, signal_tag) if signal_tag is not None else _arten(termine, ausfuehrungstag)
     if arten:
         status, faktor = PAUSE, 0.0
         gruende.append(f"Termin am Ausfuehrungstag {ausfuehrungstag}: {sorted(arten)}")
@@ -69,15 +84,17 @@ def lage_swing(ref_tage: list[Tag], termine, ausfuehrungstag: date,
 
 
 def lage_daytrading(ref_vortage: list[Tag], ref_minuten: list[Balken], termine, heute: date,
-                    p: NachrichtenParameter = NachrichtenParameter()) -> NachrichtenLage:
+                    p: NachrichtenParameter = NachrichtenParameter(), uhr: time | None = None) -> NachrichtenLage:
+    """`uhr` = Uhrzeit des Aufrufs (ET). Ein FOMC-Termin zaehlt erst, wenn er um diese Zeit bekannt war (angekuendigte
+    Termine ab Tagesbeginn, unangekuendigte ab ihrer Bekanntgabe, Z3)."""
     gruende: list[str] = []
     status, faktor = NORMAL, 1.0
     if termine is None:
         gruende.append("kein Terminkalender uebergeben")
-    arten = _arten(termine, heute)
+    arten = _arten(termine, heute, uhr)
     if "FOMC" in arten:
         status, faktor = VORSICHTIG, p.vorsicht_faktor
-        gruende.append("FOMC-Tag: halbes Risiko den ganzen Tag")
+        gruende.append("FOMC-Tag: halbes Risiko fuer den Rest des Tages")
     if ref_vortage and ref_minuten and ref_vortage[-1].tag < heute:
         vortag = ref_vortage[-1].schluss
         letzter = ref_minuten[-1].schluss
