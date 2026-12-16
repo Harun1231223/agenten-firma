@@ -472,12 +472,14 @@
       "datei": "bereiche/trading/risiko/PRUEFUNG-ZEITMASCHINE-2026-12-16.md",
       "prioritaet": "hoch",
       "dringendBis": "2026-12-22",
-      "status": "offen",
+      "status": "erledigt",
       "optionen": [
         "ja",
         "nein",
         "ja, aber nur aus Jahresberichten (10-K)"
-      ]
+      ],
+      "erledigtAm": "2026-12-16",
+      "notiz": "Harun: streng bleiben (nein). Fehlender Zinsertrag = unbekannt = gesperrt; Datei halal-historie.json (streng) für B, Paper und Live"
     }
   ]
 }

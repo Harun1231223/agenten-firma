@@ -59,4 +59,5 @@ Neueste oben. Format: Datum · Entscheidung · Begründung · Wer (Harun / recht
 - 2026-12-15 · Spiele: nach dem pruefer-Bericht zu v1.2 Pause, keine weitere Entwicklung bis Haruns Startsignal · Harun
 - 2026-12-16 · SEC-User-Agent: kein neues Mail-Konto, Harun nutzt eine eigene Adresse (Gmail-Unteradresse möglich), eingetragen nur in `bot/.env` · Harun
 - 2026-12-16 · risiko-manager-Prüfung der Zeitmaschine trotz überschrittenem Opus-Budget der Woche (5. Opus-Lauf Trading) · Harun
+- 2026-12-16 · Halal H1: streng bleiben. Ein fehlender Zinsertrag wird nicht aus dem letzten Bericht geschätzt, er bleibt „unbekannt“ und die Aktie gesperrt. Gilt für Walk-Forward (`halal-historie.json`), Paper und Live. Folge: 38–44 erlaubte Aktien je Halbjahr; Mindest-Trades für F1–F3 legt der quant anteilig fest (Empfehlung risiko-manager) · Freigabe 26 · Harun
 - 2026-12-16 · Speicher C: keine Aufräumaktion durch Agenten · Harun
