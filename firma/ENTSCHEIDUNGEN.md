@@ -2,6 +2,10 @@
 
 Neueste oben. Format: Datum · Entscheidung · Begründung · Wer (Harun / rechte Hand)
 
+- 2026-12-17 · S&P 500 als Aktien-Auswahl, weltweit erst später · mehr erlaubte Aktien ohne Lockerung der Halal-Regeln (74 statt 41 im Mittel) · Harun
+- 2026-12-17 · Abbauregel: Ist eine gehaltene Aktie nicht mehr halal, wird sie direkt verkauft (nächster Handelstag) · Harun. Für „unbekannt“ (z. B. Bericht fehlt) noch nicht ausdrücklich beantwortet
+- 2026-12-17 · Ein ML-Modell darf aus Daten aller Aktien lernen, auch nicht erlaubter, solange der Bot nur erlaubte kauft · Harun
+- 2026-12-17 · Zählung (Stufe 0) für das Ranglisten-Konzept starten, ohne Renditen, verbraucht keinen Versuch · Harun
 - 2026-12-14 · Trading-Markt: US-Börse · mehr halal-taugliche Aktien und bessere Daten · Harun (Nr. 9)
 - 2026-12-14 · Halal-Filter: Waffen und Rüstung ausgeschlossen · Harun (Nr. 3)
 - 2026-12-14 · Videos ohne Musik · Harun (Nr. 7)
