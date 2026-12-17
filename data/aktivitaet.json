@@ -689,6 +689,12 @@
       "agent": "trading-quant",
       "bereich": "trading",
       "text": "Konzept für zwei Ranglisten-Varianten (feste Regel und ML) geschrieben. Chance, den ETF um 2 Punkte zu schlagen: geschätzt 3 bis 5 %."
+    },
+    {
+      "zeit": "2026-12-17T19:55:00",
+      "agent": "trading-entwickler",
+      "bereich": "trading",
+      "text": "S&P-500-Universum gebaut: im Mittel 74 statt 41 erlaubte Aktien. Zeitmaschine um Parameter-Test, Kapital-Test und Ergebnis-Tabelle ergänzt, 512 Tests grün."
     }
   ]
 }

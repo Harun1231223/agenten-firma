@@ -68,3 +68,21 @@ def bauen(basis, symbole=("AAA", "BBB", "CCC"), von=date(2017, 1, 3), bis=date(2
     for sym in symbole + ("SPY",):
         sp.fortschritt_setzen(sym, "minuten", None, True, 1, 1)
     return sp
+
+
+def register_vorlage(ziel) -> None:
+    """Kopie des Repo-Registers mit ZURUECKGESETZTEN Auswertungen (kein B-Ergebnis, keine Wiederholung, Tresor unberuehrt).
+    Die Tests der Register-Regeln brauchen einen unausgewerteten Zustand; das echte Register enthaelt seit 2026-12-16 die
+    8 B-Ergebnisse und wird von keinem Test veraendert."""
+    import json
+    from pathlib import Path
+    quelle = Path(__file__).resolve().parents[2] / "varianten-register.json"
+    d = json.loads(quelle.read_text(encoding="utf-8"))
+    for v in d["varianten"]:
+        v["ausgewertet_b"] = None
+        v["ergebnis_b"] = None
+        v["lauf_b"] = None
+        v["tresor"] = None
+        v.pop("wiederholungen", None)
+    d["tresor_versuche"] = {"daytrading": 0, "swing": 0}
+    Path(ziel).write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

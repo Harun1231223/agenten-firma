@@ -111,13 +111,30 @@ def anteil_einstellfenster(halal, symbole, von: date, bis: date, universum=None)
     return {"tage_mit_handelbarer_aktie": mit, "tage_gesamt": gesamt, "anteil": (mit / gesamt) if gesamt else 0.0}
 
 
+def bewerte_einstellung_mit_grund(erg: LaufErgebnis, min_trades: int) -> dict:
+    """Wie `bewerte_einstellung`, aber mit allen Angaben fuer die Tabelle je Rasterpunkt: Zielwert (None = ungueltig),
+    Trades, Drawdown, Not-Stopp-Tag und die Gruende, warum ein Punkt ungueltig ist (mehrere moeglich)."""
+    _, r = renditen(erg.equity, erg.startkapital)
+    dd = max_drawdown(r)
+    gruende = []
+    if len(erg.handel) < min_trades:
+        gruende.append("zu_wenige_trades")
+    if dd > MAX_DD_EINSTELLEN:
+        gruende.append("drawdown_ueber_15_prozent")
+    if erg.notstopp_tag is not None:
+        gruende.append("notstopp")
+    ziel = None if gruende else sharpe(r)
+    if not gruende and ziel is None:
+        gruende.append("zielwert_nicht_berechenbar")          # weniger als 20 Tage oder keine Streuung (Sharpe None)
+    return {"ziel": ziel, "trades": len(erg.handel), "min_trades": min_trades,
+            "drawdown": dd, "notstopp": str(erg.notstopp_tag) if erg.notstopp_tag is not None else None,
+            "gueltig": not gruende, "ungueltig_grund": gruende}
+
+
 def bewerte_einstellung(erg: LaufErgebnis, haltedauer: str, min_trades: int) -> float | None:
     """Zielmass: Sharpe der taeglichen Renditen nach Kosten. Ungueltig bei Drawdown > 15 % oder zu wenigen Trades
     (`min_trades` je Fenster nach Z8, siehe `min_trades_einstellen`)."""
-    _, r = renditen(erg.equity, erg.startkapital)
-    if len(erg.handel) < min_trades or max_drawdown(r) > MAX_DD_EINSTELLEN or erg.notstopp_tag is not None:
-        return None
-    return sharpe(r)
+    return bewerte_einstellung_mit_grund(erg, min_trades)["ziel"]
 
 
 def einstellen(variante, von: date, bis: date, kapital: float, freigabe: Freigabe | None, executor=None,
@@ -128,7 +145,8 @@ def einstellen(variante, von: date, bis: date, kapital: float, freigabe: Freigab
     meta = {"anteil": anteil["anteil"], "tage_mit_handelbarer_aktie": anteil["tage_mit_handelbarer_aktie"],
             "tage_gesamt": anteil["tage_gesamt"], "min_trades": min_t, "min_anteil": MIN_ANTEIL_EINSTELLFENSTER}
     if min_t is None:           # Z8: zu wenig Daten im Einstellfenster = keine Einstellung, Fenster = Bargeld (Z4)
-        return {"gewaehlt": None, "punkte": [], "chancen_trades": None, **meta}
+        return {"gewaehlt": None, "punkte": [], "chancen_trades": None,
+                "fenster_grund": "zu_wenig_daten_im_einstellfenster", **meta}
     punkte = variante.rasterpunkte() or [{}]
     specs = [dict(variante_id=variante.id, einstellung=p, von=von, bis=bis, kapital=kapital, freigabe=freigabe)
              for p in punkte]
@@ -136,20 +154,21 @@ def einstellen(variante, von: date, bis: date, kapital: float, freigabe: Freigab
     namen = list(variante.raster)
     bewertung, tabelle = {}, []
     for p, e in zip(punkte, ergs):
-        s = bewerte_einstellung(e, variante.haltedauer, min_t)
-        bewertung[tuple(p[n] for n in namen)] = s
-        tabelle.append({"einstellung": p, "ziel": s, "trades": len(e.handel)})
+        b = bewerte_einstellung_mit_grund(e, min_t)
+        bewertung[tuple(p[n] for n in namen)] = b["ziel"]
+        tabelle.append({"einstellung": p, **b})
     try:
         gewaehlt = waehle_einstellung(variante.raster, bewertung) if namen else {}
         if not namen and bewertung[()] is None:
             raise ValueError("Variante ohne Raster ungueltig")
     except ValueError:
-        return {"gewaehlt": None, "punkte": tabelle, "chancen_trades": None, **meta}
+        return {"gewaehlt": None, "punkte": tabelle, "chancen_trades": None,
+                "fenster_grund": "kein_gueltiger_rasterpunkt", **meta}
     chancen = None
     if variante.chancen_tabelle:
         e = ergs[punkte.index(gewaehlt)] if gewaehlt in punkte else None
         chancen = [(h.setup, h.phase, h.r) for h in e.handel] if e else []
-    return {"gewaehlt": gewaehlt, "punkte": tabelle, "chancen_trades": chancen, **meta}
+    return {"gewaehlt": gewaehlt, "punkte": tabelle, "chancen_trades": chancen, "fenster_grund": "ok", **meta}
 
 
 # ------------------------------------------------------------------ Walk-Forward
@@ -167,7 +186,7 @@ def walk_forward(variante, kapital: float, freigabe: Freigabe, executor=None, fe
                      for s in (1.0, 2.0)]
             test, stress = _alle(specs, executor)
         aus.append({"fenster": fw, "einstellung": e["gewaehlt"], "punkte": e["punkte"], "test": test, "stress": stress,
-                    "chancen_trades": e["chancen_trades"],
+                    "chancen_trades": e["chancen_trades"], "fenster_grund": e.get("fenster_grund"),
                     "einstell_meta": {k: e[k] for k in ("anteil", "tage_mit_handelbarer_aktie", "tage_gesamt",
                                                         "min_trades", "min_anteil")}})
     return aus
@@ -226,7 +245,8 @@ def auswerten(wf: list[dict], daten, kapital: float, n_versuche: int, trial_shar
             bg = wachstum(bx) - 1
             je_fenster.append({"nr": w["fenster"].nr, "einstellung": None, "trades": 0, "gesamt": 0.0,
                                "benchmark_gesamt": bg, "vorsprung_gesamt_pp": (0.0 - bg) * 100, "bargeld": True,
-                               "tage": len(ft), "einstell": meta})
+                               "tage": len(ft), "einstell": meta, "bargeld_grund": w.get("fenster_grund"),
+                               "rasterpunkte": w.get("punkte", []), "zaehler": {}})
             continue
         t, x = renditen(e.equity, e.startkapital)
         bx, _ = benchmark_renditen(t, serie, _vorher(serie, t[0]))
@@ -234,7 +254,8 @@ def auswerten(wf: list[dict], daten, kapital: float, n_versuche: int, trial_shar
         je_fenster.append({"nr": w["fenster"].nr, "einstellung": w["einstellung"], "trades": len(e.handel),
                            "gesamt": k["gesamt"], "benchmark_gesamt": k["benchmark"]["gesamt"],
                            "vorsprung_gesamt_pp": (k["gesamt"] - k["benchmark"]["gesamt"]) * 100,
-                           "notstopp": str(e.notstopp_tag) if e.notstopp_tag else None, "einstell": meta})
+                           "notstopp": str(e.notstopp_tag) if e.notstopp_tag else None, "einstell": meta,
+                           "rasterpunkte": w.get("punkte", []), "zaehler": dict(e.zaehler or {})})
     diff = [a - b for a, b in zip(r, b_r)]
     dsr = abgezinste_sharpe(diff, n_versuche, trial_sharpes)
     mc = monte_carlo(r, b_r, slip, mc_laeufe) if len(r) >= 40 else None
@@ -268,7 +289,7 @@ def rohreihen(wf, fenster_tage, tage, r, b_r, slip, st_tage, st_r, sb_r) -> dict
 
 def kriterien(a: dict, haltedauer: str) -> dict[str, dict]:
     """Rechnerische Kriterien-Tabelle nach KRITERIEN Abschnitt 4 (Zahlen gegen Schwellen). Kein Urteil, keine Freigabe.
-    Nicht berechnet hier: 1.2/1.5 (Tresor), 1.11 (Parameter-Stabilitaet), 1.14 (Mindestkapital), Pflicht-Pruefungen."""
+    Nicht berechnet hier: 1.2/1.5 (Tresor), Pflicht-Pruefungen. 1.11 und 1.14 nur, wenn `parameter_stabilitaet` / `kapital_staffel` in `a` stehen."""
     g, s = a["gesamt"], a["stress"]
     b = g.get("benchmark") or {}
     mind = (500, 40) if haltedauer == "daytrading" else (200, 15)
@@ -291,6 +312,16 @@ def kriterien(a: dict, haltedauer: str) -> dict[str, dict]:
         "1.10 keine Aktie > 20 % des Gewinns": z(g.get("groesster_aktienanteil_am_gewinn"), 0.20, g.get("groesster_aktienanteil_am_gewinn") is not None and g["groesster_aktienanteil_am_gewinn"] <= 0.20),
         "1.12 abgezinste Sharpe >= 90 %": z((a["dsr"] or {}).get("dsr"), 0.90, ((a["dsr"] or {}).get("dsr") or 0) >= 0.90),
     }
+    ps = a.get("parameter_stabilitaet")
+    if ps:
+        out["1.11 Parameter-Stabilitaet (Naeherung: naechster Rasterpunkt)"] = {
+            "wert": f"{ps['ueber_spus']} von {ps['anzahl']} Nachbarn ueber SPUS", "schwelle": "Mehrheit ueber SPUS",
+            "ok": bool(ps["mehrheit_ueber_spus"]), "naeherung": True, "bildet_20_prozent_ab": ps["bildet_20_prozent_ab"]}
+    ks = a.get("kapital_staffel")
+    if ks:
+        out["1.14 Mindestkapital ausgewiesen"] = {
+            "wert": {k: v.get("vorsprung_pp") for k, v in ks.items()}, "schwelle": "bei 2.000/5.000/10.000/25.000 $ gerechnet",
+            "ok": {int(float(k)) for k in ks} == {int(k) for k in KAPITAL_STAFFEL}}
     mc = a.get("monte_carlo")
     if mc:
         for name, ok in mc["schwellen"].items():
@@ -308,8 +339,19 @@ def tresor_lauf(variante, einstellung: dict, kapital: float, freigabe: Freigabe,
                      chancen_trades=chancen_trades, freigabe=freigabe))
 
 
-def _kennzahl_laeufe(laeufe, daten) -> dict:
-    tage, r, handel, _ = verketten(laeufe)
+KAPITAL_STAFFEL = (2000.0, 5000.0, 10000.0, 25000.0)          # KRITERIEN 1.14
+
+
+def _fenster_tage(wf_ergebnis: list[dict], daten) -> list[list[date]]:
+    """SPUS-Handelstage je Testfenster (wie in `auswerten`): so bekommen Fenster ohne Lauf (Bargeld) dieselben Tage."""
+    serie = daten.benchmark_serie(date(2019, 1, 1), date(2026, 12, 31))
+    return [sorted(d for d in serie if w["fenster"].test_von <= d <= w["fenster"].test_bis) for w in wf_ergebnis]
+
+
+def _kennzahl_laeufe(laeufe, daten, fenster_tage: list[list[date]] | None = None) -> dict:
+    """Kennzahlen gegen SPUS aus Testlaeufen je Fenster. Mit `fenster_tage` zaehlt ein Fenster ohne Lauf (None) als
+    Bargeld an denselben Tagen wie im Hauptlauf (vergleichbar mit B gesamt); ohne die Angabe wird es ausgelassen."""
+    tage, r, handel, _ = verketten(laeufe, fenster_tage)
     if not tage:
         return {"tage": 0}
     serie = daten.benchmark_serie(date(2019, 1, 1), date(2026, 12, 31))
@@ -319,8 +361,11 @@ def _kennzahl_laeufe(laeufe, daten) -> dict:
 
 def kapital_staffel(variante, wf_ergebnis: list[dict], kapitale, freigabe, daten, executor=None) -> dict:
     """Kriterium 1.14: dieselben (eingefrorenen) Einstellungen der Testfenster mit anderem Startkapital rechnen
-    (Standard 2.000 / 10.000 / 25.000 $; 5.000 $ ist der Hauptlauf). Gibt Kennzahlen je Kapital zurueck."""
+    (`KAPITAL_STAFFEL` = 2.000 / 5.000 / 10.000 / 25.000 $). Die Einstellung wird NICHT je Kapital neu gesucht (bewusst:
+    gleiche Regel, anderes Kapital). Fenster ohne Einstellung sind Bargeld wie im Hauptlauf. Gibt je Kapital Kennzahlen
+    gegen SPUS zurueck, dazu die Zahl der Trades und der Fenster mit Not-Stopp."""
     aus = {}
+    ft = _fenster_tage(wf_ergebnis, daten)
     for k in kapitale:
         specs, idx = [], []
         for i, w in enumerate(wf_ergebnis):
@@ -330,21 +375,40 @@ def kapital_staffel(variante, wf_ergebnis: list[dict], kapitale, freigabe, daten
             specs.append(dict(variante_id=variante.id, einstellung=w["einstellung"], von=fw.test_von, bis=fw.test_bis,
                               kapital=k, chancen_trades=w.get("chancen_trades"), freigabe=freigabe))
             idx.append(i)
-        aus[k] = _kennzahl_laeufe(_alle(specs, executor), daten)
+        ergs = _alle(specs, executor)
+        je = [None] * len(wf_ergebnis)
+        for i, e in zip(idx, ergs):
+            je[i] = e
+        kz = _kennzahl_laeufe(je, daten, ft)
+        kz["fenster_mit_notstopp"] = sum(1 for e in ergs if e.notstopp_tag is not None)
+        kz["fenster_bargeld"] = sum(1 for w in wf_ergebnis if w["einstellung"] is None)
+        aus[k] = kz
     return aus
 
 
+def _schritt_prozent(alt, neu) -> float:
+    return (neu - alt) / alt * 100.0
+
+
 def nachbar_stabilitaet(variante, wf_ergebnis: list[dict], kapital: float, freigabe, daten, executor=None) -> dict:
-    """Kriterium 1.11 (Naeherung): Fuer jeden Rasterparameter und jede Richtung (+/- ein Rasterschritt) werden ALLE
-    Testfenster mit dem verschobenen Wert gerechnet (andere Parameter wie gewaehlt) und der Vorsprung vor SPUS fuer B gesamt
-    bestimmt. Rasterschritte sind groesser als 20 % (RSI 5/10/15 = 50 %, Stop 2,5/3/3,5 = 17 %): das ist KEINE exakte
-    20-%-Pruefung, sondern die naechstliegende mit den vorab festgelegten Rasterpunkten."""
-    ergebnisse = {}
+    """Kriterium 1.11 (Naeherung, KEINE exakte 20-%-Pruefung): Fuer jeden Rasterparameter und jede Richtung (+/- ein
+    Rasterschritt) werden die Testfenster mit dem verschobenen Wert gerechnet (andere Parameter wie gewaehlt) und der
+    Vorsprung vor SPUS fuer B gesamt bestimmt. Fenster ohne Einstellung sind Bargeld (wie im Hauptlauf); Fenster, in denen es in
+    dieser Richtung keinen Nachbarn gibt (gewaehlter Wert am Rand des Rasters), behalten ihr Hauptergebnis (gezaehlt in
+    `fenster_ohne_nachbar`). So ist die Zahl mit dem Hauptlauf vergleichbar.
+
+    ABWEICHUNG vom Wortlaut ('jeder Hauptparameter +-20 %'): Der Nachbar ist der naechste Rasterpunkt, die Schrittweite steht
+    je Nachbar in `schritt_prozent` (RSI 5/10/15: +-50 bis +100 %, Stop-ATR 2,5/3,0/3,5: 14 bis 20 %, Ausbruchstage
+    20/50/100: bis +100 %, Eroeffnungsspanne 5/15/30: bis +200 %). `bildet_20_prozent_ab` ist nur wahr, wenn ALLE
+    getesteten Nachbarn innerhalb von 20 % liegen. Die Funktion deutet das Kriterium nicht um; sie zeigt, was sie misst."""
+    ergebnisse, schritte, ohne_nachbar = {}, {}, {}
     namen = list(variante.raster)
+    ft = _fenster_tage(wf_ergebnis, daten)
+    referenz = _kennzahl_laeufe([w["test"] for w in wf_ergebnis], daten, ft)
     for n in namen:
         for schritt in (-1, 1):
-            specs = []
-            for w in wf_ergebnis:
+            specs, idx, st = [], [], []
+            for j, w in enumerate(wf_ergebnis):
                 if w["einstellung"] is None:
                     continue
                 werte = list(variante.raster[n])
@@ -355,8 +419,22 @@ def nachbar_stabilitaet(variante, wf_ergebnis: list[dict], kapital: float, freig
                 specs.append(dict(variante_id=variante.id, einstellung={**w["einstellung"], n: werte[i]},
                                   von=fw.test_von, bis=fw.test_bis, kapital=kapital,
                                   chancen_trades=w.get("chancen_trades"), freigabe=freigabe))
-            if specs:
-                ergebnisse[f"{n}{schritt:+d}"] = _kennzahl_laeufe(_alle(specs, executor), daten)
-    ok = [k for k, v in ergebnisse.items() if (v.get("vorsprung_pp") or -1) > 0]
+                idx.append(j)
+                st.append(_schritt_prozent(w["einstellung"][n], werte[i]))
+            if not specs:
+                continue
+            ergs = _alle(specs, executor)
+            je = [w["test"] if w["einstellung"] is not None else None for w in wf_ergebnis]   # Rand: Hauptergebnis
+            for j, e in zip(idx, ergs):
+                je[j] = e
+            name = f"{n}{schritt:+d}"
+            ergebnisse[name] = _kennzahl_laeufe(je, daten, ft)
+            schritte[name] = {"min": min(st), "max": max(st), "innerhalb_20_prozent": all(abs(x) <= 20.0 + 1e-9 for x in st)}
+            ohne_nachbar[name] = sum(1 for w in wf_ergebnis if w["einstellung"] is not None) - len(specs)
+    ok = [k for k, v in ergebnisse.items() if (v.get("vorsprung_pp") if v.get("vorsprung_pp") is not None else -1) > 0]
     return {"nachbarn": {k: v.get("vorsprung_pp") for k, v in ergebnisse.items()}, "ueber_spus": len(ok),
-            "anzahl": len(ergebnisse), "mehrheit_ueber_spus": len(ok) * 2 > len(ergebnisse) if ergebnisse else False}
+            "anzahl": len(ergebnisse), "mehrheit_ueber_spus": len(ok) * 2 > len(ergebnisse) if ergebnisse else False,
+            "referenz_vorsprung_pp": referenz.get("vorsprung_pp"), "schritt_prozent": schritte,
+            "fenster_ohne_nachbar": ohne_nachbar,
+            "bildet_20_prozent_ab": bool(schritte) and all(v["innerhalb_20_prozent"] for v in schritte.values()),
+            "hinweis": "naechster Rasterpunkt, nicht +-20 %; siehe Docstring"}

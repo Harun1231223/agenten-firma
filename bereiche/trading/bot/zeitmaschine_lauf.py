@@ -88,8 +88,15 @@ def walkforward(a, register_pfad=None) -> int:
     daten = wf._CTX["daten"]
     with ProcessPoolExecutor(max_workers=a.prozesse, initializer=wf.kontext_aus_konfig, initargs=(cfg,)) as ex:
         res = wf.walk_forward(v, a.kapital, freigabe, ex, fortschritt=print)
+        # 1.11 und 1.14 (Z-Vorgabe risiko-manager 2026-12-17): im Lauf mitrechnen und in der Ergebnisdatei speichern
+        print("Parameter-Stabilitaet (1.11) ...")
+        stabil = wf.nachbar_stabilitaet(v, res, a.kapital, freigabe, daten, ex)
+        print("Kapital-Staffel (1.14) ...")
+        staffel = wf.kapital_staffel(v, res, wf.KAPITAL_STAFFEL, freigabe, daten, ex)
     n_versuche = reg.anzahl_ausgewertet(v.haltedauer) + (0 if reg.eintrag(v.id).get("ausgewertet_b") else 1)
     aus = wf.auswerten(res, daten, a.kapital, n_versuche)
+    aus["parameter_stabilitaet"] = stabil
+    aus["kapital_staffel"] = {str(int(k)): x for k, x in staffel.items()}
     aus["kriterien_rechnerisch"] = wf.kriterien(aus, v.haltedauer)
     os.makedirs(ERGEBNISSE, exist_ok=True)
     pfad = os.path.join(ERGEBNISSE, f"B-{v.id}-{date.today()}.json")

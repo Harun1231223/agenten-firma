@@ -40,7 +40,7 @@
           "status": "offen"
         }
       ],
-      "naechsterSchritt": "S&P-500-Aktien laden und erlaubte zählen, Zeitmaschine um 1.11/1.14 ergänzen (läuft seit 17.12.). Danach neue Swing-Varianten (Rangliste, mit und ohne ML).",
+      "naechsterSchritt": "Harun entscheidet: Abbauregel bei verlorenem Halal-Status, ML-Lernfrage, Zählung (Stufe 0) für die Ranglisten-Varianten. Danach Prüfung durch den risiko-manager.",
       "bewertung": "weiter",
       "notiz": "T1: Alle 8 Varianten getestet (16.12.), keine erreicht T1. Beste: S05 mit ca. +7,5 % pro Jahr, Halal-ETF SPUS +17,5 %. Vier Varianten haben nie gehandelt. Halal: 0 Verstöße. Harun: weitermachen. Verbraucht: Swing 5/20, Daytrading 3/20."
     },

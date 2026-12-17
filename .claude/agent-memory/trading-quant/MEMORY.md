@@ -1,1 +1,1 @@
-- [T1-Strategie Stand](projekt_t1_strategie.md) — Varianten S01-S05/D01-D03, Register mit Fingerabdruck, SIP-Daten, Swing-Engine-Lücke
+- [T1-Strategie Stand](projekt_t1_strategie.md) — S01-S05/D01-D03 in B durchgefallen, Konzept Rangliste S06/S07, Rechenregeln Quote/Trades/1.12

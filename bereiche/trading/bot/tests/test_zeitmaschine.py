@@ -299,7 +299,7 @@ LAUF = {"halal_sha256": "a" * 64, "symbole": ["AAA"], "symbole_sha256": "b" * 64
 
 def _register(tmp_path):
     ziel = tmp_path / "register.json"
-    shutil.copy(Path(__file__).resolve().parents[2] / "varianten-register.json", ziel)
+    h.register_vorlage(ziel)
     return Register(ziel)
 
 
@@ -363,11 +363,14 @@ def test_tresor_genau_einmal(tmp_path):
     assert Register(reg.pfad).daten["tresor_versuche"]["swing"] == 1
 
 
-def test_register_im_repo_noch_unausgewertet():
-    """Dieser Entwicklungslauf hat Abschnitt B und den Tresor nicht angefasst."""
+def test_register_im_repo_tresor_unberuehrt():
+    """Seit den B-Laeufen vom 2026-12-16 steht in jeder Variante ein B-Ergebnis (das alte Soll "alles unausgewertet" gilt nicht
+    mehr). Unveraendert gilt: der Tresor ist nicht angefasst, und eine Variante gilt nur dann als ausgewertet, wenn sie
+    Ergebnis UND Lauf-Einstellungen hat."""
     r = Register()
-    assert all(v["ausgewertet_b"] is None for v in r.daten["varianten"])
     assert r.daten["tresor_versuche"] == {"daytrading": 0, "swing": 0}
+    assert all(v["tresor"] is None for v in r.daten["varianten"])
+    assert all(bool(v["ausgewertet_b"]) == bool(v["ergebnis_b"]) == bool(v["lauf_b"]) for v in r.daten["varianten"])
 
 
 # ---------------------------------------------------------------- Auswertung

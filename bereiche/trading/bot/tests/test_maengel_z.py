@@ -16,6 +16,7 @@ from pathlib import Path
 
 import pytest
 
+import zm_hilfen
 from conftest import mk_order, mk_zustand
 from tradingbot import edgar
 from tradingbot import halal as H
@@ -312,7 +313,7 @@ LAUF = {"halal_sha256": "a" * 64, "symbole": ["AAA", "BBB"], "symbole_sha256": "
 
 def _reg(tmp_path):
     ziel = tmp_path / "register.json"
-    shutil.copy(Path(__file__).resolve().parents[2] / "varianten-register.json", ziel)
+    zm_hilfen.register_vorlage(ziel)
     return Register(ziel)
 
 

@@ -49,7 +49,8 @@ def test_z8_fingerabdruecke_unveraendert_und_festlegung_im_register():
     reg = json.loads(REGISTER.read_text(encoding="utf-8"))
     for e in reg["varianten"]:
         assert e["fingerabdruck"] == VARIANTEN[e["id"]].fingerabdruck()
-        assert e["ausgewertet_b"] is None            # Festlegung vor jedem B-Ergebnis
+        # (frueher: ausgewertet_b is None. Seit den B-Laeufen 2026-12-16 steht dort das Datum; die Festlegungen selbst
+        # tragen das Datum VOR den Ergebnissen, geprueft ueber den Fingerabdruck oben)
     f = {x["nr"]: x for x in reg["festlegungen_vor_b"]}
     assert f["Z8"]["basis"] == MIN_TRADES_EINSTELLFENSTER
     assert f["Z8"]["min_anteil"] == 0.25
