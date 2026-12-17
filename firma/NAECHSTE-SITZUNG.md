@@ -45,3 +45,5 @@ Noch offen bei Harun: Daytrading pausieren ja/nein.
 - Danach risiko-manager (Opus): Konzept Abschnitt 10, Bericht Abschnitt 8 (u. a. geänderte Tests), Dividenden-Frage.
 - Harun hat geantwortet: nicht mehr halal = direkt verkaufen (nächster Handelstag); ML darf aus allen Aktien lernen; Stufe 0 starten. Bei „unbekannt“ bis zum nächsten Umschichtungstermin warten, dann verkaufen, falls noch unbekannt.
 - Läuft: Stufe 0 (trading-entwickler), Ergebnis in `bereiche/trading/bot/STUFE-0-ZAEHLUNG-2026-12-17.md`. Danach risiko-manager.
+- Stufe 0 fertig (`bot/STUFE-0-ZAEHLUNG-2026-12-17.md`, 542 Tests grün): Auswahlmenge Median 74; Minimum 7 am ersten Termin 24.07.2018 (Regel „unter 25“ nach Wortlaut nicht bestanden); Trades 62/59/58 bei nötigen 59; Investitionsquote 55–70 % ohne, 25–36 % mit dauerhafter Halbierung.
+- Läuft: risiko-manager (Opus, von Harun im Ablauf bestätigt), Gutachten `bereiche/trading/risiko/PRUEFUNG-RANGLISTE-2026-12-17.md`. Nichts registrieren, bevor das Gutachten da ist und Harun entschieden hat.

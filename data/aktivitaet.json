@@ -695,6 +695,12 @@
       "agent": "trading-entwickler",
       "bereich": "trading",
       "text": "S&P-500-Universum gebaut: im Mittel 74 statt 41 erlaubte Aktien. Zeitmaschine um Parameter-Test, Kapital-Test und Ergebnis-Tabelle ergänzt, 512 Tests grün."
+    },
+    {
+      "zeit": "2026-12-17T20:15:00",
+      "agent": "trading-entwickler",
+      "bereich": "trading",
+      "text": "Stufe 0 für das Ranglisten-Konzept gezählt, ohne Renditen: im Mittel 74 Aktien zur Auswahl, Trades knapp ausreichend, eine Abbruchregel nach Wortlaut nicht bestanden. 542 Tests grün."
     }
   ]
 }
