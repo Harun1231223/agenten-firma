@@ -2,8 +2,8 @@
 
 Stand: 2026-12-17 abends. Die rechte Hand liest diese Datei zuerst, arbeitet sie ab und verschiebt sie danach nach `archiv/firma/`. Vorgänger: `archiv/firma/NAECHSTE-SITZUNG-2026-12-17.md`.
 
-## Zuerst: Freigabe 27 (Harun entscheidet)
-Wie geht es mit dem Trading-Bot weiter? Pausieren (Empfehlung der rechten Hand), klein weiter als Lernprojekt bis 14.03.2027, oder neues Ziel „weniger Risiko statt mehr Rendite“. Bis dahin: keine neuen Varianten, nichts registrieren, kein Download der Minutendaten, keine weiteren Opus-Läufe für Trading.
+## Zuerst: Paper-Probelauf S05
+Harun (17.12.): nicht pausieren, mindestens eine Version soll mit Spielgeld laufen. Der trading-entwickler baut den täglichen Lauf, Bericht: `bereiche/trading/bot/PAPER-PROBELAUF-2026-12-17.md`. Zählt nicht als T2. Danach: Code prüfen lassen, Start, automatischer Tagesstart nur mit Haruns OK. Keine weiteren Varianten registrieren.
 
 ## Stand Trading
 - Ranglisten-Konzept S06 (feste Regel) und S07 (ML): **nicht zugelassen** (`bereiche/trading/risiko/PRUEFUNG-RANGLISTE-2026-12-17.md`). Kein Versuch verbraucht: Swing 5/20, Daytrading 3/20, Tresor zu, Frist 2027-03-14.
