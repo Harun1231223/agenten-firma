@@ -43,5 +43,5 @@ Noch offen bei Harun: Daytrading pausieren ja/nein.
 - trading-entwickler fertig (`bot/SP500-UND-ZEITMASCHINE-2026-12-17.md`, 512 Tests grün): S&P 500 bringt im Mittel 73,6 statt 41,2 gleichzeitig erlaubte Aktien (2020–2024), am 30.11.2026 86 statt 54. Größter Sperrgrund: nur der Zinsertrag fehlt (30,5 % der Mitglieder-Tage, Obergrenze +89 Aktien, wenn man ihn aus den Berichten ausliest).
 - Offen: (4) Minutendaten für 547 Aktien laden (6–7 GB auf D:, 6–8 h, kostenlos) oder Swing-Ausführung auf Tagesbasis umbauen. (5) Echte ±20-%-Prüfung für 1.11 braucht eine Änderung an `strategie_varianten.py`.
 - Danach risiko-manager (Opus): Konzept Abschnitt 10, Bericht Abschnitt 8 (u. a. geänderte Tests), Dividenden-Frage.
-- Harun hat geantwortet: nicht mehr halal = direkt verkaufen (nächster Handelstag); ML darf aus allen Aktien lernen; Stufe 0 starten. Noch offen: Verkauf bei Status „unbekannt“.
+- Harun hat geantwortet: nicht mehr halal = direkt verkaufen (nächster Handelstag); ML darf aus allen Aktien lernen; Stufe 0 starten. Bei „unbekannt“ bis zum nächsten Umschichtungstermin warten, dann verkaufen, falls noch unbekannt.
 - Läuft: Stufe 0 (trading-entwickler), Ergebnis in `bereiche/trading/bot/STUFE-0-ZAEHLUNG-2026-12-17.md`. Danach risiko-manager.

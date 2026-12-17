@@ -16,7 +16,7 @@ Vergleich Screening-Anbieter mit API (z. B. Zoya, Musaffa) gegen eigene Berechnu
 ## Aktualisierung und Abbau
 - mindestens nach jeder Quartalszahlen-Saison, automatisch
 - Aktie fällt raus: kein Neukauf
-- Abbau bestehender Positionen (Harun 2026-12-17): Ist eine gehaltene Aktie nicht mehr erlaubt, wird sie direkt verkauft, also am nächsten Handelstag. Status „unbekannt“: noch offen, Vorschlag: Verkauf am nächsten Umschichtungstermin, falls dann noch unbekannt. Beim Daytrading ohne Übernacht-Positionen ist das meist sofort erledigt.
+- Abbau bestehender Positionen (Harun 2026-12-17): Ist eine gehaltene Aktie nicht mehr erlaubt, wird sie direkt verkauft, also am nächsten Handelstag. Status „unbekannt“ (Harun 2026-12-17): warten, Verkauf am nächsten Umschichtungstermin, falls dann noch unbekannt. Kein Neukauf, solange unbekannt. Beim Daytrading ohne Übernacht-Positionen ist das meist sofort erledigt.
 
 ## Reinigung (Purification)
 Ob und wie Anteile nicht erlaubter Einnahmen gespendet werden, ist eine Frage für Harun.
