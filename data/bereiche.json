@@ -40,9 +40,9 @@
           "status": "offen"
         }
       ],
-      "naechsterSchritt": "Harun entscheidet: Abbauregel bei verlorenem Halal-Status, ML-Lernfrage, Zählung (Stufe 0) für die Ranglisten-Varianten. Danach Prüfung durch den risiko-manager.",
+      "naechsterSchritt": "Harun entscheidet, wie es weitergeht (Freigabe 27): pausieren, klein weiter als Lernprojekt oder neues Ziel.",
       "bewertung": "weiter",
-      "notiz": "T1: Alle 8 Varianten getestet (16.12.), keine erreicht T1. Beste: S05 mit ca. +7,5 % pro Jahr, Halal-ETF SPUS +17,5 %. Vier Varianten haben nie gehandelt. Halal: 0 Verstöße. Harun: weitermachen. Verbraucht: Swing 5/20, Daytrading 3/20."
+      "notiz": "T1: Alle 8 Varianten getestet (16.12.), keine erreicht T1. Beste: S05 mit ca. +7,5 % pro Jahr, Halal-ETF SPUS +17,5 %. Vier Varianten haben nie gehandelt. Halal: 0 Verstöße. Harun: weitermachen. Verbraucht: Swing 5/20, Daytrading 3/20. 17.12.: Ranglisten-Konzept (mit und ohne ML) vom risiko-manager nicht zugelassen, T1 unter den jetzigen Regeln realistisch nicht erreichbar (Schätzung)."
     },
     {
       "id": "spiele",

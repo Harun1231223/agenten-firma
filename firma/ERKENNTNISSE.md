@@ -3,9 +3,12 @@
 Was hat funktioniert, was nicht, und warum? Die rechte Hand liest das vor jeder Planung, damit Fehler nicht wiederholt werden.
 
 ## Funktioniert
+- 2026-12-17: Erst nur zählen (Stufe 0, ohne Rendite), dann prüfen lassen, dann erst testen. So wurde eine aussichtslose Trading-Idee gestoppt, ohne einen Versuch oder den großen Daten-Download zu verbrauchen.
 - 2026-12-14: Recherche (Sonnet) direkt an den Designer weiterreichen ergibt in einer Sitzung eine entscheidungsreife Vorlage für Harun, ohne Opus.
 
 ## Funktioniert nicht
+- 2026-12-17: Trading-Kriterien wurden einzeln sinnvoll festgelegt, aber nie zusammen auf Erreichbarkeit gerechnet (15 % Rückgang, ETF + 2 Punkte, 90 % Sicherheit bei 5 Jahren Daten). Künftig bei jedem neuen Ziel vorab prüfen, ob alle Kriterien zusammen überhaupt erreichbar sind.
+- 2026-12-17: check-data hat kaputte Umlaute nicht erkannt, erst der pruefer hat sie gesehen. Behoben, neue Seiten immer im Browser ansehen.
 - 2026-12-14: Plattform-Recherche nach „billigstem Weg“ hat den Gewinn ausgeblendet. Rechercheur-Aufträge immer nach belegtem Gewinnpotenzial formulieren.
 
 - 2026-12-14: Roblox bietet einen offiziellen Studio-MCP-Server (Playtest starten, Konsole lesen, Screenshots, Eingaben simulieren). Damit können Agenten Roblox-Spiele selbst testen; Spaß bleibt Haruns Urteil.

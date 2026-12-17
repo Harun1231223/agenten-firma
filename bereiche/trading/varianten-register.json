@@ -13,6 +13,21 @@
    "datum": "2026-12-15",
    "wer": "trading-entwickler (Funktionstest der Zeitmaschine, kein Ergebnis)",
    "was": "Technischer Lauf auf Abschnitt A mit Test-Halal (alle erlaubt) und Grundeinstellung: S01 2017-03..2017-06 (3 Symbole, 6 Trades), D01 2017-03..2017-04 (0 Signale wegen Kostenhuerde), D03 2017-03..2017-04 (Mechanik, 4-6 Symbole). Nur Zaehler und Mechanik ausgewertet, keine Rendite, keine Kennzahl, keine Parameter geaendert."
+  },
+  {
+   "datum": "2026-12-16",
+   "wer": "risiko-manager (Nachtrag 2026-12-17)",
+   "was": "Diagnose des Einstellfensters F1 (2017-01 bis 2019-12) fuer D01, D02, D03 und S02: Trades, Drawdown und Sharpe je Rasterpunkt (BEWERTUNG-B-2026-12-16.md, Abschnitt 2.3)."
+  },
+  {
+   "datum": "2026-12-17",
+   "wer": "trading-entwickler",
+   "was": "Stufe 0 fuer das Konzept Rangliste (S06, nicht registriert): nur Zaehlung auf 2018-07-19 bis 2019-12-31 (Trades, Ausstiegsgruende, Quote), keine Rendite (STUFE-0-ZAEHLUNG-2026-12-17.md)."
+  },
+  {
+   "datum": "2026-12-17",
+   "wer": "risiko-manager",
+   "was": "Zaehlung wie Stufe 0 mit verschobenen Startdaten 2018-08-01, 2018-08-15 und 2018-09-01: nur Trades und Quote, keine Rendite (PRUEFUNG-RANGLISTE-2026-12-17.md)."
   }
  ],
  "festlegungen_vor_b": [

@@ -8,6 +8,8 @@ Hier landet alles, was nach außen geht, Geld kostet oder eine Entscheidung von 
 
 | Nr. | Datum | Typ | Bereich | Was zu tun ist | Datei | Dringend bis |
 |---|---|---|---|---|---|---|
+| 27 | 2026-12-17 | Entscheidung | trading | Wie geht es mit dem Trading-Bot weiter? (pausieren / klein weiter als Lernprojekt / neues Ziel) | `bereiche/trading/risiko/PRUEFUNG-RANGLISTE-2026-12-17.md` | 2026-12-21 |
+| 28 | 2026-12-17 | Entscheidung | trading | Halal: Reinigung von Dividenden ausrechnen und ausweisen? (spätestens vor Echtgeld) | `bereiche/trading/halal/STANDARD.md` | 2027-06-30 |
 | 25 | 2026-12-15 | Entscheidung | spiele | Crane Clash: offene Fragen aus Konzept v1.2, Abschnitt 6.4 (Altersfreigabe, Preisniveau, Collector-Game-Pass, Einladen-Belohnung) | `bereiche/spiele/roblox-test/KONZEPT-v1.2.md` | 2027-01-31 |
 | 23 | 2026-12-15 | Rechtsfrage | spiele | Markenanmeldung „Crane Clash“ (DPMA/EUIPO, kostet Geld): ja/nein und wann | `firma/recherche/2026-12-15-namenspruefung-2.md` | 2027-03-31 |
 | 22 | 2026-12-15 | Veröffentlichen | spiele | Sound-Upload der selbst erzeugten WAV-Dateien bei Roblox durch Harun, danach IDs in Config.Sounds | `bereiche/spiele/roblox-test/sounds/LIZENZ.md` | 2027-01-31 |

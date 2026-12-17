@@ -1,2 +1,3 @@
 - [Trading-Prüfungen 15./16.12.](pruefung-geruest-2026-12-15.md) — Z1–Z8 behoben; B bedingt frei (8 Varianten, je 1 Lauf) nach Z9 (ORCL-Schulden); nächstes: B-Gutachten
 - [B-Ergebnis 2026-12-16](projekt-b-ergebnis-2026-12-16.md) — alle 8 Varianten verfehlen 1.1, Empfehlung Beenden; offene Zeitmaschinen-Mängel (1.11/1.14, punkte)
+- [Rangliste S06/S07 2026-12-17](projekt-rangliste-2026-12-17.md) — nicht zugelassen (1b gerissen, Quote offen); T1 für Long-only-Swing strukturell kaum erreichbar; Auflagen

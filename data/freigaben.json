@@ -481,6 +481,43 @@
       "antwort": "nein",
       "beantwortetAm": "2026-12-16",
       "notiz": "Harun: streng bleiben (nein). Fehlender Zinsertrag = unbekannt = gesperrt; Datei halal-historie.json (streng) für B, Paper und Live"
+    },
+    {
+      "id": 27,
+      "datum": "2026-12-17",
+      "typ": "Entscheidung",
+      "bereich": "trading",
+      "titel": "Wie geht es mit dem Trading-Bot weiter?",
+      "beschreibung": "Der risiko-manager hat die Ranglisten-Strategie nicht zugelassen und hält es unter den jetzigen Regeln für realistisch nicht erreichbar, dass eine Swing-Strategie T1 besteht (Schätzung unter 1 %, kein Messwert). Hauptgrund: höchstens 15 % Rückgang und zugleich 2 Punkte mehr als der Halal-ETF, der selbst 32 % gefallen ist. Das formale Abbruchkriterium ist nicht erreicht (Swing 5 von 20, Frist 14.03.2027). Empfehlung der rechten Hand: pausieren und das Kontingent in Spiele stecken, keine Schutzregeln lockern.",
+      "text": null,
+      "datei": "bereiche/trading/risiko/PRUEFUNG-RANGLISTE-2026-12-17.md",
+      "prioritaet": "hoch",
+      "dringendBis": "2026-12-21",
+      "status": "offen",
+      "optionen": [
+        "Trading pausieren, Kontingent zu den Spielen",
+        "Klein weiter als Lernprojekt bis 14.03.2027",
+        "Neues Ziel: weniger Risiko statt mehr Rendite als der ETF",
+        "Ich überlege noch"
+      ]
+    },
+    {
+      "id": 28,
+      "datum": "2026-12-17",
+      "typ": "Entscheidung",
+      "bereich": "trading",
+      "titel": "Halal: Reinigung von Dividenden",
+      "beschreibung": "Manche Gelehrte verlangen, den Anteil unerlaubter Einnahmen einer Firma (z. B. Zinsen) aus den Dividenden zu spenden. Soll der Bot diesen Anteil ausrechnen und ausweisen? Nur wichtig, falls der Trading-Bot weiterläuft, spätestens vor Echtgeld.",
+      "text": null,
+      "datei": "bereiche/trading/halal/STANDARD.md",
+      "prioritaet": "niedrig",
+      "dringendBis": "2027-06-30",
+      "status": "offen",
+      "optionen": [
+        "Ja, ausrechnen und ausweisen",
+        "Nein",
+        "Ich kläre das noch"
+      ]
     }
   ]
 }
