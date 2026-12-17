@@ -111,6 +111,39 @@ const TradingKennzahlen = z
 
 const Kurve = z.array(z.object({ datum: datum, bot: z.number(), benchmark: z.number() }));
 
+const VarianteStatus = z.enum(["erfuellt", "nicht_erfuellt", "nicht_pruefbar", "ungeprueft"]);
+
+const TradingVarianten = z.object({
+  stand: datum,
+  zeitraum: z.string(),
+  startkapital: z.number(),
+  benchmark: z.object({ name: z.string(), renditeProJahr: z.number(), gesamtRendite: z.number(), maxDrawdown: z.number() }),
+  versuche: z.object({
+    swing: z.object({ verbraucht: z.number(), max: z.number() }),
+    daytrading: z.object({ verbraucht: z.number(), max: z.number() }),
+    frist: datum,
+  }),
+  hinweis: z.string(),
+  kriterienNamen: z.record(z.string(), z.string()),
+  liste: z.array(
+    z.object({
+      id: z.string(),
+      haltedauer: z.enum(["Swing", "Daytrading"]),
+      name: z.string(),
+      hatGehandelt: z.boolean(),
+      renditeProJahr: z.number(),
+      vorsprungPp: z.number(),
+      gesamtRendite: z.number(),
+      maxDrawdown: z.number(),
+      trades: z.number(),
+      bargeldFenster: z.number(),
+      kriterien: z.record(z.string(), z.object({ status: VarianteStatus, anmerkung: z.string().optional() })),
+    }),
+  ),
+  /** Monatswerte, Index 100 = Start. Nur gehandelte Varianten plus SPUS. */
+  kurve: z.array(z.object({ datum: z.string() }).catchall(z.union([z.string(), z.number()]))),
+});
+
 export const TradingSchema = z.object({
   stufe: z.enum(["T0", "T1", "T2", "T3", "T4"]),
   benchmark: z.object({ name: z.string(), symbol: z.string().nullable() }),
@@ -125,6 +158,7 @@ export const TradingSchema = z.object({
     }),
   ),
   kennzahlen: z.object({ backtest: TradingKennzahlen, paper: TradingKennzahlen, live: TradingKennzahlen }),
+  varianten: TradingVarianten.optional(),
   kurven: z.object({ backtest: Kurve, paper: Kurve }),
   trades: z.array(
     z.object({

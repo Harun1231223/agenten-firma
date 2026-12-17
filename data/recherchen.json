@@ -1,6 +1,131 @@
 {
   "recherchen": [
     {
+      "id": "2026-12-17-halal-etf-und-globale-daten",
+      "datum": "2026-12-17",
+      "bereich": "trading",
+      "titel": "Halal-ETFs für Deutschland und Daten für weltweite Aktien",
+      "frage": "Welche Halal-ETFs sind in Deutschland an der Börse, und könnte der Bot weltweit handeln?",
+      "kurzfassung": "An deutschen Börsen gibt es zwei passende Halal-ETFs von iShares: MSCI World Islamic und MSCI USA Islamic, beide mit 0,30 % Kosten pro Jahr und seit 2007. Ihre Halal-Regeln (MSCI) sind nicht dieselben wie unsere (AAOIFI). Ein weltweiter Backtest ohne Blick in die Zukunft geht nur mit bezahlten Daten, und alte Halal-Einstufungen bietet nach den gefundenen Quellen kein Anbieter an.",
+      "empfehlung": "Weltweit zurückstellen, bis eine Strategie in den USA funktioniert. SPUS bleibt Pflicht-Messlatte, die iShares-ETFs höchstens als zusätzlicher Vergleich. Die Messlatte nach schlechten Ergebnissen zu senken wäre Selbstbetrug.",
+      "beleg": "teilweise",
+      "belegHinweis": "ETF-Daten und Renditen stammen von justETF und BlackRock. Die Datenanbieter wurden nicht getestet, die MSCI-Regeln und die Basisinformationsblätter nicht im Original geprüft.",
+      "status": "aktuell",
+      "ersetztDurch": null,
+      "entscheidung": null,
+      "zahlen": [
+        {
+          "wert": "0,30 %",
+          "bedeutung": "Kosten pro Jahr, iShares MSCI World Islamic und MSCI USA Islamic",
+          "quelle": "https://www.justetf.com/en-de/how-to/invest-islamic.html"
+        },
+        {
+          "wert": "ca. 100 €/Monat",
+          "bedeutung": "EODHD All-in-One: Kurse und Bilanzen weltweit mit Einreichungsdatum, Qualität ungeprüft",
+          "quelle": "https://eodhd.com/pricing"
+        }
+      ],
+      "optionen": [
+        {
+          "name": "Erst USA, weltweit später",
+          "urteil": "empfohlen",
+          "pro": [
+            "kostenlose Daten",
+            "Halal-Prüfung läuft schon"
+          ],
+          "contra": [
+            "nur US-Firmen"
+          ]
+        },
+        {
+          "name": "Jetzt weltweit mit bezahlten Daten",
+          "urteil": "abgelehnt",
+          "pro": [
+            "größere Auswahl"
+          ],
+          "contra": [
+            "ca. 100 € im Monat ohne funktionierende Strategie",
+            "Qualität der Nicht-US-Bilanzen ungeprüft"
+          ]
+        }
+      ],
+      "offeneFragen": [
+        "Bietet Haruns Broker die iShares-ETFs an?",
+        "Ist die Xetra-Notierung des World Islamic nach dem 15.12.2026 noch aktiv?",
+        "Steuerliche Behandlung (Rechtsfrage)"
+      ],
+      "freigaben": [],
+      "datei": "firma/recherche/2026-12-17-halal-etf-und-globale-daten.md"
+    },
+    {
+      "id": "2026-12-17-rangliste-und-ml-belege",
+      "datum": "2026-12-17",
+      "bereich": "trading",
+      "titel": "Bringen Aktien-Ranglisten und Machine Learning etwas?",
+      "frage": "Ist belegt, dass eine Aktien-Rangliste, mit oder ohne Machine Learning, nach Kosten mehr bringt als ein Halal-ETF?",
+      "kurzfassung": "Nein, die Belege sprechen eher dagegen. Bekannte Börsen-Effekte schrumpfen nach ihrer Veröffentlichung im Schnitt um 58 %. Bei großen US-Aktien findet eine Studie für 2001 bis 2020 keinen verlässlichen Mehrertrag durch Machine Learning. Unsere 10 Jahre Daten reichen höchstens für sehr einfache Modelle.",
+      "empfehlung": "Nur als kleines, streng getestetes Experiment: einfache Rangliste als Hauptidee, einfaches ML nur als Vergleich.",
+      "beleg": "teilweise",
+      "belegHinweis": "Vieles beruht auf Zusammenfassungen statt auf dem Originaltext, eine wichtige ML-Studie ist noch nicht begutachtet. Für große US-Aktien mit AAOIFI-Filter wurde keine Studie gefunden.",
+      "status": "aktuell",
+      "ersetztDurch": null,
+      "entscheidung": null,
+      "zahlen": [
+        {
+          "wert": "-58 %",
+          "bedeutung": "durchschnittlicher Rückgang von 97 Börsen-Effekten nach der Veröffentlichung",
+          "quelle": "https://econpapers.repec.org/RePEc:bla:jfinan:v:71:y:2016:i:1:p:5-32"
+        },
+        {
+          "wert": "65 %",
+          "bedeutung": "von 452 untersuchten Effekten bestehen die Nachprüfung nicht",
+          "quelle": "https://econpapers.repec.org/RePEc:oup:rfinst:v:33:y:2020:i:5:p:2019-2133"
+        },
+        {
+          "wert": "ca. 1,4 %/Jahr",
+          "bedeutung": "Mindestgebühren bei 5.000 $ und rund 6 Orders im Monat (eigene Rechnung)",
+          "quelle": null
+        }
+      ],
+      "optionen": [
+        {
+          "name": "Rangliste mit fester Regel",
+          "urteil": "moeglich",
+          "pro": [
+            "wenig Daten nötig",
+            "nachvollziehbar"
+          ],
+          "contra": [
+            "Vorsprung vor dem ETF nicht belegt"
+          ]
+        },
+        {
+          "name": "Einfaches ML (Ridge)",
+          "urteil": "moeglich",
+          "pro": [
+            "direkter Vergleich mit der festen Regel"
+          ],
+          "contra": [
+            "wenig Trainingsdaten",
+            "Nutzen bei großen Aktien nicht belegt"
+          ]
+        },
+        {
+          "name": "Neuronale Netze oder Bäume",
+          "urteil": "abgelehnt",
+          "pro": [],
+          "contra": [
+            "viel zu wenig Daten"
+          ]
+        }
+      ],
+      "offeneFragen": [
+        "Zahlen nur für Käufe großer Aktien nach Kosten fehlen"
+      ],
+      "freigaben": [],
+      "datei": "firma/recherche/2026-12-17-rangliste-und-ml-belege.md"
+    },
+    {
       "id": "2026-12-16-ambient-schlaf-youtube",
       "datum": "2026-12-16",
       "bereich": "youtube",

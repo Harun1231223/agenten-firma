@@ -15,9 +15,10 @@ for (const [datei, schema] of Object.entries(DATEIEN)) {
   }
   let json: unknown;
   try {
-    json = JSON.parse(fs.readFileSync(pfad, "utf-8"));
+    // fatal: kaputte Umlaute (kein gültiges UTF-8) sind ein Fehler, kein stilles Ersatzzeichen
+    json = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(fs.readFileSync(pfad)));
   } catch (e) {
-    console.error(`✗ ${datei}: kein gültiges JSON (${(e as Error).message})`);
+    console.error(`✗ ${datei}: kein gültiges JSON oder UTF-8 (${(e as Error).message})`);
     fehler++;
     continue;
   }

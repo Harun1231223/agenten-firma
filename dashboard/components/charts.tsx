@@ -103,3 +103,38 @@ export function VerlaufChart({
     </div>
   );
 }
+
+const VARIANTEN_FARBEN: Record<string, string> = { S01: "#f87171", S03: "#60a5fa", S04: "#fbbf24", S05: "#34d399" };
+
+/** Verlauf je gehandelter Variante gegen SPUS, Monatswerte, Index 100 = Start. */
+export function VariantenKurveChart({ kurve, ids, namen }: { kurve: Record<string, string | number>[]; ids: string[]; namen: Record<string, string> }) {
+  // Nur der erste Monatswert je Jahr wird beschriftet, sonst steht dieselbe Jahreszahl mehrfach da
+  const jahre = kurve.map((k) => String(k.datum)).filter((d, i, a) => d !== "Start" && a.findIndex((x) => x.slice(0, 4) === d.slice(0, 4)) === i);
+  return (
+    <div className="h-72" role="img" aria-label="Verlauf von 100 Dollar Startwert: SPUS gegen die gehandelten Varianten, Monatswerte 2020 bis 2024">
+      <ResponsiveContainer>
+        <LineChart data={kurve} margin={{ top: 8, right: 8, left: -8, bottom: 0 }}>
+          <CartesianGrid stroke="#26262c" vertical={false} />
+          <XAxis dataKey="datum" {...ACHSE} ticks={jahre} interval={0} tickFormatter={(v: string) => v.slice(0, 4)} />
+          <YAxis {...ACHSE} width={48} domain={[0, "auto"]} />
+          <Tooltip {...TOOLTIP} formatter={(v) => [`${v}`, ""]} />
+          <Legend wrapperStyle={{ fontSize: 12 }} />
+          <Line type="monotone" dataKey="SPUS" name="SPUS (Halal-ETF)" stroke="#e4e4e7" strokeWidth={2.5} dot={false} isAnimationActive={false} />
+          {ids.map((id) => (
+            <Line
+              key={id}
+              type="monotone"
+              dataKey={id}
+              name={`${id} ${namen[id] ?? ""}`.trim()}
+              stroke={VARIANTEN_FARBEN[id] ?? "#a1a1aa"}
+              strokeWidth={1.75}
+              strokeDasharray={id === "S04" ? "6 3" : id === "S03" ? "2 3" : undefined}
+              dot={false}
+              isAnimationActive={false}
+            />
+          ))}
+        </LineChart>
+      </ResponsiveContainer>
+    </div>
+  );
+}

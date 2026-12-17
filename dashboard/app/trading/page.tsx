@@ -5,6 +5,7 @@ import type { Trading } from "@/lib/schemas";
 import { Badge, Fehler, Karte, KartenTitel, Kennzahl, Leer, Seite } from "@/components/ui";
 import { DrawdownChart, KapitalkurveChart } from "@/components/charts";
 import { HalalTabelle } from "@/components/halal-tabelle";
+import { VariantenBereich } from "@/components/varianten";
 
 export const metadata = { title: "Trading" };
 
@@ -50,6 +51,8 @@ export default async function TradingSeite() {
   const [t, h] = await Promise.all([lade("trading.json"), lade("halal-liste.json")]);
   const d = t.data;
   const aktuell = STUFEN.findIndex((s) => s.id === d?.stufe);
+  // Leere Kapitalkurve nicht neben den Varianten-Ergebnissen zeigen
+  const zeigeKurve = !d?.varianten || d.kurven.backtest.length > 0 || d.kurven.paper.length > 0;
 
   return (
     <Seite titel="Trading" untertitel="Daytrading-Bot mit Halal-Filter. Live schaltet nur Harun.">
@@ -72,9 +75,12 @@ export default async function TradingSeite() {
             {d.hinweis && <p className="mt-4 text-sm text-zinc-400">{d.hinweis}</p>}
           </Karte>
 
+          {/* Ergebnisse zuerst, Einzelkriterien darunter */}
+          {d.varianten && <VariantenBereich v={d.varianten} />}
+
           <div className="grid gap-4 lg:grid-cols-5">
             {/* Kriterien */}
-            <Karte className="lg:col-span-2">
+            <Karte className={zeigeKurve ? "lg:col-span-2" : "lg:col-span-5"}>
               <KartenTitel rechts={<Badge farbe={d.kriterienBestaetigt ? "#34d399" : "#facc15"}>{d.kriterienBestaetigt ? "von Harun bestätigt" : "noch nicht bestätigt"}</Badge>}>
                 Live-Kriterien
               </KartenTitel>
@@ -101,7 +107,7 @@ export default async function TradingSeite() {
             </Karte>
 
             {/* Kurve */}
-            <Karte className="lg:col-span-3">
+            {zeigeKurve && <Karte className="lg:col-span-3">
               <KartenTitel>Kapitalkurve gegen {d.benchmark.name}</KartenTitel>
               <KapitalkurveChart backtest={d.kurven.backtest} paper={d.kurven.paper} benchmarkName={d.benchmark.name} />
               {(d.kurven.paper.length > 0 || d.kurven.backtest.length > 0) && (
@@ -110,7 +116,7 @@ export default async function TradingSeite() {
                   <DrawdownChart kurve={d.kurven.paper.length ? d.kurven.paper : d.kurven.backtest} />
                 </div>
               )}
-            </Karte>
+            </Karte>}
           </div>
 
           {(d.kennzahlen.backtest || d.kennzahlen.paper || d.kennzahlen.live) && (

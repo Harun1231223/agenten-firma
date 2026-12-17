@@ -1,8 +1,8 @@
 {
-  "stufe": "T0",
+  "stufe": "T1",
   "benchmark": {
-    "name": "Halal-ETF (noch festzulegen)",
-    "symbol": null
+    "name": "Halal-ETF SPUS",
+    "symbol": "SPUS"
   },
   "kriterienBestaetigt": true,
   "kriterien": [
@@ -24,15 +24,15 @@
       "stufe": "T1",
       "kriterium": "Keine Look-Ahead- und Survivorship-Fehler (Gutachten Risiko-Manager)",
       "ziel": "keine Befunde",
-      "wert": null,
+      "wert": "kein Blick in die Zukunft gefunden; später von der Börse genommene Firmen fehlen noch teilweise",
       "status": "nicht_erfuellt"
     },
     {
       "stufe": "T1",
       "kriterium": "Halal-Filter im Backtest aktiv und zeitpunktgenau",
       "ziel": "ja",
-      "wert": null,
-      "status": "nicht_erfuellt"
+      "wert": "0 Verstöße bei 1.139 Trades; Stichprobe von 30 Trades gegen die Rohdaten steht noch aus",
+      "status": "ungeprueft"
     },
     {
       "stufe": "T2",
@@ -227,5 +227,989 @@
     "paper": []
   },
   "trades": [],
-  "hinweis": "Stand 16.12. abends: Walk-Forward Abschnitt B für 8 Varianten gelaufen und vom risiko-manager bewertet: T1 von keiner Variante erreicht (alle unter SPUS). Harun: Trading wird fortgesetzt, neue Swing-Varianten ab 21.12. Keine Kontodaten."
+  "hinweis": "Stand 16.12. abends: Walk-Forward Abschnitt B für 8 Varianten gelaufen und vom risiko-manager bewertet: T1 von keiner Variante erreicht (alle unter SPUS). Harun: Trading wird fortgesetzt, neue Swing-Varianten ab 21.12. Keine Kontodaten.",
+  "varianten": {
+    "stand": "2026-12-16",
+    "zeitraum": "2020-01-02 bis 2024-12-31 (Backtest, Abschnitt B)",
+    "startkapital": 5000,
+    "benchmark": {
+      "name": "Halal-ETF SPUS",
+      "renditeProJahr": 17.54,
+      "gesamtRendite": 124.1,
+      "maxDrawdown": 32.0
+    },
+    "versuche": {
+      "swing": {
+        "verbraucht": 5,
+        "max": 20
+      },
+      "daytrading": {
+        "verbraucht": 3,
+        "max": 20
+      },
+      "frist": "2027-03-14"
+    },
+    "hinweis": "Backtest mit Kursen der Vergangenheit, kein echtes Geld. Die acht Varianten sollen ab 21.12. durch neue abgelöst werden.",
+    "kriterienNamen": {
+      "1.1": "Pflicht: Vorsprung vor SPUS mindestens +2 Punkte pro Jahr",
+      "1.2": "Pflicht: Tresor-Test",
+      "1.3": "Sharpe und Rückgang mindestens so gut wie SPUS",
+      "1.4": "Genug Trades (Swing 200, Daytrading 500)",
+      "1.5": "Trades im Tresor",
+      "1.6": "Größter Rückgang höchstens 15 %",
+      "1.7": "Profit-Faktor mindestens 1,25",
+      "1.8": "Auch mit doppelter Slippage vor SPUS",
+      "1.9": "Mindestens 5 von 10 Zeitfenstern vor SPUS",
+      "1.10": "Gewinn nicht von wenigen Trades oder einer Aktie getragen",
+      "1.11": "Stabil bei kleinen Parameter-Änderungen",
+      "1.12": "Abgezinste Sharpe (DSR) mindestens 90 %",
+      "1.13": "Monte-Carlo, alle 5 Schwellen",
+      "1.14": "Mindestkapital 2 / 5 / 10 / 25 Tsd. Dollar"
+    },
+    "liste": [
+      {
+        "id": "S01",
+        "haltedauer": "Swing",
+        "name": "Rücksetzer mit Marktphase",
+        "hatGehandelt": true,
+        "renditeProJahr": -3.88,
+        "vorsprungPp": -21.42,
+        "gesamtRendite": -17.9,
+        "maxDrawdown": 21.3,
+        "trades": 492,
+        "bargeldFenster": 0,
+        "kriterien": {
+          "1.1": {
+            "status": "nicht_erfuellt"
+          },
+          "1.2": {
+            "status": "ungeprueft"
+          },
+          "1.3": {
+            "status": "nicht_erfuellt"
+          },
+          "1.4": {
+            "status": "nicht_erfuellt"
+          },
+          "1.5": {
+            "status": "ungeprueft"
+          },
+          "1.6": {
+            "status": "nicht_erfuellt"
+          },
+          "1.7": {
+            "status": "nicht_erfuellt"
+          },
+          "1.8": {
+            "status": "nicht_erfuellt"
+          },
+          "1.9": {
+            "status": "nicht_erfuellt"
+          },
+          "1.10": {
+            "status": "nicht_erfuellt"
+          },
+          "1.11": {
+            "status": "ungeprueft"
+          },
+          "1.12": {
+            "status": "nicht_erfuellt"
+          },
+          "1.13": {
+            "status": "nicht_erfuellt"
+          },
+          "1.14": {
+            "status": "ungeprueft"
+          }
+        }
+      },
+      {
+        "id": "S02",
+        "haltedauer": "Swing",
+        "name": "Ausbruch mit Marktphase",
+        "hatGehandelt": false,
+        "renditeProJahr": 0.0,
+        "vorsprungPp": -17.54,
+        "gesamtRendite": 0.0,
+        "maxDrawdown": 0.0,
+        "trades": 0,
+        "bargeldFenster": 10,
+        "kriterien": {
+          "1.1": {
+            "status": "nicht_erfuellt"
+          },
+          "1.2": {
+            "status": "ungeprueft"
+          },
+          "1.3": {
+            "status": "nicht_pruefbar"
+          },
+          "1.4": {
+            "status": "nicht_erfuellt"
+          },
+          "1.5": {
+            "status": "ungeprueft"
+          },
+          "1.6": {
+            "status": "erfuellt",
+            "anmerkung": "formal, weil nie investiert"
+          },
+          "1.7": {
+            "status": "nicht_pruefbar"
+          },
+          "1.8": {
+            "status": "nicht_erfuellt"
+          },
+          "1.9": {
+            "status": "nicht_erfuellt"
+          },
+          "1.10": {
+            "status": "nicht_pruefbar"
+          },
+          "1.11": {
+            "status": "nicht_pruefbar"
+          },
+          "1.12": {
+            "status": "nicht_erfuellt"
+          },
+          "1.13": {
+            "status": "nicht_erfuellt"
+          },
+          "1.14": {
+            "status": "ungeprueft"
+          }
+        }
+      },
+      {
+        "id": "S03",
+        "haltedauer": "Swing",
+        "name": "Rücksetzer und Ausbruch mit Chancen-Tabelle",
+        "hatGehandelt": true,
+        "renditeProJahr": 1.47,
+        "vorsprungPp": -16.08,
+        "gesamtRendite": 7.5,
+        "maxDrawdown": 10.6,
+        "trades": 132,
+        "bargeldFenster": 1,
+        "kriterien": {
+          "1.1": {
+            "status": "nicht_erfuellt"
+          },
+          "1.2": {
+            "status": "ungeprueft"
+          },
+          "1.3": {
+            "status": "nicht_erfuellt"
+          },
+          "1.4": {
+            "status": "nicht_erfuellt"
+          },
+          "1.5": {
+            "status": "ungeprueft"
+          },
+          "1.6": {
+            "status": "erfuellt"
+          },
+          "1.7": {
+            "status": "nicht_erfuellt"
+          },
+          "1.8": {
+            "status": "nicht_erfuellt"
+          },
+          "1.9": {
+            "status": "nicht_erfuellt"
+          },
+          "1.10": {
+            "status": "nicht_erfuellt"
+          },
+          "1.11": {
+            "status": "ungeprueft"
+          },
+          "1.12": {
+            "status": "nicht_erfuellt"
+          },
+          "1.13": {
+            "status": "nicht_erfuellt"
+          },
+          "1.14": {
+            "status": "ungeprueft"
+          }
+        }
+      },
+      {
+        "id": "S04",
+        "haltedauer": "Swing",
+        "name": "Rücksetzer ohne Marktphase",
+        "hatGehandelt": true,
+        "renditeProJahr": -2.67,
+        "vorsprungPp": -20.21,
+        "gesamtRendite": -12.6,
+        "maxDrawdown": 18.0,
+        "trades": 413,
+        "bargeldFenster": 0,
+        "kriterien": {
+          "1.1": {
+            "status": "nicht_erfuellt"
+          },
+          "1.2": {
+            "status": "ungeprueft"
+          },
+          "1.3": {
+            "status": "nicht_erfuellt"
+          },
+          "1.4": {
+            "status": "erfuellt"
+          },
+          "1.5": {
+            "status": "ungeprueft"
+          },
+          "1.6": {
+            "status": "nicht_erfuellt"
+          },
+          "1.7": {
+            "status": "nicht_erfuellt"
+          },
+          "1.8": {
+            "status": "nicht_erfuellt"
+          },
+          "1.9": {
+            "status": "nicht_erfuellt"
+          },
+          "1.10": {
+            "status": "nicht_erfuellt"
+          },
+          "1.11": {
+            "status": "ungeprueft"
+          },
+          "1.12": {
+            "status": "nicht_erfuellt"
+          },
+          "1.13": {
+            "status": "nicht_erfuellt"
+          },
+          "1.14": {
+            "status": "ungeprueft"
+          }
+        }
+      },
+      {
+        "id": "S05",
+        "haltedauer": "Swing",
+        "name": "Ausbruch ohne Marktphase",
+        "hatGehandelt": true,
+        "renditeProJahr": 7.48,
+        "vorsprungPp": -10.06,
+        "gesamtRendite": 43.4,
+        "maxDrawdown": 8.9,
+        "trades": 102,
+        "bargeldFenster": 5,
+        "kriterien": {
+          "1.1": {
+            "status": "nicht_erfuellt"
+          },
+          "1.2": {
+            "status": "ungeprueft"
+          },
+          "1.3": {
+            "status": "erfuellt",
+            "anmerkung": "nur Testzeitraum B erfüllt, Tresor offen"
+          },
+          "1.4": {
+            "status": "nicht_erfuellt"
+          },
+          "1.5": {
+            "status": "ungeprueft"
+          },
+          "1.6": {
+            "status": "erfuellt"
+          },
+          "1.7": {
+            "status": "erfuellt"
+          },
+          "1.8": {
+            "status": "nicht_erfuellt"
+          },
+          "1.9": {
+            "status": "nicht_erfuellt"
+          },
+          "1.10": {
+            "status": "erfuellt"
+          },
+          "1.11": {
+            "status": "ungeprueft"
+          },
+          "1.12": {
+            "status": "nicht_erfuellt"
+          },
+          "1.13": {
+            "status": "nicht_erfuellt"
+          },
+          "1.14": {
+            "status": "ungeprueft"
+          }
+        }
+      },
+      {
+        "id": "D01",
+        "haltedauer": "Daytrading",
+        "name": "Eröffnungs-Ausbruch mit Marktphase und Kostenhürde",
+        "hatGehandelt": false,
+        "renditeProJahr": 0.0,
+        "vorsprungPp": -17.54,
+        "gesamtRendite": 0.0,
+        "maxDrawdown": 0.0,
+        "trades": 0,
+        "bargeldFenster": 10,
+        "kriterien": {
+          "1.1": {
+            "status": "nicht_erfuellt"
+          },
+          "1.2": {
+            "status": "ungeprueft"
+          },
+          "1.3": {
+            "status": "nicht_pruefbar"
+          },
+          "1.4": {
+            "status": "nicht_erfuellt"
+          },
+          "1.5": {
+            "status": "ungeprueft"
+          },
+          "1.6": {
+            "status": "erfuellt",
+            "anmerkung": "formal, weil nie investiert"
+          },
+          "1.7": {
+            "status": "nicht_pruefbar"
+          },
+          "1.8": {
+            "status": "nicht_erfuellt"
+          },
+          "1.9": {
+            "status": "nicht_erfuellt"
+          },
+          "1.10": {
+            "status": "nicht_pruefbar"
+          },
+          "1.11": {
+            "status": "nicht_pruefbar"
+          },
+          "1.12": {
+            "status": "nicht_erfuellt"
+          },
+          "1.13": {
+            "status": "nicht_erfuellt"
+          },
+          "1.14": {
+            "status": "ungeprueft"
+          }
+        }
+      },
+      {
+        "id": "D02",
+        "haltedauer": "Daytrading",
+        "name": "Eröffnungs-Ausbruch ohne Marktphase",
+        "hatGehandelt": false,
+        "renditeProJahr": 0.0,
+        "vorsprungPp": -17.54,
+        "gesamtRendite": 0.0,
+        "maxDrawdown": 0.0,
+        "trades": 0,
+        "bargeldFenster": 10,
+        "kriterien": {
+          "1.1": {
+            "status": "nicht_erfuellt"
+          },
+          "1.2": {
+            "status": "ungeprueft"
+          },
+          "1.3": {
+            "status": "nicht_pruefbar"
+          },
+          "1.4": {
+            "status": "nicht_erfuellt"
+          },
+          "1.5": {
+            "status": "ungeprueft"
+          },
+          "1.6": {
+            "status": "erfuellt",
+            "anmerkung": "formal, weil nie investiert"
+          },
+          "1.7": {
+            "status": "nicht_pruefbar"
+          },
+          "1.8": {
+            "status": "nicht_erfuellt"
+          },
+          "1.9": {
+            "status": "nicht_erfuellt"
+          },
+          "1.10": {
+            "status": "nicht_pruefbar"
+          },
+          "1.11": {
+            "status": "nicht_pruefbar"
+          },
+          "1.12": {
+            "status": "nicht_erfuellt"
+          },
+          "1.13": {
+            "status": "nicht_erfuellt"
+          },
+          "1.14": {
+            "status": "ungeprueft"
+          }
+        }
+      },
+      {
+        "id": "D03",
+        "haltedauer": "Daytrading",
+        "name": "Eröffnungs-Ausbruch ohne Kostenhürde",
+        "hatGehandelt": false,
+        "renditeProJahr": 0.0,
+        "vorsprungPp": -17.54,
+        "gesamtRendite": 0.0,
+        "maxDrawdown": 0.0,
+        "trades": 0,
+        "bargeldFenster": 10,
+        "kriterien": {
+          "1.1": {
+            "status": "nicht_erfuellt"
+          },
+          "1.2": {
+            "status": "ungeprueft"
+          },
+          "1.3": {
+            "status": "nicht_pruefbar"
+          },
+          "1.4": {
+            "status": "nicht_erfuellt"
+          },
+          "1.5": {
+            "status": "ungeprueft"
+          },
+          "1.6": {
+            "status": "erfuellt",
+            "anmerkung": "formal, weil nie investiert"
+          },
+          "1.7": {
+            "status": "nicht_pruefbar"
+          },
+          "1.8": {
+            "status": "nicht_erfuellt"
+          },
+          "1.9": {
+            "status": "nicht_erfuellt"
+          },
+          "1.10": {
+            "status": "nicht_pruefbar"
+          },
+          "1.11": {
+            "status": "nicht_pruefbar"
+          },
+          "1.12": {
+            "status": "nicht_erfuellt"
+          },
+          "1.13": {
+            "status": "nicht_erfuellt"
+          },
+          "1.14": {
+            "status": "ungeprueft"
+          }
+        }
+      }
+    ],
+    "kurve": [
+      {
+        "datum": "Start",
+        "S01": 100,
+        "SPUS": 100,
+        "S03": 100,
+        "S04": 100,
+        "S05": 100
+      },
+      {
+        "datum": "2020-01",
+        "S01": 98.4,
+        "SPUS": 100.9,
+        "S03": 100.0,
+        "S04": 98.0,
+        "S05": 103.2
+      },
+      {
+        "datum": "2020-02",
+        "S01": 92.9,
+        "SPUS": 93.2,
+        "S03": 100.0,
+        "S04": 95.4,
+        "S05": 105.5
+      },
+      {
+        "datum": "2020-03",
+        "S01": 94.0,
+        "SPUS": 86.1,
+        "S03": 100.0,
+        "S04": 96.2,
+        "S05": 104.6
+      },
+      {
+        "datum": "2020-04",
+        "S01": 94.0,
+        "SPUS": 95.6,
+        "S03": 100.0,
+        "S04": 96.3,
+        "S05": 104.0
+      },
+      {
+        "datum": "2020-05",
+        "S01": 94.0,
+        "SPUS": 100.9,
+        "S03": 100.1,
+        "S04": 97.1,
+        "S05": 104.6
+      },
+      {
+        "datum": "2020-06",
+        "S01": 94.0,
+        "SPUS": 103.5,
+        "S03": 100.3,
+        "S04": 97.7,
+        "S05": 106.8
+      },
+      {
+        "datum": "2020-07",
+        "S01": 97.5,
+        "SPUS": 110.2,
+        "S03": 100.3,
+        "S04": 99.3,
+        "S05": 106.6
+      },
+      {
+        "datum": "2020-08",
+        "S01": 100.4,
+        "SPUS": 120.5,
+        "S03": 100.3,
+        "S04": 99.7,
+        "S05": 112.7
+      },
+      {
+        "datum": "2020-09",
+        "S01": 103.1,
+        "SPUS": 114.7,
+        "S03": 100.3,
+        "S04": 101.7,
+        "S05": 108.7
+      },
+      {
+        "datum": "2020-10",
+        "S01": 96.5,
+        "SPUS": 111.8,
+        "S03": 100.3,
+        "S04": 99.2,
+        "S05": 108.5
+      },
+      {
+        "datum": "2020-11",
+        "S01": 100.3,
+        "SPUS": 121.7,
+        "S03": 100.3,
+        "S04": 103.5,
+        "S05": 117.1
+      },
+      {
+        "datum": "2020-12",
+        "S01": 99.7,
+        "SPUS": 125.7,
+        "S03": 100.3,
+        "S04": 104.1,
+        "S05": 119.8
+      },
+      {
+        "datum": "2021-01",
+        "S01": 98.7,
+        "SPUS": 126.9,
+        "S03": 100.3,
+        "S04": 104.6,
+        "S05": 118.4
+      },
+      {
+        "datum": "2021-02",
+        "S01": 97.9,
+        "SPUS": 127.6,
+        "S03": 100.3,
+        "S04": 100.7,
+        "S05": 115.9
+      },
+      {
+        "datum": "2021-03",
+        "S01": 98.7,
+        "SPUS": 131.7,
+        "S03": 100.3,
+        "S04": 100.5,
+        "S05": 119.2
+      },
+      {
+        "datum": "2021-04",
+        "S01": 100.3,
+        "SPUS": 138.8,
+        "S03": 100.3,
+        "S04": 100.4,
+        "S05": 122.3
+      },
+      {
+        "datum": "2021-05",
+        "S01": 100.4,
+        "SPUS": 138.8,
+        "S03": 100.3,
+        "S04": 99.9,
+        "S05": 123.2
+      },
+      {
+        "datum": "2021-06",
+        "S01": 100.5,
+        "SPUS": 144.8,
+        "S03": 100.3,
+        "S04": 100.9,
+        "S05": 122.5
+      },
+      {
+        "datum": "2021-07",
+        "S01": 102.9,
+        "SPUS": 150.8,
+        "S03": 100.3,
+        "S04": 105.0,
+        "S05": 126.5
+      },
+      {
+        "datum": "2021-08",
+        "S01": 102.8,
+        "SPUS": 156.3,
+        "S03": 100.3,
+        "S04": 105.1,
+        "S05": 133.0
+      },
+      {
+        "datum": "2021-09",
+        "S01": 99.6,
+        "SPUS": 147.6,
+        "S03": 100.3,
+        "S04": 101.8,
+        "S05": 125.9
+      },
+      {
+        "datum": "2021-10",
+        "S01": 99.3,
+        "SPUS": 161.1,
+        "S03": 100.3,
+        "S04": 101.0,
+        "S05": 131.8
+      },
+      {
+        "datum": "2021-11",
+        "S01": 99.7,
+        "SPUS": 164.0,
+        "S03": 100.3,
+        "S04": 100.6,
+        "S05": 141.1
+      },
+      {
+        "datum": "2021-12",
+        "S01": 102.2,
+        "SPUS": 170.8,
+        "S03": 100.3,
+        "S04": 101.2,
+        "S05": 140.4
+      },
+      {
+        "datum": "2022-01",
+        "S01": 97.1,
+        "SPUS": 159.4,
+        "S03": 100.1,
+        "S04": 96.0,
+        "S05": 140.4
+      },
+      {
+        "datum": "2022-02",
+        "S01": 96.4,
+        "SPUS": 151.9,
+        "S03": 99.7,
+        "S04": 95.7,
+        "S05": 140.4
+      },
+      {
+        "datum": "2022-03",
+        "S01": 96.9,
+        "SPUS": 158.7,
+        "S03": 100.2,
+        "S04": 96.7,
+        "S05": 140.4
+      },
+      {
+        "datum": "2022-04",
+        "S01": 96.4,
+        "SPUS": 144.2,
+        "S03": 99.4,
+        "S04": 96.0,
+        "S05": 140.4
+      },
+      {
+        "datum": "2022-05",
+        "S01": 96.4,
+        "SPUS": 143.3,
+        "S03": 99.4,
+        "S04": 95.5,
+        "S05": 140.4
+      },
+      {
+        "datum": "2022-06",
+        "S01": 96.4,
+        "SPUS": 131.9,
+        "S03": 98.9,
+        "S04": 95.1,
+        "S05": 140.4
+      },
+      {
+        "datum": "2022-07",
+        "S01": 96.4,
+        "SPUS": 145.2,
+        "S03": 98.9,
+        "S04": 95.7,
+        "S05": 137.6
+      },
+      {
+        "datum": "2022-08",
+        "S01": 96.4,
+        "SPUS": 137.5,
+        "S03": 98.9,
+        "S04": 93.8,
+        "S05": 133.3
+      },
+      {
+        "datum": "2022-09",
+        "S01": 96.4,
+        "SPUS": 125.0,
+        "S03": 98.8,
+        "S04": 94.6,
+        "S05": 132.8
+      },
+      {
+        "datum": "2022-10",
+        "S01": 96.4,
+        "SPUS": 133.0,
+        "S03": 98.9,
+        "S04": 94.6,
+        "S05": 139.0
+      },
+      {
+        "datum": "2022-11",
+        "S01": 96.4,
+        "SPUS": 140.6,
+        "S03": 99.1,
+        "S04": 95.2,
+        "S05": 145.8
+      },
+      {
+        "datum": "2022-12",
+        "S01": 96.4,
+        "SPUS": 132.0,
+        "S03": 99.1,
+        "S04": 94.1,
+        "S05": 143.4
+      },
+      {
+        "datum": "2023-01",
+        "S01": 96.4,
+        "SPUS": 140.1,
+        "S03": 99.1,
+        "S04": 95.8,
+        "S05": 143.4
+      },
+      {
+        "datum": "2023-02",
+        "S01": 94.5,
+        "SPUS": 138.6,
+        "S03": 96.8,
+        "S04": 95.0,
+        "S05": 143.4
+      },
+      {
+        "datum": "2023-03",
+        "S01": 94.8,
+        "SPUS": 149.1,
+        "S03": 98.3,
+        "S04": 95.0,
+        "S05": 143.4
+      },
+      {
+        "datum": "2023-04",
+        "S01": 93.9,
+        "SPUS": 151.6,
+        "S03": 95.4,
+        "S04": 93.6,
+        "S05": 143.4
+      },
+      {
+        "datum": "2023-05",
+        "S01": 92.6,
+        "SPUS": 156.2,
+        "S03": 96.9,
+        "S04": 93.9,
+        "S05": 143.4
+      },
+      {
+        "datum": "2023-06",
+        "S01": 94.4,
+        "SPUS": 166.2,
+        "S03": 102.9,
+        "S04": 95.7,
+        "S05": 143.4
+      },
+      {
+        "datum": "2023-07",
+        "S01": 95.3,
+        "SPUS": 171.1,
+        "S03": 103.8,
+        "S04": 95.5,
+        "S05": 143.4
+      },
+      {
+        "datum": "2023-08",
+        "S01": 94.4,
+        "SPUS": 168.9,
+        "S03": 100.7,
+        "S04": 95.9,
+        "S05": 143.4
+      },
+      {
+        "datum": "2023-09",
+        "S01": 92.2,
+        "SPUS": 159.9,
+        "S03": 97.3,
+        "S04": 92.4,
+        "S05": 143.4
+      },
+      {
+        "datum": "2023-10",
+        "S01": 90.0,
+        "SPUS": 155.2,
+        "S03": 94.4,
+        "S04": 92.1,
+        "S05": 143.4
+      },
+      {
+        "datum": "2023-11",
+        "S01": 90.7,
+        "SPUS": 170.0,
+        "S03": 95.5,
+        "S04": 92.2,
+        "S05": 143.4
+      },
+      {
+        "datum": "2023-12",
+        "S01": 91.6,
+        "SPUS": 177.1,
+        "S03": 96.2,
+        "S04": 93.1,
+        "S05": 143.4
+      },
+      {
+        "datum": "2024-01",
+        "S01": 93.0,
+        "SPUS": 180.5,
+        "S03": 99.4,
+        "S04": 93.8,
+        "S05": 143.4
+      },
+      {
+        "datum": "2024-02",
+        "S01": 92.2,
+        "SPUS": 191.7,
+        "S03": 110.9,
+        "S04": 94.0,
+        "S05": 143.4
+      },
+      {
+        "datum": "2024-03",
+        "S01": 89.8,
+        "SPUS": 196.6,
+        "S03": 109.9,
+        "S04": 93.1,
+        "S05": 143.4
+      },
+      {
+        "datum": "2024-04",
+        "S01": 87.2,
+        "SPUS": 189.0,
+        "S03": 104.0,
+        "S04": 92.0,
+        "S05": 143.4
+      },
+      {
+        "datum": "2024-05",
+        "S01": 86.0,
+        "SPUS": 199.2,
+        "S03": 105.9,
+        "S04": 91.6,
+        "S05": 143.4
+      },
+      {
+        "datum": "2024-06",
+        "S01": 85.5,
+        "SPUS": 210.5,
+        "S03": 106.1,
+        "S04": 91.0,
+        "S05": 143.4
+      },
+      {
+        "datum": "2024-07",
+        "S01": 86.6,
+        "SPUS": 209.0,
+        "S03": 102.0,
+        "S04": 92.2,
+        "S05": 143.4
+      },
+      {
+        "datum": "2024-08",
+        "S01": 87.4,
+        "SPUS": 212.2,
+        "S03": 104.2,
+        "S04": 93.0,
+        "S05": 143.4
+      },
+      {
+        "datum": "2024-09",
+        "S01": 87.0,
+        "SPUS": 217.5,
+        "S03": 106.3,
+        "S04": 92.6,
+        "S05": 143.4
+      },
+      {
+        "datum": "2024-10",
+        "S01": 82.4,
+        "SPUS": 213.9,
+        "S03": 101.7,
+        "S04": 87.7,
+        "S05": 143.4
+      },
+      {
+        "datum": "2024-11",
+        "S01": 83.9,
+        "SPUS": 224.0,
+        "S03": 107.9,
+        "S04": 89.3,
+        "S05": 143.4
+      },
+      {
+        "datum": "2024-12",
+        "S01": 82.1,
+        "SPUS": 224.1,
+        "S03": 107.5,
+        "S04": 87.4,
+        "S05": 143.4
+      }
+    ]
+  }
 }

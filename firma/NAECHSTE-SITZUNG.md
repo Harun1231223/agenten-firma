@@ -23,3 +23,14 @@ Crane Clash v1.3 (Balance, Umbenennung, pruefer-Vorschläge) erst bei Haruns Sta
 ## Nicht drängen / nicht vorschlagen
 - Speicher C: keine Aufräumaktion (16.12.).
 - Stimmen (YouTube), Dashboard-„Erledigt“-Knopf, Freigaben 2, 4, 6: wie bisher.
+
+## Nachtrag 2026-12-17 (laufende Sitzung, gesichert falls das Limit greift)
+Harun hat entschieden: S&P-500-Universum laden und erlaubte Aktien zählen, Zeitmaschine um 1.11, 1.14 und Rasterpunkt-Tabelle ergänzen. Weltweit erst, wenn eine Strategie in den USA funktioniert (Vorschlag der rechten Hand, Harun nicht widersprochen). Harun will das Kontingent vor dem Reset ausnutzen.
+Gestartete Läufe und ihre Ergebnisdateien (fehlt eine Datei, wurde der Lauf nicht fertig, dann neu starten):
+- trading-entwickler: `bereiche/trading/bot/SP500-UND-ZEITMASCHINE-2026-12-17.md` (Code noch nicht committet, erst Tests prüfen)
+- rechercheur: `firma/recherche/2026-12-17-rangliste-und-ml-belege.md`
+- rechercheur: `firma/recherche/2026-12-17-halal-etf-und-globale-daten.md`
+- dashboard-entwickler: T1-Ergebnisse in `data/trading.json` und auf der Trading-Seite
+- buero: `data/bereiche.json`, `data/aufgaben.json`, `data/aktivitaet.json`
+Danach: trading-quant schreibt das Konzept für zwei neue Swing-Varianten (A Rangliste mit fester Regel, B dieselbe Rangliste mit einfachem ML). Keine Feinjustierung von S01–S05 (Vorgabe risiko-manager). Kein B-Lauf ohne Vorab-Registrierung und Prüfung.
+Noch offen bei Harun: Daytrading pausieren ja/nein.

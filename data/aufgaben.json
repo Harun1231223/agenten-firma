@@ -267,17 +267,41 @@
     {
       "id": 34,
       "bereich": "trading",
-      "titel": "Zeitmaschine: 1.11 Parameter-Stabilität, 1.14 Kapitalstufen, Rasterpunkt-Tabelle einbauen",
+      "titel": "S&P-500-Universum laden und erlaubte zählen, Zeitmaschine: 1.11 Parameter-Stabilität, 1.14 Kapitalstufen, Rasterpunkt-Tabelle einbauen",
       "agent": "trading-entwickler",
-      "status": "offen",
+      "status": "in_arbeit",
       "bis": null
     },
     {
       "id": 35,
       "bereich": "trading",
-      "titel": "Neue Swing-Varianten aus B-Erkenntnissen, ab 21.12.",
+      "titel": "Konzept für neue Swing-Varianten A (feste Regel) und B (ML), ab 21.12.",
       "agent": "trading-quant",
       "status": "offen",
+      "bis": null
+    },
+    {
+      "id": 36,
+      "bereich": "trading",
+      "titel": "Recherche Belege für Rangliste und ML im Swing",
+      "agent": "rechercheur",
+      "status": "erledigt",
+      "bis": null
+    },
+    {
+      "id": 37,
+      "bereich": "trading",
+      "titel": "Recherche Halal-ETF für Deutschland und weltweite Daten",
+      "agent": "rechercheur",
+      "status": "erledigt",
+      "bis": null
+    },
+    {
+      "id": 38,
+      "bereich": "trading",
+      "titel": "T1-Ergebnisse im Dashboard zeigen",
+      "agent": "dashboard-entwickler",
+      "status": "erledigt",
       "bis": null
     }
   ]
