@@ -2,6 +2,7 @@
 
 Neueste oben. Format: Datum · Entscheidung · Begründung · Wer (Harun / rechte Hand)
 
+- 2026-12-17 · S04 läuft im Paper-Probelauf als zweites, getrenntes Spielgeld-Konto (5.000 $) neben S05 · Harun wollte mehr Trades, S05 selbst wird nicht verändert · Harun
 - 2026-12-17 · Trading wird nicht pausiert: Mindestens eine Version soll mit Spielgeld laufen. Umsetzung (rechte Hand): S05 als Probelauf der Technik, 5.000 $ Spielgeld, zählt nicht als T2, Kriterien und Limits unverändert · Harun
 - 2026-12-17 · S&P 500 als Aktien-Auswahl, weltweit erst später · mehr erlaubte Aktien ohne Lockerung der Halal-Regeln (74 statt 41 im Mittel) · Harun
 - 2026-12-17 · Abbauregel: Ist eine gehaltene Aktie nicht mehr halal, wird sie direkt verkauft (nächster Handelstag) · Harun. Bei Status „unbekannt“ (z. B. Bericht fehlt): warten bis zum nächsten Umschichtungstermin, dann verkaufen, falls noch unbekannt. Kein Neukauf in dieser Zeit · Harun

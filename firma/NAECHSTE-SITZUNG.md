@@ -2,8 +2,8 @@
 
 Stand: 2026-12-17 abends. Die rechte Hand liest diese Datei zuerst, arbeitet sie ab und verschiebt sie danach nach `archiv/firma/`. Vorgänger: `archiv/firma/NAECHSTE-SITZUNG-2026-12-17.md`.
 
-## Zuerst: Paper-Probelauf S05
-Harun (17.12.): nicht pausieren, mindestens eine Version soll mit Spielgeld laufen. Der trading-entwickler baut den täglichen Lauf, Bericht: `bereiche/trading/bot/PAPER-PROBELAUF-2026-12-17.md`. Zählt nicht als T2. Danach: Code prüfen lassen, Start, automatischer Tagesstart nur mit Haruns OK. Keine weiteren Varianten registrieren.
+## Zuerst: Paper-Probelauf S05 und S04
+Harun (17.12.): nicht pausieren, mindestens eine Version soll mit Spielgeld laufen. Der trading-entwickler baut den täglichen Lauf, Bericht: `bereiche/trading/bot/PAPER-PROBELAUF-2026-12-17.md`. Zwei getrennte Konten (S05 und S04, je 5.000 $ Spielgeld). Zählt nicht als T2. Danach: Anzeige auf der Trading-Seite (dashboard-entwickler), Code prüfen lassen, Start, automatischer Tagesstart nur mit Haruns OK. Keine weiteren Varianten registrieren.
 
 ## Stand Trading
 - Ranglisten-Konzept S06 (feste Regel) und S07 (ML): **nicht zugelassen** (`bereiche/trading/risiko/PRUEFUNG-RANGLISTE-2026-12-17.md`). Kein Versuch verbraucht: Swing 5/20, Daytrading 3/20, Tresor zu, Frist 2027-03-14.
