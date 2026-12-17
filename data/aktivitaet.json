@@ -707,6 +707,12 @@
       "agent": "risiko-manager",
       "bereich": "trading",
       "text": "Ranglisten-Konzept geprüft: nicht zugelassen. T1 ist für Swing unter den jetzigen Regeln realistisch nicht erreichbar (Schätzung)."
+    },
+    {
+      "zeit": "2026-12-17T21:10:00",
+      "agent": "trading-entwickler",
+      "bereich": "trading",
+      "text": "Paper-Probelauf für S05 und S04 gebaut: zwei getrennte Konten mit je 5.000 $ Spielgeld, 571 Tests grün. Zählt nicht als T2."
     }
   ]
 }

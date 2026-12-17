@@ -227,7 +227,7 @@
     "paper": []
   },
   "trades": [],
-  "hinweis": "Stand 16.12. abends: Walk-Forward Abschnitt B für 8 Varianten gelaufen und vom risiko-manager bewertet: T1 von keiner Variante erreicht (alle unter SPUS). Harun: Trading wird fortgesetzt, neue Swing-Varianten ab 21.12. Keine Kontodaten.",
+  "hinweis": "Stand 16.12. abends: Walk-Forward Abschnitt B für 8 Varianten gelaufen und vom risiko-manager bewertet: T1 von keiner Variante erreicht (alle unter SPUS). Harun: Trading wird fortgesetzt, neue Swing-Varianten ab 21.12. Keine Kontodaten. [PAPER-PROBELAUF] Paper-Probelauf S04 und S05 (zwei getrennte Konten, je ein eigener Simulator): S04: noch keine Handelstage ausgewertet. S05: noch keine Handelstage ausgewertet. Probelauf der Technik, zaehlt NICHT als T2. S04 und S05 haben T1 nicht bestanden (KRITERIEN Abschnitt 5). Spielgeld, eigener Simulator, keine Orders an einen Broker.",
   "varianten": {
     "stand": "2026-12-16",
     "zeitraum": "2020-01-02 bis 2024-12-31 (Backtest, Abschnitt B)",
@@ -1211,5 +1211,23 @@
         "S05": 143.4
       }
     ]
-  }
+  },
+  "paperKonten": [
+    {
+      "id": "S04",
+      "start": "2026-12-18",
+      "letzterLauf": null,
+      "kurve": [],
+      "kennzahlen": null,
+      "offenePositionen": []
+    },
+    {
+      "id": "S05",
+      "start": "2026-12-18",
+      "letzterLauf": null,
+      "kurve": [],
+      "kennzahlen": null,
+      "offenePositionen": []
+    }
+  ]
 }

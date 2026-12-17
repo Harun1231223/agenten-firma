@@ -111,6 +111,25 @@ const TradingKennzahlen = z
 
 const Kurve = z.array(z.object({ datum: datum, bot: z.number(), benchmark: z.number() }));
 
+/** Ein Spielgeld-Konto des Paper-Probelaufs (z. B. S04, S05). Index 100 = Tag vor dem Start. Keine Betraege, nur Prozent. */
+const PaperKonto = z.object({
+  id: z.string(),
+  start: datum,
+  letzterLauf: datum.nullable().optional(),
+  kurve: Kurve,
+  kennzahlen: TradingKennzahlen.optional(),
+  offenePositionen: z
+    .array(
+      z.object({
+        symbol: z.string(),
+        seit: datum.nullable(),
+        ergebnisProzent: z.number(),
+        stopAbstandProzent: z.number().nullable(),
+      }),
+    )
+    .optional(),
+});
+
 const VarianteStatus = z.enum(["erfuellt", "nicht_erfuellt", "nicht_pruefbar", "ungeprueft"]);
 
 const TradingVarianten = z.object({
@@ -160,6 +179,8 @@ export const TradingSchema = z.object({
   kennzahlen: z.object({ backtest: TradingKennzahlen, paper: TradingKennzahlen, live: TradingKennzahlen }),
   varianten: TradingVarianten.optional(),
   kurven: z.object({ backtest: Kurve, paper: Kurve }),
+  /** Optional: alle Paper-Konten einzeln (kurven.paper und kennzahlen.paper fassen nur das Hauptkonto). */
+  paperKonten: z.array(PaperKonto).optional(),
   trades: z.array(
     z.object({
       zeit: z.string(),
@@ -171,6 +192,8 @@ export const TradingSchema = z.object({
       gebuehr: z.number(),
       ergebnis: zahl.optional(),
       begruendung: z.string(),
+      /** Optional: Varianten-ID des Kontos (Paper), z. B. "S05". */
+      variante: z.string().optional(),
     }),
   ),
   hinweis: z.string().nullable(),

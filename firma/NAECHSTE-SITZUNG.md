@@ -3,7 +3,12 @@
 Stand: 2026-12-17 abends. Die rechte Hand liest diese Datei zuerst, arbeitet sie ab und verschiebt sie danach nach `archiv/firma/`. Vorgänger: `archiv/firma/NAECHSTE-SITZUNG-2026-12-17.md`.
 
 ## Zuerst: Paper-Probelauf S05 und S04
-Harun (17.12.): nicht pausieren, mindestens eine Version soll mit Spielgeld laufen. Der trading-entwickler baut den täglichen Lauf, Bericht: `bereiche/trading/bot/PAPER-PROBELAUF-2026-12-17.md`. Zwei getrennte Konten (S05 und S04, je 5.000 $ Spielgeld). Zählt nicht als T2. Danach: Anzeige auf der Trading-Seite (dashboard-entwickler), Code prüfen lassen, Start, automatischer Tagesstart nur mit Haruns OK. Keine weiteren Varianten registrieren. **Harun startet den Lauf am 18.12. selbst** (Doppelklick auf `bereiche/trading/bot/paper-lauf-starten.cmd`). Vorher prüfen: Bericht vorhanden, volle Testsuite grün, Code committet. Ist der Bau am 17.12. nicht fertig geworden, zuerst zu Ende bauen und Harun Bescheid geben.
+Gebaut und getestet (571 Tests grün, Bericht `bereiche/trading/bot/PAPER-PROBELAUF-2026-12-17.md`). Zwei getrennte Konten, je 5.000 $ Spielgeld, erster Handelstag 18.12., zählt nicht als T2. Am 17.12. um 21:10 noch kein Tag gerechnet (Börse offen).
+1. **Harun startet am 18.12. nach 22:30 selbst** (Doppelklick auf `bereiche/trading/bot/paper-lauf-starten.cmd`). Danach Ergebnis ansehen: `paper_lauf.py status`, erster echter Lauf ist zugleich die erste Probe mit echten Orders im Simulator.
+2. Dashboard: S05-Kurve und Trades erscheinen von selbst, für S04 und offene Positionen (`paperKonten`) fehlt die Anzeige noch (dashboard-entwickler).
+3. risiko-manager prüft den Code (Bericht Abschnitt 5), noch nicht geschehen. Opus, daher ab 21.12.
+4. Harun fragen, ob der Lauf täglich automatisch starten soll (Befehl steht im Bericht) und ob Handy-Meldungen gewünscht sind.
+5. Mitgliederliste des S&P 500 ab und zu abgleichen (`paper_lauf.py mitglieder`), sie wird nicht automatisch nachgeführt.
 
 ## Stand Trading
 - Ranglisten-Konzept S06 (feste Regel) und S07 (ML): **nicht zugelassen** (`bereiche/trading/risiko/PRUEFUNG-RANGLISTE-2026-12-17.md`). Kein Versuch verbraucht: Swing 5/20, Daytrading 3/20, Tresor zu, Frist 2027-03-14.
