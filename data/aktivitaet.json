@@ -683,6 +683,12 @@
       "agent": "rechte-hand",
       "bereich": "firma",
       "text": "Mängel der Trading-Seite behoben, check-data erkennt jetzt kaputte Umlaute."
+    },
+    {
+      "zeit": "2026-12-17T19:45:00",
+      "agent": "trading-quant",
+      "bereich": "trading",
+      "text": "Konzept für zwei Ranglisten-Varianten (feste Regel und ML) geschrieben. Chance, den ETF um 2 Punkte zu schlagen: geschätzt 3 bis 5 %."
     }
   ]
 }

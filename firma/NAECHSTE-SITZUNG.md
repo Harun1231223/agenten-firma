@@ -34,3 +34,9 @@ Gestartete Läufe und ihre Ergebnisdateien (fehlt eine Datei, wurde der Lauf nic
 - buero: `data/bereiche.json`, `data/aufgaben.json`, `data/aktivitaet.json`
 Danach: trading-quant schreibt das Konzept für zwei neue Swing-Varianten (A Rangliste mit fester Regel, B dieselbe Rangliste mit einfachem ML). Keine Feinjustierung von S01–S05 (Vorgabe risiko-manager). Kein B-Lauf ohne Vorab-Registrierung und Prüfung.
 Noch offen bei Harun: Daytrading pausieren ja/nein.
+
+### Stand 17.12. abends
+- Erledigt und committet: Dashboard-Trading-Seite, beide Recherchen, data-Pflege.
+- Konzept fertig: `bereiche/trading/KONZEPT-RANGLISTE-2026-12-17.md` (S06 feste Regel, S07 Ridge-ML, nichts registriert). Schätzung des quant: 1.1 ca. 3–5 %, ganzes T1 unter 1 %. Höchstens 5 Positionen laut Limits, nicht 8–10. Empfehlung: zuerst Stufe 0 (nur zählen, kein Versuch).
+- Nachgeprüft (Suche im Code): Dem Bot werden keine Dividenden gutgeschrieben, SPUS rechnet mit Dividenden (`adjustment=all`). Benachteiligt den Bot, vor dem nächsten B-Lauf mit dem risiko-manager klären. Am Urteil zu S01–S05 ändert es bei mindestens 12 Punkten Abstand zur Pflicht voraussichtlich nichts (nicht nachgerechnet).
+- Fragen an Harun: (1) Abbauregel, wenn eine gehaltene Aktie den Halal-Status verliert. (2) Darf ML aus Daten nicht erlaubter Aktien lernen, wenn sie nie gekauft werden? (3) Stufe 0 ja/nein.
