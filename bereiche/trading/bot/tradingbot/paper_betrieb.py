@@ -22,8 +22,10 @@ from pathlib import Path
 from . import paper_ausgabe, paper_daten as PD, paper_kalender, notaus
 from .edgar import EdgarFehler
 from .paper_halal import HalalAktualisierungFehler, HalalDaten
+from .paper_melder import PaperMeldungen, SPERR_TEXT, klassifiziere_sperre, text_tag, text_trade, titel_konto
 from .paper_kern import (AKTIVE_VARIANTEN, BEKANNTE_HINWEIS, KAPITAL, PAPER_BASIS, START_TAG_PLAN, MitgliederUniversum,
                          PaperFehler, PaperLauf, baue_strategie, db_oeffnen, zustand_leer)
+from .konstanten import MAX_DRAWDOWN_NOTSTOPP as MAX_DD
 from .zeit import naechster_handelstag, vorheriger_handelstag, zu_et
 from .zm_daten import Daten
 from .zm_speicher import Speicher
@@ -40,7 +42,7 @@ LOCK_MAX_ALTER_S = 6 * 3600
 
 class Betrieb:
     def __init__(self, basis: Path = PAPER_BASIS, bot_dir: Path = BOT_DIR, abruf=None, halal_daten: HalalDaten | None = None,
-                 kalender=None, dashboard_json: Path | None = None, log=print, konten=AKTIVE_VARIANTEN):
+                 kalender=None, dashboard_json: Path | None = None, log=print, konten=AKTIVE_VARIANTEN, meldungen=None):
         self.basis, self.bot_dir = Path(basis), Path(bot_dir)
         self.konten = tuple(konten)
         self.kurse_basis = self.basis / "kurse"
@@ -52,6 +54,22 @@ class Betrieb:
         self.dashboard_json = dashboard_json if dashboard_json is not None else REPO / "data" / "trading.json"
         self.log_pfad = self.basis / "paper.log"
         self._log = log
+        self._meldungen = meldungen
+
+    # ---- Handy-Meldungen (nie den Lauf stoeren)
+    @property
+    def meldungen(self) -> PaperMeldungen:
+        if self._meldungen is None:
+            self._meldungen = PaperMeldungen(self.basis, self.env)
+        return self._meldungen
+
+    def _m(self, key: str, vid: str | None, art: str, text: str, prio: str = "default", tags: str = "") -> None:
+        """vid None = gemeinsame Meldung fuer alle Konten."""
+        try:
+            name = vid if vid else " + ".join(self.konten)
+            self.meldungen.senden(key, titel_konto(name, art), text, prio, tags, vid)
+        except Exception:
+            pass
 
     # ---- Pfade je Konto
     def kdir(self, vid: str) -> Path:
@@ -203,6 +221,7 @@ class Betrieb:
         lock = self.basis / "paper.lock"
         self._sperren(lock)
         try:
+            self.meldungen.nachsenden()
             self._tage_rechnen(alle, offen, jetzt, bericht)
         finally:
             lock.unlink(missing_ok=True)
@@ -255,9 +274,12 @@ class Betrieb:
             except Exception as e:
                 bericht["fehler"] = f"Datenabruf: {type(e).__name__}: {e}"
                 self.log(bericht["fehler"])
+                self._m(f"warn|datenabruf|{ziel}", None, "WARNUNG", f"Datenfehler: Abruf der Kurse misslungen ({type(e).__name__}). "
+                        "Lauf nicht gerechnet, keine Orders.", "high", "warning")
                 return
             daten = Daten(sp, sorted(symbole))
             kaputt: set[str] = set()
+            sammel: dict[str, dict] = {}
             for d in alle:
                 dran = [v for v in self.konten if d in offen[v] and v not in kaputt]
                 if not dran:
@@ -268,6 +290,8 @@ class Betrieb:
                 except (PD.TagNichtFertig, PaperFehler) as e:
                     bericht["fehler"] = f"{d}: {e}"
                     self.log(f"Tag {d} NICHT verarbeitet: {e}")
+                    self._m(f"warn|abgelehnt|{d}|{type(e).__name__}", None, "WARNUNG",
+                            f"Tag {d} abgelehnt, nicht gerechnet: {self._kurz(e)}", "high", "warning")
                     return
                 for v in dran:
                     try:
@@ -275,11 +299,14 @@ class Betrieb:
                     except (PD.TagNichtFertig, PaperFehler, Exception) as e:      # KeyboardInterrupt etc. laufen durch
                         bericht["fehler"] = (bericht["fehler"] + "; " if bericht["fehler"] else "") + f"{v} {d}: {type(e).__name__}: {e}"
                         self.log(f"Konto {v}: Tag {d} NICHT verarbeitet: {type(e).__name__}: {e}")
+                        self._m(f"warn|kontofehler|{v}|{d}", v, "WARNUNG",
+                                f"Tag {d} abgelehnt, nicht gerechnet: {self._kurz(e)}", "high", "warning")
                         kaputt.add(v)
                         continue
                     if d.isoformat() not in bericht["verarbeitet"]:
                         bericht["verarbeitet"].append(d.isoformat())
                     bericht["konten"][v].append(d.isoformat())
+                    zustand_vorher = zustaende[v]
                     zustaende[v] = self.zustand(v, d)
                     letzte[v] = d
                     self.log(f"Konto {v}: Tag {d} verarbeitet{' (nachgeholt)' if nachgeholt else ''}: "
@@ -287,8 +314,105 @@ class Betrieb:
                              f"{len(erg['handel'])} Trades geschlossen")
                     for h in erg["hinweise"]:
                         self.log(f"  {v} Hinweis: {h}")
+                    self._melde_tag(v, d, nachgeholt, erg, zustand_vorher, zustaende[v], gemeinsam, sammel)
+            self._melde_sammlung(sammel)
         finally:
             sp.schliessen()
+
+    @staticmethod
+    def _kurz(e: BaseException) -> str:
+        t = str(e).replace("\n", " ")[:150]
+        return t or type(e).__name__
+
+    # ---- Meldungen zu einem verarbeiteten Tag
+    def _trades_neu(self, vid: str, ab_id: int) -> list[dict]:
+        c = sqlite3.connect(f"file:{self.db_von(vid).as_posix()}?mode=ro", uri=True)
+        try:
+            aus = []
+            for i, sym, rt, menge, preis, grund, erg in c.execute(
+                    "SELECT id,symbol,richtung,menge,preis,begruendung,ergebnis FROM trades WHERE id>? ORDER BY id", (ab_id,)):
+                pct = None
+                if rt == "verkauf" and erg is not None:
+                    k = c.execute("SELECT preis FROM trades WHERE symbol=? AND richtung='kauf' AND id<? ORDER BY id DESC LIMIT 1",
+                                  (sym, i)).fetchone()
+                    if k and k[0] > 0:
+                        pct = erg / (k[0] * menge) * 100
+                aus.append({"id": i, "symbol": sym, "richtung": rt, "menge": menge, "preis": preis, "grund": grund[:110], "pct": pct})
+            return aus
+        finally:
+            c.close()
+
+    def _max_trade_id(self, vid: str) -> int:
+        c = sqlite3.connect(f"file:{self.db_von(vid).as_posix()}?mode=ro", uri=True)
+        try:
+            return c.execute("SELECT COALESCE(MAX(id),0) FROM trades").fetchone()[0]
+        finally:
+            c.close()
+
+    def _melde_tag(self, v: str, d: date, nachgeholt: bool, erg: dict, alt: dict, neu: dict, gem: dict, sammel: dict) -> None:
+        try:
+            trades = self._trades_neu(v, erg.get("trade_id_vor", 0))
+            kap_alt, kap_neu = float(alt["kapital"]), float(neu["kapital"])
+            tag_pct = (kap_neu / kap_alt - 1) * 100 if kap_alt > 0 else 0.0
+            start_pct = (kap_neu / KAPITAL - 1) * 100
+            hoch = max(float(neu["hoechststand"]), kap_neu)
+            dd = max(0.0, 1 - kap_neu / hoch) if hoch > 0 else 0.0
+            offen = [p["symbol"] for p in neu["positionen"]]
+            warn: list[tuple[str, str, str]] = []                       # (schluessel, text, prio)
+            arten = {klassifiziere_sperre(x) for x in erg.get("sperre", [])}
+            if gem.get("gesperrt"):
+                arten.add("daten")
+            if notaus.notstopp_aktiv(self.notstopp_von(v)):
+                arten.add("notstopp")
+            for a in sorted(arten):
+                warn.append((f"warn|{a}|{d}|{v if a == 'notstopp' else 'alle'}", SPERR_TEXT[a], "urgent" if a == "notstopp" else "high"))
+            if any(h.startswith("Waechter:") for h in erg.get("hinweise", [])):
+                warn.append((f"warn|waechter|{d}|{v}", "Waechter: ungewoehnlicher Verlust, Kaeufe am naechsten Tag pausiert", "high"))
+            if nachgeholt:                                               # nur sammeln, eine Nachricht am Ende
+                s = sammel.setdefault(v, {"tage": [], "trades": [], "warn": set(), "start_pct": 0.0, "offen": [], "dd": 0.0,
+                                          "prio": "default"})
+                s["tage"].append(d)
+                s["trades"] += trades
+                s["warn"] |= {t for _, t, _ in warn}
+                s["start_pct"], s["offen"], s["dd"] = start_pct, offen, dd
+                if any(p == "urgent" for _, _, p in warn):
+                    s["prio"] = "urgent"
+                elif any(p == "high" for _, _, p in warn) and s["prio"] == "default":
+                    s["prio"] = "high"
+                return
+            for t in trades:
+                art = "Kauf" if t["richtung"] == "kauf" else "Verkauf"
+                self._m(f"{v}|trade|{t['id']}", v, art, text_trade(t), "default", "green_circle" if t["richtung"] == "kauf" else "red_circle")
+            for k, text, prio in warn:
+                self._m(k, v if k.endswith(f"|{v}") else None, "WARNUNG", text, prio, "rotating_light")
+            kaeufe = sum(1 for t in trades if t["richtung"] == "kauf")
+            self._m(f"{v}|tag|{d}", v, "Tagesende", text_tag(d, tag_pct, start_pct, offen, dd, kaeufe, len(trades) - kaeufe),
+                    "default", "bar_chart")
+        except Exception as e:
+            self.log(f"Meldung zu {v} {d} nicht erstellt: {type(e).__name__}")
+
+    def _melde_sammlung(self, sammel: dict) -> None:
+        for v, s in sammel.items():
+            try:
+                tage = sorted(s["tage"])
+                zeilen = [f"nachgeholt: {len(tage)} Tag(e) {tage[0]} bis {tage[-1]}, {len(s['trades'])} Trade(s)."]
+                zeilen += [text_trade(t) for t in s["trades"][:12]]
+                if len(s["trades"]) > 12:
+                    zeilen.append(f"... und {len(s['trades']) - 12} weitere (siehe Journal)")
+                zeilen.append(f"Seit Start {s['start_pct']:+.2f} %. Positionen: {len(s['offen'])} offen. "
+                              f"Abstand zum Not-Stopp: {(MAX_DD - s['dd']) * 100:.1f} Prozentpunkte.")
+                zeilen += ["WARNUNG: " + w for w in sorted(s["warn"])]
+                self._m(f"{v}|nachgeholt|{tage[0]}|{tage[-1]}", v, "nachgeholt", "\n".join(zeilen), s["prio"], "hourglass")
+            except Exception as e:
+                self.log(f"Sammelmeldung {v} nicht erstellt: {type(e).__name__}")
+
+    def melde_absturz(self, e: BaseException) -> None:
+        self._m(f"warn|absturz|{datetime.now():%Y-%m-%d %H:%M:%S}", None, "WARNUNG",
+                f"Absturz des Laufs ({type(e).__name__}). Nichts Unfertiges gespeichert, naechster Start macht weiter.",
+                "urgent", "skull")
+
+    def testmeldung(self) -> bool:
+        return self.meldungen.testmeldung()
 
     def _gemeinsam(self, sp: Speicher, daten: Daten, d: date, zustaende: list[dict]) -> dict:
         """Einmal je Tag fuer alle Konten: Halal, SPY-Minuten, Waechter, Minuten gehaltener und geplanter Aktien."""
@@ -318,6 +442,7 @@ class Betrieb:
         db = self.db_von(vid)
         arbeit = Path(str(db) + ".arbeit")
         arbeit.unlink(missing_ok=True)
+        id_vor = self._max_trade_id(vid)
         shutil.copy2(db, arbeit)
         lauf = PaperLauf(daten, baue_strategie(kal, vid), gem["halal"], kal, uni, arbeit, self.stop, self.notstopp_von(vid),
                          self.hoechststand_von(vid), KAPITAL, gem["gesperrt"], variante_id=vid)
@@ -326,6 +451,7 @@ class Betrieb:
         try:
             erg = lauf.tag_verarbeiten(d, vor, zustand, nachgeholt)
             os.replace(arbeit, db)
+            erg["trade_id_vor"] = id_vor
         except BaseException:
             arbeit.unlink(missing_ok=True)
             raise
@@ -335,13 +461,26 @@ class Betrieb:
         return erg
 
     # ------------------------------------------------------------------ Dashboard
+    def konto_status(self, v: str, gemeinsam: list[str] | None = None) -> tuple[str, str | None]:
+        """("laeuft"|"notstopp"|"gesperrt", kurzer Grund ohne Betraege) fuers Dashboard."""
+        if notaus.notstopp_aktiv(self.notstopp_von(v)):
+            return "notstopp", "Not-Stopp aktiv, Neustart nur durch Harun"
+        gem = self.sperren_gemeinsam() if gemeinsam is None else gemeinsam
+        gruende = list(gem) + [x for x in self.status_daten(v)["sperren"] if "Not-Stopp" not in x]
+        if gruende:
+            return "gesperrt", "; ".join(g[:120] for g in gruende[:3])
+        return "laeuft", None
+
     def konten_daten(self) -> list[dict]:
         aus = []
+        gem = self.sperren_gemeinsam()
         for v in self.konten:
             z = self.zustand(v)
+            status, grund = self.konto_status(v, gem)
             aus.append({"id": v, "db": self.db_von(v), "start": self.meta(v, "start"), "basis_tag": self.meta(v, "entscheidungstag"),
                         "letzter_lauf": z["tag"] if z["tag"] >= (self.meta(v, "entscheidungstag") or "") else None,
-                        "positionen": paper_ausgabe.offene_positionen(z["positionen"], z["offen"])})
+                        "positionen": paper_ausgabe.offene_positionen(z["positionen"], z["offen"]),
+                        "status": status, "status_grund": grund})
         return aus
 
     def dashboard_schreiben(self) -> dict:

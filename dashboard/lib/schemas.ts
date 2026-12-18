@@ -116,6 +116,9 @@ const PaperKonto = z.object({
   id: z.string(),
   start: datum,
   letzterLauf: datum.nullable().optional(),
+  /** Optional: laeuft, notstopp (Drawdown-Stopp des Kontos) oder gesperrt (STOP-Datei, Daten, Kalender). Fehlt es, zeigt das Dashboard "nicht gemeldet". */
+  status: z.enum(["laeuft", "notstopp", "gesperrt"]).optional(),
+  statusGrund: z.string().nullable().optional(),
   kurve: Kurve,
   kennzahlen: TradingKennzahlen.optional(),
   offenePositionen: z

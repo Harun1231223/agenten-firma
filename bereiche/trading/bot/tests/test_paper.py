@@ -333,24 +333,17 @@ def test_halal_aktualisierung_fehlgeschlagen_sperrt_neue_kaeufe(tmp_path, store)
 
 
 # ---------------------------------------------------------------------------------------------- Sicherheit
-def test_keine_broker_orders_und_kein_ntfy_im_paper_code():
-    code = "\n".join(p.read_text(encoding="utf-8") for p in (BOT / "tradingbot").glob("paper_*.py"))
-    code += (BOT / "paper_lauf.py").read_text(encoding="utf-8")
-    for verboten in ("/v2/orders", "paper-api", "ALPACA_PAPER_URL", "ntfy.sh", "NTFY_TOPIC", "api.alpaca.markets", "lade_env"):
-        assert verboten not in code, verboten
-    assert "Melder()" in code and "Melder(topic" not in code
-
-
-def test_melder_sendet_nie_auch_wenn_topic_in_der_umgebung_steht(tmp_path, store, monkeypatch):
-    monkeypatch.setenv("NTFY_TOPIC", "x" * 40)
-    from tradingbot.melder import Melder
-    monkeypatch.setattr(Melder, "_ntfy", lambda *a: (_ for _ in ()).throw(AssertionError("ntfy darf nie gerufen werden")))
-    b = mk(tmp_path, store)
-    b.lauf(abend(LETZTER_TAG))
-    assert (b.basis / "melder.log").exists() or True
-    c = sqlite3.connect(b.db)
-    assert c.execute("SELECT COUNT(*) FROM tageslauf").fetchone()[0] > 0
-    c.close()
+def test_kein_broker_pfad_und_ntfy_nur_im_melder_modul():
+    """Broker-Pfad: unveraendert verboten (alle paper_*-Dateien inkl. Melder). ntfy/Topic/.env-Lesen nur in paper_melder.py."""
+    dateien = {p.name: p.read_text(encoding="utf-8") for p in (BOT / "tradingbot").glob("paper_*.py")}
+    dateien["paper_lauf.py"] = (BOT / "paper_lauf.py").read_text(encoding="utf-8")
+    for name, code in dateien.items():
+        for verboten in ("/v2/orders", "paper-api", "ALPACA_PAPER_URL", "api.alpaca.markets"):
+            assert verboten not in code, (name, verboten)
+        if name != "paper_melder.py":
+            for nur_melder in ("ntfy.sh", "NTFY_TOPIC", "lade_env"):
+                assert nur_melder not in code, (name, nur_melder)
+    assert "Melder(topic" not in "".join(dateien.values())
 
 
 def test_dashboard_ausgabe_nur_vorgesehene_felder_ohne_betraege(tmp_path, store):

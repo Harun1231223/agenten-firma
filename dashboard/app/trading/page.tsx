@@ -6,6 +6,7 @@ import { Badge, Fehler, Karte, KartenTitel, Kennzahl, Leer, Seite } from "@/comp
 import { DrawdownChart, KapitalkurveChart } from "@/components/charts";
 import { HalalTabelle } from "@/components/halal-tabelle";
 import { VariantenBereich } from "@/components/varianten";
+import { PaperProbelauf } from "@/components/paper-konten";
 
 export const metadata = { title: "Trading" };
 
@@ -76,6 +77,8 @@ export default async function TradingSeite() {
           </Karte>
 
           {/* Ergebnisse zuerst, Einzelkriterien darunter */}
+          <PaperProbelauf konten={d.paperKonten} trades={d.trades} benchmarkName={d.benchmark.name} />
+
           {d.varianten && <VariantenBereich v={d.varianten} />}
 
           <div className="grid gap-4 lg:grid-cols-5">

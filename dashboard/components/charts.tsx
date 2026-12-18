@@ -138,3 +138,21 @@ export function VariantenKurveChart({ kurve, ids, namen }: { kurve: Record<strin
     </div>
   );
 }
+
+export function PaperKontoChart({ kurve, benchmarkName }: { kurve: Punkt[]; benchmarkName: string }) {
+  return (
+    <div className="h-44 sm:h-56">
+      <ResponsiveContainer>
+        <LineChart data={kurve} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
+          <CartesianGrid stroke="#26262c" vertical={false} />
+          <XAxis dataKey="datum" {...ACHSE} minTickGap={32} />
+          <YAxis {...ACHSE} width={44} domain={["auto", "auto"]} />
+          <Tooltip {...TOOLTIP} />
+          <Legend wrapperStyle={{ fontSize: 12 }} />
+          <Line type="monotone" dataKey="bot" name="Konto (Index 100)" stroke="#22d3ee" strokeWidth={2} dot={kurve.length < 4} isAnimationActive={false} />
+          <Line type="monotone" dataKey="benchmark" name={benchmarkName} stroke="#a1a1aa" strokeDasharray="4 4" strokeWidth={1.5} dot={false} isAnimationActive={false} />
+        </LineChart>
+      </ResponsiveContainer>
+    </div>
+  );
+}

@@ -7,9 +7,10 @@ Probelauf der Technik: zaehlt NICHT als T2 (S04 und S05 haben T1 nicht bestanden
   python paper_lauf.py daten           nur Daten auffrischen (Kurse, EDGAR), ohne das Konto zu aendern
   python paper_lauf.py status          kurze Uebersicht
   python paper_lauf.py ausgabe         data/trading.json neu schreiben (Paper-Teil)
+  python paper_lauf.py testmeldung     genau eine echte Testnachricht aufs Handy (ntfy), sonst nichts
   python paper_lauf.py mitglieder      Indexliste gegen Wikipedia abgleichen (nur Bericht, aendert nichts)
 
-Schluessel und User-Agent stehen nur in bot/.env und werden nie ausgegeben. Der Melder schreibt nur ins lokale Log.
+Schluessel und User-Agent stehen nur in bot/.env und werden nie ausgegeben. Handy-Meldungen (ntfy) nur mit gesetztem Topic in .env, ohne Betraege/Kontodaten; Sendefehler stoeren den Lauf nie.
 """
 import io
 import sys
@@ -47,6 +48,10 @@ def main(argv: list[str]) -> int:
             from tradingbot.paper_mitglieder import abgleich
             print(abgleich(b))
             return 0
+        if befehl == "testmeldung":
+            ok = b.testmeldung()
+            print("Testmeldung gesendet." if ok else "Testmeldung NICHT gesendet (kein Topic in .env oder Sendefehler, siehe melder.log).")
+            return 0 if ok else 1
         if befehl == "lauf":
             if not b.eingerichtet():
                 b.einrichten()
@@ -58,6 +63,10 @@ def main(argv: list[str]) -> int:
             return 0
     except PaperFehler as e:
         print(f"FEHLER: {e}")
+        return 1
+    except Exception as e:                     # Absturz: melden (Meldefehler bleiben still), dann normal beenden
+        b.melde_absturz(e)
+        print(f"ABSTURZ: {type(e).__name__}: {e}")
         return 1
     print(__doc__)
     return 2

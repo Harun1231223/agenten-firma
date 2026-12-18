@@ -107,7 +107,8 @@ def schreibe_dashboard(json_pfad: Path, konten: list[dict], kurse_db: Path, stat
         alle_trades += trades
         kz = kennzahlen(punkte, geschl, f"{k['start']} bis {punkte[-1]['datum']}") if punkte else None
         eintraege.append({"id": k["id"], "start": k["start"], "letzterLauf": k.get("letzter_lauf"), "kurve": punkte,
-                          "kennzahlen": kz or None, "offenePositionen": k.get("positionen", [])})
+                          "kennzahlen": kz or None, "offenePositionen": k.get("positionen", [])}
+                        | ({"status": k["status"], "statusGrund": k.get("status_grund")} if k.get("status") else {}))
     prim = next((e for e in eintraege if e["id"] == primaer), eintraege[0] if eintraege else None)
     d.setdefault("kurven", {"backtest": [], "paper": []})["paper"] = prim["kurve"] if prim else []
     d.setdefault("kennzahlen", {"backtest": None, "paper": None, "live": None})["paper"] = prim["kennzahlen"] if prim else None

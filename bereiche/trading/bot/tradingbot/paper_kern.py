@@ -6,7 +6,7 @@ Gleicher Code wie die Zeitmaschine: `PaperLauf` erbt von `zm_lauf.Lauf` und ruft
 zur Eroeffnung, Stops auf Minutenbalken, Gebuehren, Slippage, T+1, Entscheidung nach Schluss) unveraendert auf. Neu ist nur,
 dass der Zustand zwischen den Tagen gespeichert wird und die Halal-Abbauregel (Haruns Entscheidung 2026-12-17) als zusaetzliches
 Verkaufssignal dazukommt. KEIN Broker, KEIN Order-Aufruf an irgendeinen Dienst (auch nicht an ein Paper-Konto): Alpaca liefert nur
-Marktdaten. Der Melder schreibt nur in ein lokales Log, auch wenn ein ntfy-Thema in der .env steht.
+Marktdaten. Handy-Meldungen sendet nur `paper_melder.py` (ueber `paper_betrieb`); dieses Modul kennt kein ntfy, sein Bot-Melder (ohne Topic) schreibt nur ins lokale Log.
 
 Zustand und Journal liegen in EINER SQLite-Datei (`paper.sqlite`). Ein Tag wird auf einer Arbeitskopie gerechnet und erst nach
 Erfolg per `os.replace` uebernommen: ein Abbruch hinterlaesst nie einen halben Zustand, ein zweiter Start rechnet den Tag neu.
@@ -163,7 +163,7 @@ class PaperLauf(Lauf):
         z.halbierung_aktiv = bool(z0["halbierung"]) if z0 else False
         z.waechter_pause = list(z0["waechter_pause"]) if z0 else []
         self.journal = db_oeffnen(self.db_arbeit)
-        self.melder = Melder()                     # OHNE Topic: nur lokales Log, nie ntfy (Auftrag Harun/rechte Hand)
+        self.melder = Melder()                     # OHNE Topic: nur lokales Log; ntfy-Versand macht paper_betrieb/paper_melder
         self.bot = Bot(konto, z, self.journal, self.melder, Modus.PAPER, strikt=True, hoechststand_datei_nur_bei_aenderung=True)
         self.bot.tracker = TagesTracker()
         self.konto, self.z = konto, z
