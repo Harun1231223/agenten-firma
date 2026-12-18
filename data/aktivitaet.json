@@ -713,6 +713,24 @@
       "agent": "trading-entwickler",
       "bereich": "trading",
       "text": "Paper-Probelauf für S05 und S04 gebaut: zwei getrennte Konten mit je 5.000 $ Spielgeld, 571 Tests grün. Zählt nicht als T2."
+    },
+    {
+      "zeit": "2026-12-18T00:00:00",
+      "agent": "dashboard-entwickler",
+      "bereich": "trading",
+      "text": "Bereich Paper-Probelauf (S04/S05, Leerzustand, Handy) auf der Trading-Seite gebaut, Check und Build grün."
+    },
+    {
+      "zeit": "2026-12-18T00:00:00",
+      "agent": "trading-entwickler",
+      "bereich": "trading",
+      "text": "ntfy-Meldungen für den Paper-Probelauf S04/S05 ohne Beträge und Kontodaten gebaut, Dashboard-Status je Konto, 590 Tests grün."
+    },
+    {
+      "zeit": "2026-12-18T00:00:00",
+      "agent": "rechte-hand",
+      "bereich": "trading",
+      "text": "Testmeldung gesendet, Windows-Aufgabe „PaperProbelauf“ täglich 23:00 angelegt, alles zu GitHub gepusht."
     }
   ]
 }

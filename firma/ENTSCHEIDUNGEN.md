@@ -69,3 +69,4 @@ Neueste oben. Format: Datum · Entscheidung · Begründung · Wer (Harun / recht
 - 2026-12-16 · Speicher C: keine Aufräumaktion durch Agenten · Harun
 - 2026-12-16 · risiko-manager-Bewertung von Abschnitt B trotz überschrittenem Opus-Budget (6. Opus-Lauf Trading) · Harun
 - 2026-12-16 · Trading wird fortgesetzt, nicht beendet (Empfehlung risiko-manager war Beenden). Die B-Läufe dienen als Erkenntnisquelle, daraus werden neue Varianten entwickelt, bis eine die T1-Kriterien erfüllt. Schutzregeln bleiben (Vorab-Registrierung, höchstens 20 Varianten je Art, Tresor zu). Konkreter Plan (Prüfungen 1.11/1.14 einbauen, neue Swing-Ideen ab 21.12., Daytrading pausieren) wird am 17.12. mit Harun festgelegt · Harun
+- 2026-12-18 · Paper-Probelauf S04/S05 läuft „wie live“: Handy-Meldungen per ntfy (ohne Beträge, Regel vom 14.12. gilt weiter), täglicher automatischer Start 23:00 per Windows-Aufgabenplanung · Harun

@@ -303,6 +303,14 @@
       "agent": "dashboard-entwickler",
       "status": "erledigt",
       "bis": null
+    },
+    {
+      "id": 39,
+      "bereich": "trading",
+      "titel": "risiko-manager prüft Paper-Code und Meldungen (ab 21.12.)",
+      "agent": "risiko-manager",
+      "status": "offen",
+      "bis": null
     }
   ]
 }

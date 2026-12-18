@@ -1,29 +1,23 @@
 # Übergabe an die nächste Sitzung
 
-Stand: 2026-12-17 abends. Die rechte Hand liest diese Datei zuerst, arbeitet sie ab und verschiebt sie danach nach `archiv/firma/`. Vorgänger: `archiv/firma/NAECHSTE-SITZUNG-2026-12-17.md`.
+Stand: 2026-12-18 abends. Die rechte Hand liest diese Datei zuerst, arbeitet sie ab und verschiebt sie danach nach `archiv/firma/`. Vorgänger: `archiv/firma/NAECHSTE-SITZUNG-2026-12-18.md`.
 
-## Zuerst: Paper-Probelauf S05 und S04
-Gebaut und getestet (571 Tests grün, Bericht `bereiche/trading/bot/PAPER-PROBELAUF-2026-12-17.md`). Zwei getrennte Konten, je 5.000 $ Spielgeld, erster Handelstag 18.12., zählt nicht als T2. Am 17.12. um 21:10 noch kein Tag gerechnet (Börse offen).
-1. **Harun startet am 18.12. nach 22:30 selbst** (Doppelklick auf `bereiche/trading/bot/paper-lauf-starten.cmd`). Danach Ergebnis ansehen: `paper_lauf.py status`, erster echter Lauf ist zugleich die erste Probe mit echten Orders im Simulator.
-2. Dashboard: S05-Kurve und Trades erscheinen von selbst, für S04 und offene Positionen (`paperKonten`) fehlt die Anzeige noch (dashboard-entwickler).
-3. risiko-manager prüft den Code (Bericht Abschnitt 5), noch nicht geschehen. Opus, daher ab 21.12.
-4. Harun fragen, ob der Lauf täglich automatisch starten soll (Befehl steht im Bericht) und ob Handy-Meldungen gewünscht sind.
-5. Mitgliederliste des S&P 500 ab und zu abgleichen (`paper_lauf.py mitglieder`), sie wird nicht automatisch nachgeführt.
+## Zuerst: erster Paper-Lauf ansehen
+Der Paper-Probelauf S04/S05 (je 5.000 $ Spielgeld, zählt nicht als T2) läuft seit 18.12. „wie live“ (Harun):
+- Windows-Aufgabe „PaperProbelauf“, täglich 23:00, nur wenn der PC an und Harun angemeldet ist. Verpasste Tage holt der nächste Lauf nach.
+- Handy-Meldungen per ntfy (Bericht `bereiche/trading/bot/MELDUNGEN-PAPER-2026-12-18.md`), nur Prozent, keine Beträge. Testmeldung am 18.12. gesendet, Empfang bei Harun noch nicht bestätigt.
+1. `paper_lauf.py status` und `melder.log` beider Konten ansehen: Ist der Lauf vom 18.12. gelaufen, kamen Meldungen an, steht weder Topic noch Schlüssel im Log?
+2. `npm run check-data` mit echten Paper-Daten. Der Dashboard-Bereich „Paper-Probelauf“ ist mit gefüllten Kurven noch nicht getestet. Danach den pruefer (Sonnet) auf Mobilansicht und echte Daten ansetzen.
+3. Ab 21.12. (Opus-Budget neue Woche): Prüfung durch den risiko-manager = Abschnitt 5 aus `PAPER-PROBELAUF-2026-12-17.md` plus die Punkte im Meldungen-Bericht.
+4. Mitgliederliste S&P 500 ab und zu abgleichen (`paper_lauf.py mitglieder`).
 
 ## Stand Trading
-- Ranglisten-Konzept S06 (feste Regel) und S07 (ML): **nicht zugelassen** (`bereiche/trading/risiko/PRUEFUNG-RANGLISTE-2026-12-17.md`). Kein Versuch verbraucht: Swing 5/20, Daytrading 3/20, Tresor zu, Frist 2027-03-14.
-- risiko-manager: T1 ist für Long-only-Swing unter den jetzigen Limits realistisch nicht erreichbar (Schätzung unter 1 %). Keine Lockerung empfohlen.
-- S&P-500-Universum fertig (im Mittel 74 statt 41 erlaubte Aktien), Daten in `D:\Firma\trading-daten\sp500\`. Zeitmaschine um 1.11 (Näherung), 1.14 und Rasterpunkt-Tabelle ergänzt. 542 Tests grün.
-- Haruns Entscheidungen vom 17.12. stehen in `firma/ENTSCHEIDUNGEN.md` (Abbauregel, „unbekannt“ = warten bis zum nächsten Termin, ML darf aus allen Aktien lernen).
-- Nur falls Trading weiterläuft, offen: Dividenden-Gutschrift für den Bot, Fehler bei der Ertragskraft Q (GIS, HAL, TMO), zwei Test-Auflagen aus dem Gutachten Abschnitt 8, Daytrading pausieren ja/nein.
-
-## Dashboard
-Trading-Seite zeigt die 8 Varianten, vom pruefer geprüft, Mängel behoben. Ansicht auf einem echten Handy noch nicht geprüft.
+Unverändert seit 17.12.: Ranglisten-Konzept S06/S07 nicht zugelassen, T1 realistisch nicht erreichbar (risiko-manager, Schätzung unter 1 %). Swing 5/20, Daytrading 3/20, Tresor zu, Frist 2027-03-14. Offen, falls Trading weiterläuft: Dividenden-Gutschrift, Ertragskraft-Fehler Q (GIS, HAL, TMO), zwei Test-Auflagen aus Gutachten Abschnitt 8, Daytrading pausieren ja/nein.
 
 ## Spiele (pausiert)
-Crane Clash v1.3 (Balance, Umbenennung, pruefer-Vorschläge) erst bei Haruns Startsignal. Wäre bei Pause von Trading der naheliegende Fokus.
+Crane Clash v1.3 erst bei Haruns Startsignal. Am 18.12. vorgeschlagen (Trading hat in den nächsten Tagen wenig Arbeit), Harun hat noch nicht geantwortet.
 
 ## Nicht drängen / nicht vorschlagen
 - Speicher C: keine Aufräumaktion (16.12.).
 - Stimmen (YouTube), Dashboard-„Erledigt“-Knopf, Freigaben 2, 4, 6: wie bisher.
-- GitHub: Die Commits vom 17.12. sind nur lokal, `git push` macht Harun oder nach seinem OK.
+- GitHub: Am 18.12. alles gepusht.
