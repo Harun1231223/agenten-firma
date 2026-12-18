@@ -21,6 +21,7 @@ PUFFER_MIN = 30                 # Minuten nach Boersenschluss, bevor der Tag als
 MIN_ABDECKUNG_REFERENZ = 0.97   # Anteil der Handelsminuten der Referenz (SPY), die da sein muessen
 MIN_ANTEIL_TAGESBALKEN = 0.90   # Anteil des Universums, der am Tag einen Tagesbalken haben muss
 MAX_SPRUNG_OHNE_SPLIT = 0.40    # Tagessprung ueber 40 % ohne bekannten Split: Wert wird fuer den Tag gesperrt
+SIP_SPERRE_MIN = 16             # Alpaca Basic: SIP-Daten der letzten 15 Minuten sind gesperrt (sonst HTTP 403)
 REFERENZ, BENCHMARK = "SPY", "SPUS"
 ALT_KURSE = Path(r"D:\Firma\trading-daten\kurse\kurse.sqlite")
 SP500_KURSE = Path(r"D:\Firma\trading-daten\sp500\kurse\kurse.sqlite")
@@ -88,8 +89,15 @@ def letzter_tag_im_speicher(sp: Speicher, symbol: str = REFERENZ) -> date | None
 class Abruf:
     """Lesender Abruf bei Alpaca. Hoechstens die Rate der AlpacaQuelle (150/min)."""
 
-    def __init__(self, env_pfad: str | Path):
+    def __init__(self, env_pfad: str | Path, jetzt=lambda: datetime.now(timezone.utc)):
         self.q = AlpacaQuelle(env_pfad=str(env_pfad), feed="sip")
+        self.jetzt = jetzt
+
+    def _ende(self, bis: date) -> datetime:
+        """Ende der Abfrage: Mitternacht UTC nach `bis`, aber nie juenger als SIP_SPERRE_MIN Minuten
+        (Basic-Tarif lehnt sonst die GANZE Abfrage mit 403 'recent SIP data' ab, Fehler vom 18.12.2026)."""
+        return min(datetime(bis.year, bis.month, bis.day, tzinfo=timezone.utc) + timedelta(days=1),
+                   self.jetzt() - timedelta(minutes=SIP_SPERRE_MIN))
 
     def tagesbalken(self, symbole: list[str], von: date, bis: date, adjustment: str = "raw") -> dict[str, list[Balken]]:
         """Tagesbalken mehrerer Symbole in einer Abfrage-Serie (bis einschliesslich `bis`)."""
@@ -100,7 +108,7 @@ class Abruf:
             while True:
                 q = {"symbols": ",".join(gruppe), "timeframe": "1Day", "adjustment": adjustment, "feed": "sip",
                      "start": datetime(von.year, von.month, von.day, tzinfo=timezone.utc).isoformat(),
-                     "end": (datetime(bis.year, bis.month, bis.day, tzinfo=timezone.utc) + timedelta(days=1)).isoformat(),
+                     "end": self._ende(bis).isoformat(),
                      "limit": "10000"}
                 if token:
                     q["page_token"] = token

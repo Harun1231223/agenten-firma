@@ -29,6 +29,7 @@ Was hat funktioniert, was nicht, und warum? Die rechte Hand liest das vor jeder 
 - 2026-12-16: Abschnitt B (Walk-Forward 2020–2024, 8 Varianten): keine schlägt SPUS (+17,5 %/Jahr), beste S05 ca. +7 %/Jahr. Daytrading scheitert mit 5.000 $ an den Kosten (D01/D02 nur 20–31 statt 146 Trades, D03 Not-Stopp nach 2–3 Monaten). Vier Varianten (S02, D01–D03) haben nie gehandelt: Einstiegsregeln zu streng für ca. 40 erlaubte Aktien. S05 gut pro Trade (Profit-Faktor 2,31), aber zu wenige Trades. Halal: 0 Verstöße in 1.139 Trades.
 - 2026-12-16: Laufzeit-Schätzungen aus Probeläufen mit allen 191 Aktien sind mit der strengen Halal-Liste ca. 6-mal zu hoch (B: 2 h 15 min statt 13 h).
 - 2026-12-16: Subagenten schreiben ihr Gedächtnis relativ zum Arbeitsordner: Wurde die Sitzung in einem Unterordner gestartet, landet es dort (`bereiche/trading/.claude/`). Vor dem Start eines Agenten im Hauptordner sein.
+- 2026-12-18: Alpaca Basic lehnt eine Abfrage mit feed=sip komplett ab (HTTP 403 „recent SIP data“), sobald ihr Ende in den letzten 15 Minuten oder in der Zukunft liegt. Abfrage-Ende immer auf „jetzt minus 16 Min.“ begrenzen. Fiel erst beim ersten Lauf am selben Abend auf, weil Tests mit Fake-Abruf laufen.
 
 ## Offene Fragen
 - 2026-12-14: Konditionen von Poki, GameDistribution und Steam-Anteil sind nicht auf Primärquellen belegt; Zahlen daraus nur als Vermutung nutzen.

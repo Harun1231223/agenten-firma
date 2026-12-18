@@ -219,15 +219,60 @@
   ],
   "kennzahlen": {
     "backtest": null,
-    "paper": null,
+    "paper": {
+      "periode": "2026-12-18 bis 2026-12-18",
+      "rendite": -0.08,
+      "benchmarkRendite": 1.41,
+      "maxDrawdown": 0.08,
+      "sharpe": null,
+      "trades": 0,
+      "trefferquote": null,
+      "profitFaktor": null
+    },
     "live": null
   },
   "kurven": {
     "backtest": [],
-    "paper": []
+    "paper": [
+      {
+        "datum": "2026-12-17",
+        "bot": 100.0,
+        "benchmark": 100.0
+      },
+      {
+        "datum": "2026-12-18",
+        "bot": 99.923,
+        "benchmark": 101.409
+      }
+    ]
   },
-  "trades": [],
-  "hinweis": "Stand 16.12. abends: Walk-Forward Abschnitt B für 8 Varianten gelaufen und vom risiko-manager bewertet: T1 von keiner Variante erreicht (alle unter SPUS). Harun: Trading wird fortgesetzt, neue Swing-Varianten ab 21.12. Keine Kontodaten. [PAPER-PROBELAUF] Paper-Probelauf S04 und S05 (zwei getrennte Konten, je ein eigener Simulator): S04: noch keine Handelstage ausgewertet. S05: noch keine Handelstage ausgewertet. Probelauf der Technik, zaehlt NICHT als T2. S04 und S05 haben T1 nicht bestanden (KRITERIEN Abschnitt 5). Spielgeld, eigener Simulator, keine Orders an einen Broker.",
+  "trades": [
+    {
+      "zeit": "2026-12-18T14:33:00+00:00",
+      "quelle": "paper",
+      "symbol": "ACN",
+      "richtung": "kauf",
+      "menge": 1,
+      "preis": 219.7098,
+      "gebuehr": 1.0,
+      "ergebnis": null,
+      "begruendung": "Swing Ruecksetzer ACN: RSI(2) 0.5 < 10, Schluss 213.98 ueber 200-Tage-Linie 191.69, Ziel 5-Tage-Linie 227.11, Stop 178.09 (3 x ATR 11.96)",
+      "variante": "S04"
+    },
+    {
+      "zeit": "2026-12-18T14:33:00+00:00",
+      "quelle": "paper",
+      "symbol": "A",
+      "richtung": "kauf",
+      "menge": 3,
+      "preis": 185.5327,
+      "gebuehr": 1.0,
+      "ergebnis": null,
+      "begruendung": "Swing Ausbruch A: Schluss 185.19 ueber 50-Tage-Hoch 184.95, Trend 50>200, Momentum 45.8%, Stop 172.37 (3 x ATR 4.27)",
+      "variante": "S05"
+    }
+  ],
+  "hinweis": "Stand 16.12. abends: Walk-Forward Abschnitt B für 8 Varianten gelaufen und vom risiko-manager bewertet: T1 von keiner Variante erreicht (alle unter SPUS). Harun: Trading wird fortgesetzt, neue Swing-Varianten ab 21.12. Keine Kontodaten. [PAPER-PROBELAUF] Paper-Probelauf S04 und S05 (zwei getrennte Konten, je ein eigener Simulator): S04: +0.03 % gegen +1.41 % SPUS (Index, nach allen Kosten). S05: -0.08 % gegen +1.41 % SPUS (Index, nach allen Kosten). Probelauf der Technik, zaehlt NICHT als T2. S04 und S05 haben T1 nicht bestanden (KRITERIEN Abschnitt 5). Spielgeld, eigener Simulator, keine Orders an einen Broker.",
   "varianten": {
     "stand": "2026-12-16",
     "zeitraum": "2020-01-02 bis 2024-12-31 (Backtest, Abschnitt B)",
@@ -1216,18 +1261,76 @@
     {
       "id": "S04",
       "start": "2026-12-18",
-      "letzterLauf": null,
-      "kurve": [],
-      "kennzahlen": null,
-      "offenePositionen": []
+      "letzterLauf": "2026-12-18",
+      "kurve": [
+        {
+          "datum": "2026-12-17",
+          "bot": 100.0,
+          "benchmark": 100.0
+        },
+        {
+          "datum": "2026-12-18",
+          "bot": 100.029,
+          "benchmark": 101.409
+        }
+      ],
+      "kennzahlen": {
+        "periode": "2026-12-18 bis 2026-12-18",
+        "rendite": 0.03,
+        "benchmarkRendite": 1.41,
+        "maxDrawdown": 0.0,
+        "sharpe": null,
+        "trades": 0,
+        "trefferquote": null,
+        "profitFaktor": null
+      },
+      "offenePositionen": [
+        {
+          "symbol": "ACN",
+          "seit": "2026-12-18",
+          "ergebnisProzent": 1.05,
+          "stopAbstandProzent": 18.94
+        }
+      ],
+      "status": "laeuft",
+      "statusGrund": null
     },
     {
       "id": "S05",
       "start": "2026-12-18",
-      "letzterLauf": null,
-      "kurve": [],
-      "kennzahlen": null,
-      "offenePositionen": []
+      "letzterLauf": "2026-12-18",
+      "kurve": [
+        {
+          "datum": "2026-12-17",
+          "bot": 100.0,
+          "benchmark": 100.0
+        },
+        {
+          "datum": "2026-12-18",
+          "bot": 99.923,
+          "benchmark": 101.409
+        }
+      ],
+      "kennzahlen": {
+        "periode": "2026-12-18 bis 2026-12-18",
+        "rendite": -0.08,
+        "benchmarkRendite": 1.41,
+        "maxDrawdown": 0.08,
+        "sharpe": null,
+        "trades": 0,
+        "trefferquote": null,
+        "profitFaktor": null
+      },
+      "offenePositionen": [
+        {
+          "symbol": "A",
+          "seit": "2026-12-18",
+          "ergebnisProzent": -0.46,
+          "stopAbstandProzent": 7.09
+        }
+      ],
+      "status": "laeuft",
+      "statusGrund": null
     }
   ]
 }
